@@ -15,7 +15,7 @@ public enum IAPProductKeys
 public class GameManager : IAsyncStartable, IDisposable
 {
 
-    // [Inject] readonly DownloadService _DownloadService;
+    [Inject] readonly DownloadService _DownloadService;
     [Inject] readonly AuthService _AuthService;
     [Inject] readonly FacebookService _FacebookService;
     [Inject] readonly ProfileSerice _ProfileService;
@@ -29,6 +29,7 @@ public class GameManager : IAsyncStartable, IDisposable
     {
         ButtonEvents.OnAuth += OnAuth;
 
+        GameEvents.ButtonClick += GameEvents_ButtonClick;
         _AuthService.OnLoginSuccess += OnLoginSuccess;
         _AuthService.SignInAnonymouslyAsync(cancellation).Forget();
 
@@ -58,6 +59,17 @@ public class GameManager : IAsyncStartable, IDisposable
 
         _FactoryService.Release();
 
+    }
+
+    private void GameEvents_ButtonClick(GameEventsEnum type)
+    {
+        switch (type)
+        {
+            case GameEventsEnum.NavToMenu:
+                _DownloadService.SceneEvents_ChangeScene(SceneEvents.GAME_MENU);
+                break;
+            default: break;
+        }
     }
 
     private void OnLoginSuccess(string PlayerId) =>

@@ -47,7 +47,7 @@ IDisposable
         SceneEvents.ChangeScene -= SceneEvents_ChangeScene;
     }
 
-    private void SceneEvents_ChangeScene(string sceneName) => LoadScene(sceneName).Forget();
+    public void SceneEvents_ChangeScene(string sceneName) => LoadScene(sceneName).Forget();
 
     private async UniTask SyncAssets()
     {

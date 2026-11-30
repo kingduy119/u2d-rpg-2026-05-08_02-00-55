@@ -1,5 +1,3 @@
-
-
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,34 +9,27 @@ public class GamePlayUIView : MonoBehaviour
     [SerializeField] TMP_Text _confirmMessage;
     [SerializeField] TMP_Text _goldResetText;
 
-    [SerializeField] ListView _listCardView;
-    public List<CharacterCardSO> SelectCards;
-
+    public CardSelectView CardSelectView;
     public ListView PlayerHealth;
 
 
     public void RefreshListCard()
     {
-        if (_listCardView != null)
-        {
-            _listCardView.LoopItemInChild<GamePlayCardSelect>("GamePlayCardSelect", item =>
-            {
-                var so = SelectCards[Random.Range(0, SelectCards.Count)];
-                item.Init(so.CharacterSO, so.Resources);
-                item.Visible();
-            });
-        }
+        if (CardSelectView == null) return;
+        CardSelectView.RefreshListCard();
     }
 
     public void IdleExit()
     {
-        _listCardView.gameObject.SetActive(false);
+        if (CardSelectView != null) CardSelectView.gameObject.SetActive(false);
+
         _startButton.SetActive(false);
     }
 
     public void IdleEnter()
     {
-        _listCardView.gameObject.SetActive(true);
+        if (CardSelectView != null) CardSelectView.gameObject.SetActive(true);
+
         _startButton.SetActive(true);
         _confirmPopup.SetActive(false);
     }

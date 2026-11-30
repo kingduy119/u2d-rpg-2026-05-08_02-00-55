@@ -58,3 +58,16 @@ public static class GameDefenseEvents
 {
     public static Action<ITargetController> ChangeTilemapPosition;
 }
+
+
+public static class GameEvents
+{
+    public static Action<GameEventsEnum> ButtonClick;
+}
+
+public enum GameEventsEnum
+{
+    Settings,
+    Pause,
+    NavToMenu
+}
