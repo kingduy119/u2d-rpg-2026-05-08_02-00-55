@@ -25,6 +25,7 @@ public class GameManagerLS : LifetimeScope
         builder.RegisterEntryPoint<DBService>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<AuthService>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<FacebookService>(Lifetime.Singleton).AsSelf();
+        builder.RegisterEntryPoint<LevelService>(Lifetime.Singleton).AsSelf();
 
         builder.RegisterEntryPoint<ProfileSerice>(Lifetime.Singleton).AsSelf();
         // builder.RegisterEntryPoint<InventoryService>(Lifetime.Singleton).AsSelf();

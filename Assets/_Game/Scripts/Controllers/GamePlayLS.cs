@@ -24,7 +24,6 @@ public class GamePlayLS : LifetimeScope
 
         builder.RegisterComponentInHierarchy<GamePlayTilemapView>();
         builder.RegisterComponentInHierarchy<GamePlayUIView>();
-        builder.RegisterComponentInHierarchy<GameLevelView>();
         builder.RegisterComponentInHierarchy<GamePlayResourceView>();
     }
 }
@@ -34,9 +33,12 @@ public class GamePlayController : IStartable, IDisposable, ITickable
     [Inject] readonly public FactoryService Factory;
     [Inject] readonly public ProfileSerice Profile;
     [Inject] readonly public InputService Input;
+    [Inject] readonly public LevelService LevelService;
+
+
     [Inject] readonly public GamePlayTilemapView Tilemap;
     [Inject] readonly public GamePlayUIView UIView;
-    [Inject] readonly public GameLevelView LevelView;
+    // [Inject] readonly public GameLevelView LevelView;
     [Inject] readonly public GamePlayResourceView ResourceView;
 
     [Inject] readonly AdsManager _AdsManager;
@@ -99,13 +101,18 @@ public class GamePlayController : IStartable, IDisposable, ITickable
 
     private void HandleConfirmClick()
     {
-        if (LevelView.NextWave())
+        if (LevelService.Level.NextWave())
         {
             if (States.CurrentState is not GamePlayIdleState)
                 States.TransitionTo(IdleState);
         }
         else
         {
+            LevelService.Level.UnlockNextLevels();
+
+            var reward = LevelService.Level.Reward;
+            Profile.ClaimRewards(reward);
+
             _AdsManager.ShowAds = true;
             SceneEvents.ChangeScene?.Invoke(SceneEvents.GAME_MENU);
         }
@@ -123,12 +130,12 @@ public class GamePlayController : IStartable, IDisposable, ITickable
 
     public void SpawnEnemies()
     {
-        foreach (var item in LevelView.Level.Targets)
+        foreach (var slot in LevelService.Level.CurrentWave.Slots)
         {
-            if (item.position < Tilemap.EnemyCells.Count)
+            if (slot.position < Tilemap.EnemyCells.Count)
             {
-                var cell = Tilemap.EnemyCells.ElementAt(item.position);
-                var so = item.character;
+                var cell = Tilemap.EnemyCells.ElementAt(slot.position);
+                var so = slot.character;
 
                 var target = SpawnCharacter(so, cell);
                 if (target != null)
@@ -154,6 +161,12 @@ public class GamePlayController : IStartable, IDisposable, ITickable
                 PlayerObjects[cell] = target;
             }
         }
+    }
+
+    public void FillResource()
+    {
+        var resource = LevelService.Level.CurrentWave.Reward;
+        Profile.gResources.Add(resource);
     }
 
     public TargetController SpawnCharacter(CharacterSO so, Vector3Int cell)
@@ -226,15 +239,3 @@ public class GamePlayController : IStartable, IDisposable, ITickable
 
 }
 
-public abstract class GameplayState : State
-{
-    protected readonly GamePlayController Controller;
-    protected InputService Input => Controller.Input;
-    protected GamePlayTilemapView TilemapView => Controller.Tilemap;
-    protected GamePlayUIView UIView => Controller.UIView;
-
-    public GameplayState(GamePlayController controller)
-    {
-        Controller = controller;
-    }
-}

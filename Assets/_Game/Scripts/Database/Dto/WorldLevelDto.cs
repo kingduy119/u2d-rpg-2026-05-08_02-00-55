@@ -5,9 +5,7 @@ using UnityEngine;
 public class WorldLevelDto : ScriptableObject
 {
     public string Name;
-
     public List<LevelDto> Levels;
-
     public WorldLevelDto PrevWorld;
     public WorldLevelDto NextWorld;
 }

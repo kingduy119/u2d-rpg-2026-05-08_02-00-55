@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c47820898d7914dd08e6bc6bd82f998c, type: 3}
+  m_Name: World 1
+  m_EditorClassIdentifier: Assembly-CSharp::WorldLevelDto
+  Name: Green World
+  Levels:
+  - {fileID: 11400000, guid: 9a7450ae0d225486b85c33ba064f03ce, type: 2}
+  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
+  PrevWorld: {fileID: 0}
+  NextWorld: {fileID: 11400000, guid: 9580477131ac04563ad8f5690f4f7713, type: 2}

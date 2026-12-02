@@ -10,14 +10,29 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81fa811fc377b4109bb8d6ff7bd92aca, type: 3}
-  m_Name: LevelDto
+  m_Name: Level Test 1
   m_EditorClassIdentifier: Assembly-CSharp::LevelDto
   Name: 
+  Unlocked: 1
+  Reward:
+    Diamond: 0
+    Gold: 500
   Waves:
   - Reward:
-      Food: 0
-      Gold: 0
-      Wood: 0
+      Food: 50
+      Gold: 50
+      Wood: 50
     Slots:
     - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+  - Reward:
+      Food: 50
+      Gold: 50
+      Wood: 50
+    Slots:
+    - position: 0
+      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+    - position: 3
+      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+  UnlockLevels:
+  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}

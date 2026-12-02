@@ -1,11 +1,13 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 
 [RequireComponent(typeof(Button))]
-public abstract class ButtonView : MonoBehaviour
+public class ButtonView : MonoBehaviour
 {
     protected Button _Button;
+    protected Action OnClick;
 
     protected virtual void Awake()
     {
@@ -24,7 +26,10 @@ public abstract class ButtonView : MonoBehaviour
         _Button.onClick.RemoveListener(HandleClick);
     }
 
-    protected abstract void HandleClick();
+    protected virtual void HandleClick()
+    {
+        OnClick?.Invoke();
+    }
 
     public virtual void Selected() => _Button.interactable = false;
     public virtual void UnSelected() => _Button.interactable = true;

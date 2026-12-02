@@ -1,4 +1,3 @@
-using Characters;
 using UnityEngine;
 
 public class GamePlayIdleState : GameplayState
@@ -17,7 +16,8 @@ public class GamePlayIdleState : GameplayState
         Controller.SpawnEnemies();
         Controller.SpawnPlayers();
 
-        Controller.Profile.gResources.Add(Controller.LevelView.Level.Reward);
+        Controller.FillResource();
+
     }
 
     public override void Execute()
@@ -88,11 +88,5 @@ public class GamePlayIdleState : GameplayState
         _target.MoveByPointer(Input.MouseWorldPosition);
         Controller.Tilemap.ShowPreviewTile(_target.GetPosition());
     }
-
-    // private void CterCardSelect(ButtonView button, CharacterSO cterSO, Resources resources)
-    // {
-    //     var gResources = Controller.gResources;
-    //     Debug.Log($"gpReousrce >= resource: {gResources >= resources}");
-    // }
 }
 

@@ -67,6 +67,12 @@ public class ProfileSerice : Service
         m_DBService.SaveUserResourceAsync(User, UserResource).Forget();
     }
 
+    public void ClaimRewards(ResourceData reward)
+    {
+        UserResource += reward;
+        m_DBService.SaveUserResourceAsync(User, UserResource).Forget();
+    }
+
     public void PurchaseItem(
         ShopItemDto item,
         Action<List<RewardItem>> onSuccess = null,

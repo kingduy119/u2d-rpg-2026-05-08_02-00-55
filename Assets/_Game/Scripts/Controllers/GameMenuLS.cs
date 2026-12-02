@@ -19,8 +19,10 @@ public class GameMenuLS : LifetimeScope
 
         builder.RegisterComponentInHierarchy<UserProfileView>();
         builder.RegisterComponentInHierarchy<CharacterDetailTabView>();
+        builder.RegisterComponentInHierarchy<BattleTabView>();
 
         builder.RegisterComponentInHierarchy<InventoryView>();
+
     }
 }
 
