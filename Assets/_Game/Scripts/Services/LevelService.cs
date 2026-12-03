@@ -2,18 +2,41 @@
 
 
 
-public class LevelService
-{
-    // int _wave = 0;
-    LevelDto _levelDto;
+using System.Collections.Generic;
+using UnityEngine;
+using VContainer;
 
-    // public Resources WaveResource => _levelDto.Waves[_wave].Reward;
+public class LevelService : Service
+{
+    [Inject] readonly List<WorldLevelDto> AllWorldLevels;
+
+    LevelDto _levelDto;
+    readonly Dictionary<string, WorldLevelDto> _WorldLevelDict = new();
+
     public LevelDto Level => _levelDto;
 
-    public void LoadLevel(LevelDto levelDto)
+    public override void Start()
     {
+        foreach (var world in AllWorldLevels)
+        {
+            if (world != null && !_WorldLevelDict.ContainsKey(world.Id))
+                _WorldLevelDict.Add(world.Id, world);
+        }
+    }
+
+    public void SelectLevel(LevelDto levelDto)
+    {
+        if (levelDto == null || levelDto.Locked) return;
         _levelDto = levelDto;
         _levelDto.Reset();
-        // _wave = 0;
+    }
+
+    public void SelectWorld(string worldId)
+    {
+        if (_WorldLevelDict.TryGetValue(worldId, out var worldLevelDto))
+        {
+            if (worldLevelDto != null && !worldLevelDto.Locked && worldLevelDto.Levels.Count > 0)
+                SelectLevel(worldLevelDto.Levels[0]);
+        }
     }
 }

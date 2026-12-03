@@ -10,9 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 81fa811fc377b4109bb8d6ff7bd92aca, type: 3}
-  m_Name: Level Test 2
+  m_Name: W2_Level 1
   m_EditorClassIdentifier: Assembly-CSharp::LevelDto
   Name: 
+  Unlocked: 1
+  Reward:
+    Diamond: 0
+    Gold: 500
   Waves:
   - Reward:
       Food: 50
@@ -21,4 +25,14 @@ MonoBehaviour:
     Slots:
     - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-  Unlocked: 0
+  - Reward:
+      Food: 50
+      Gold: 50
+      Wood: 50
+    Slots:
+    - position: 0
+      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+    - position: 3
+      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+  UnlockLevels:
+  - {fileID: 11400000, guid: 1ebe3ffe874284e5e833d339d6d09bb2, type: 2}

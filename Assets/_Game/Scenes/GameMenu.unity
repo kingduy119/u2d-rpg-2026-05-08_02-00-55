@@ -3500,6 +3500,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2002050767459234799, guid: fb03bf9722ba64f869deac6facb3880e, type: 3}
+      propertyPath: _Dto
+      value: 
+      objectReference: {fileID: 11400000, guid: 9a7450ae0d225486b85c33ba064f03ce, type: 2}
     - target: {fileID: 2015336746222354545, guid: fb03bf9722ba64f869deac6facb3880e, type: 3}
       propertyPath: m_Name
       value: MainMenuTabs

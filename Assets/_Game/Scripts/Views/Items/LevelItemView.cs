@@ -4,7 +4,7 @@ using UnityEngine.UI;
 // [RequireComponent(typeof(ItemView))]
 public class LevelItemView : ButtonView
 {
-    [SerializeField] Image _LockIcon;
+    [SerializeField] GameObject _LockedView;
     [SerializeField] LevelDto _Dto;
     // ItemView _ItemView;
 
@@ -14,14 +14,13 @@ public class LevelItemView : ButtonView
         set
         {
             _Dto = value;
-            SetLock(!_Dto.Unlocked);
+            SetLock(_Dto.Locked);
         }
     }
 
     protected override void Awake()
     {
         base.Awake();
-        // _ItemView = GetComponent<ItemView>();
     }
 
     protected override void HandleClick()
@@ -31,6 +30,6 @@ public class LevelItemView : ButtonView
 
     public void SetLock(bool isShow)
     {
-        if (_LockIcon) _LockIcon.gameObject.SetActive(isShow);
+        if (_LockedView) _LockedView.SetActive(isShow);
     }
 }

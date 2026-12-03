@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using AdsLib;
-using Core;
 using Cysharp.Threading.Tasks;
-using IAPLib;
 using InventoryLib;
 using UnityEngine;
 using VContainer;
@@ -10,11 +8,11 @@ using VContainer.Unity;
 
 public class GameMenuLS : LifetimeScope
 {
+
     protected override void Configure(IContainerBuilder builder)
     {
         builder.RegisterEntryPoint<MainMenuController>(Lifetime.Singleton);
         builder.RegisterEntryPoint<IAPController>(Lifetime.Singleton);
-
         builder.RegisterEntryPoint<InventoryService>(Lifetime.Singleton).AsSelf();
 
         builder.RegisterComponentInHierarchy<UserProfileView>();

@@ -94,7 +94,6 @@ public class GamePlayController : IStartable, IDisposable, ITickable
                 HandleResetCards();
                 break;
             default:
-                Debug.LogWarning($"Unknown event: {eventName}");
                 break;
         }
     }

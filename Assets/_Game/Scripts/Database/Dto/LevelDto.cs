@@ -7,11 +7,12 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "LevelDto", menuName = "Level/LevelDto")]
 public class LevelDto : ScriptableObject
 {
-    public string Name;
-    public bool Unlocked;
-    public ResourceData Reward;
+    public string Id;
+    public bool Locked = true;
+    [SerializeField] List<LevelDto> LockedLevel;
     public List<Wave> Waves;
-    [SerializeField] List<LevelDto> UnlockLevels;
+    public ResourceData Reward;
+
 
     private int iWave = 0;
     public Wave CurrentWave => Waves[iWave];
@@ -22,10 +23,12 @@ public class LevelDto : ScriptableObject
         iWave++;
         return iWave < Waves.Count;
     }
+
+    public void UnlockLevel() => Locked = false;
     public void UnlockNextLevels()
     {
-        foreach (var level in UnlockLevels)
-            if (level) level.Unlocked = true;
+        foreach (var level in LockedLevel)
+            if (level) level.UnlockLevel();
     }
 
 

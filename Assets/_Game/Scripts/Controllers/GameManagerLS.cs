@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using AdsLib;
 using IAPLib;
 using UnityEngine;
@@ -10,11 +11,13 @@ using VContainer.Unity;
 public class GameManagerLS : LifetimeScope
 {
     [SerializeField] AdsSettingSO AdsSetting;
+    [SerializeField] List<WorldLevelDto> AllWorldLevels;
 
     protected override void Configure(IContainerBuilder builder)
     {
         // builder.RegisterComponentInHierarchy<AdsConfigView>();
         builder.RegisterInstance(AdsSetting);
+        builder.RegisterInstance(AllWorldLevels).AsSelf();
 
         builder.Register<IAPManager>(Lifetime.Singleton).AsSelf();
         builder.Register<AdsManager>(Lifetime.Singleton).AsSelf();

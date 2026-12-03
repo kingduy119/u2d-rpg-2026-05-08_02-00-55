@@ -143,6 +143,10 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects: []
   AdsSetting: {fileID: 11400000, guid: e0974daff316d46b6a82b3fedb093212, type: 2}
+  AllWorldLevels:
+  - {fileID: 11400000, guid: 1086ff0a721ab4328939efc544a8a53b, type: 2}
+  - {fileID: 11400000, guid: 9580477131ac04563ad8f5690f4f7713, type: 2}
+  - {fileID: 11400000, guid: e1e1323d624d242feac2c9ec41f686d9, type: 2}
 --- !u!114 &1673674475396401264
 MonoBehaviour:
   m_ObjectHideFlags: 0

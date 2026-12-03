@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c47820898d7914dd08e6bc6bd82f998c, type: 3}
   m_Name: World 1
   m_EditorClassIdentifier: Assembly-CSharp::WorldLevelDto
-  Name: Green World
+  Id: World_1
+  Locked: 1
   Levels:
   - {fileID: 11400000, guid: 9a7450ae0d225486b85c33ba064f03ce, type: 2}
   - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}

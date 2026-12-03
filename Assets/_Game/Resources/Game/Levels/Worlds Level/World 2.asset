@@ -12,12 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c47820898d7914dd08e6bc6bd82f998c, type: 3}
   m_Name: World 2
   m_EditorClassIdentifier: Assembly-CSharp::WorldLevelDto
-  Name: World 2
+  Id: World_2
+  Locked: 1
   Levels:
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
+  - {fileID: 11400000, guid: fa714a8750d5b4b19b90b1b161285984, type: 2}
+  - {fileID: 11400000, guid: 1ebe3ffe874284e5e833d339d6d09bb2, type: 2}
   PrevWorld: {fileID: 11400000, guid: 1086ff0a721ab4328939efc544a8a53b, type: 2}
   NextWorld: {fileID: 11400000, guid: e1e1323d624d242feac2c9ec41f686d9, type: 2}

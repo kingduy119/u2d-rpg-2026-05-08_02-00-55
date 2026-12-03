@@ -18,17 +18,12 @@ public class BattleTabView : MonoBehaviour
 
     void OnEnable()
     {
-        ButtonEvents.LevelItemClick += LevelItemClick;
+        ButtonEvents.LevelItemClick += _LevelService.SelectLevel;
     }
 
     void OnDisable()
     {
-        ButtonEvents.LevelItemClick -= LevelItemClick;
-    }
-
-    private void LevelItemClick(LevelDto levelDto)
-    {
-        if (levelDto && levelDto.Unlocked) _LevelService.LoadLevel(levelDto);
+        ButtonEvents.LevelItemClick -= _LevelService.SelectLevel;
     }
 
     void UpdateView()
