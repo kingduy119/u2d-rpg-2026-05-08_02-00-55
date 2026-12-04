@@ -28,7 +28,8 @@ public static class ButtonEvents
 {
     public static Action<BottomBarView> BottomBarClick;
     public static Action<ButtonView> InventorySlotClick;
-    public static Action<LevelDto> LevelItemClick;
+
+    public static Action<ButtonView, LevelDto> OnSelectLevel;
 
     public static Action<ButtonView, CharacterSO> SelectByCharacterSO;
 

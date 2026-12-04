@@ -12,9 +12,24 @@ public class WorldLevelDto : ScriptableObject
     public WorldLevelDto PrevWorld;
     public WorldLevelDto NextWorld;
 
+    public void UnlockNextLevel(LevelDto levelDto)
+    {
+        if (levelDto == null) return;
+
+        levelDto.UnlockRelatedLevels();
+
+        if (levelDto.NextLevel != null)
+            levelDto.NextLevel.Unlock();
+
+        if (Levels.IndexOf(levelDto) >= Levels.Count - 1 && NextWorld != null)
+        {
+            NextWorld.UnlockWorld();
+        }
+    }
+
     public void UnlockWorld()
     {
         Locked = true;
-        if (Levels != null && Levels.Count > 0) Levels[0].UnlockLevel();
+        if (Levels != null && Levels.Count > 0) Levels[0].Unlock();
     }
 }

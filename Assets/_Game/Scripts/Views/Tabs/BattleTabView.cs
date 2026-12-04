@@ -11,6 +11,8 @@ public class BattleTabView : MonoBehaviour
 
     public WorldLevelDto WorldLevelDto;
 
+    ButtonView _SelectedButton;
+
     void Start()
     {
         UpdateView();
@@ -18,12 +20,21 @@ public class BattleTabView : MonoBehaviour
 
     void OnEnable()
     {
-        ButtonEvents.LevelItemClick += _LevelService.SelectLevel;
+        ButtonEvents.OnSelectLevel += OnSelectLevel;
     }
 
     void OnDisable()
     {
-        ButtonEvents.LevelItemClick -= _LevelService.SelectLevel;
+        ButtonEvents.OnSelectLevel -= OnSelectLevel;
+    }
+
+    void OnSelectLevel(ButtonView buttonView, LevelDto levelDto)
+    {
+        if (_SelectedButton != null)
+            _SelectedButton.UnSelected();
+
+        _LevelService.SelectLevel(levelDto);
+        _SelectedButton = buttonView;
     }
 
     void UpdateView()
@@ -32,11 +43,14 @@ public class BattleTabView : MonoBehaviour
         for (int i = 1; i <= WorldLevelDto.Levels.Count; i++)
         {
             var levelDto = WorldLevelDto.Levels[i - 1];
+            if (levelDto != null)
+                levelDto.NextLevel = i < WorldLevelDto.Levels.Count ? WorldLevelDto.Levels[i] : null;
+
             var item = _LevelListView.CreateItem();
             item.SetText(i.ToString());
 
             if (item.TryGetComponent<LevelItemView>(out var levelItemView))
-                levelItemView.Dto = levelDto;
+                levelItemView.Init(levelDto);
         }
     }
 }

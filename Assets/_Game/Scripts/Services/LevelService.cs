@@ -10,10 +10,14 @@ public class LevelService : Service
 {
     [Inject] readonly List<WorldLevelDto> AllWorldLevels;
 
-    LevelDto _levelDto;
     readonly Dictionary<string, WorldLevelDto> _WorldLevelDict = new();
-
+    LevelDto _levelDto;
     public LevelDto Level => _levelDto;
+    public LevelDto SelectedLevel => _levelDto;
+
+    // level data:
+    WorldLevelDto CurrentWorld;
+
 
     public override void Start()
     {
@@ -22,6 +26,13 @@ public class LevelService : Service
             if (world != null && !_WorldLevelDict.ContainsKey(world.Id))
                 _WorldLevelDict.Add(world.Id, world);
         }
+        CurrentWorld = AllWorldLevels[0];
+    }
+
+    public void UnlockNextLevel()
+    {
+        if (CurrentWorld == null || SelectedLevel == null) return;
+        CurrentWorld.UnlockNextLevel(SelectedLevel);
     }
 
     public void SelectLevel(LevelDto levelDto)

@@ -33,7 +33,6 @@ public class GamePlayStartState : GameplayState
         _stoped = false;
     }
 
-    // public override void Execute() { }
 
     public override void Exit()
     {

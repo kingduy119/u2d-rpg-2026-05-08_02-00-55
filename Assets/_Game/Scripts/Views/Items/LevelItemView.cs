@@ -1,22 +1,11 @@
 using UnityEngine;
-using UnityEngine.UI;
 
-// [RequireComponent(typeof(ItemView))]
 public class LevelItemView : ButtonView
 {
     [SerializeField] GameObject _LockedView;
-    [SerializeField] LevelDto _Dto;
-    // ItemView _ItemView;
+    [SerializeField] GameObject _SelectedView;
 
-    public LevelDto Dto
-    {
-        get => _Dto;
-        set
-        {
-            _Dto = value;
-            SetLock(_Dto.Locked);
-        }
-    }
+    public LevelDto Dto;
 
     protected override void Awake()
     {
@@ -25,11 +14,33 @@ public class LevelItemView : ButtonView
 
     protected override void HandleClick()
     {
-        ButtonEvents.LevelItemClick?.Invoke(Dto);
+        if (Dto == null || Dto.Locked) return;
+
+        ButtonEvents.OnSelectLevel?.Invoke(this, Dto);
+        Selected();
+    }
+
+    public void Init(LevelDto dto)
+    {
+        Dto = dto;
+        SetLock(Dto.Locked);
     }
 
     public void SetLock(bool isShow)
     {
         if (_LockedView) _LockedView.SetActive(isShow);
     }
+
+    public override void Selected()
+    {
+        base.Selected();
+        if (_SelectedView) _SelectedView.SetActive(true);
+    }
+    public override void UnSelected()
+    {
+        base.UnSelected();
+        if (_SelectedView) _SelectedView.SetActive(false);
+    }
+
+
 }

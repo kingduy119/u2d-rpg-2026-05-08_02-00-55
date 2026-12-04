@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Characters;
-using Mono.Cecil;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "LevelDto", menuName = "Level/LevelDto")]
@@ -9,9 +8,10 @@ public class LevelDto : ScriptableObject
 {
     public string Id;
     public bool Locked = true;
-    [SerializeField] List<LevelDto> LockedLevel;
+    [SerializeField] List<LevelDto> RelatedLevels;
     public List<Wave> Waves;
     public ResourceData Reward;
+    public LevelDto NextLevel;
 
 
     private int iWave = 0;
@@ -24,11 +24,11 @@ public class LevelDto : ScriptableObject
         return iWave < Waves.Count;
     }
 
-    public void UnlockLevel() => Locked = false;
-    public void UnlockNextLevels()
+    public void Unlock() => Locked = false;
+    public void UnlockRelatedLevels()
     {
-        foreach (var level in LockedLevel)
-            if (level) level.UnlockLevel();
+        foreach (var level in RelatedLevels)
+            if (level) level.Unlock();
     }
 
 
