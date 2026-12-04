@@ -15,6 +15,14 @@ public enum AuthMethods
     Logout
 }
 
+public enum SceneEnums
+{
+    GameMenu,
+    GameAuth,
+    GamePlay,
+    GameLoading
+}
+
 public static class SceneEvents
 {
     public static string GAME_MENU = "GameMenu";

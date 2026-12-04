@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class ButtonView : MonoBehaviour
 {
     protected Button _Button;
-    protected Action OnClick;
+    public Action OnClick;
 
     protected virtual void Awake()
     {
@@ -31,6 +31,11 @@ public class ButtonView : MonoBehaviour
         OnClick?.Invoke();
     }
 
+    public void SetInteractable(bool interactable) => _Button.interactable = interactable;
+    public void SetActive(bool active) => gameObject.SetActive(active);
+
+    public virtual void Enable() => _Button.interactable = true;
+    public virtual void Disable() => _Button.interactable = false;
     public virtual void Selected() => _Button.interactable = false;
     public virtual void UnSelected() => _Button.interactable = true;
     public virtual void Hidden() => gameObject.SetActive(false);

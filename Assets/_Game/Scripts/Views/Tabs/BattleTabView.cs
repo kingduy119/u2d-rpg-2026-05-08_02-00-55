@@ -7,9 +7,12 @@ public class BattleTabView : MonoBehaviour
     [SerializeField] TMP_Text _TitleTxt;
     [SerializeField] ListView _LevelListView;
 
+    [SerializeField] ButtonView _StartButton;
+    [SerializeField] ButtonView _PrevButton;
+    [SerializeField] ButtonView _NextButotn;
+
     [Inject] readonly LevelService _LevelService;
 
-    public WorldLevelDto WorldLevelDto;
 
     ButtonView _SelectedButton;
 
@@ -21,11 +24,21 @@ public class BattleTabView : MonoBehaviour
     void OnEnable()
     {
         ButtonEvents.OnSelectLevel += OnSelectLevel;
+        _LevelService.OnChange += UpdateView;
+
+        if (_StartButton) _StartButton.OnClick += _LevelService.StartSelectedLevel;
+        if (_PrevButton) _PrevButton.OnClick += _LevelService.PrevWorld;
+        if (_NextButotn) _NextButotn.OnClick += _LevelService.NextWorld;
     }
 
     void OnDisable()
     {
         ButtonEvents.OnSelectLevel -= OnSelectLevel;
+        _LevelService.OnChange -= UpdateView;
+
+        if (_StartButton) _StartButton.OnClick -= _LevelService.StartSelectedLevel;
+        if (_PrevButton) _PrevButton.OnClick -= _LevelService.PrevWorld;
+        if (_NextButotn) _NextButotn.OnClick -= _LevelService.NextWorld;
     }
 
     void OnSelectLevel(ButtonView buttonView, LevelDto levelDto)
@@ -39,12 +52,14 @@ public class BattleTabView : MonoBehaviour
 
     void UpdateView()
     {
+        var Levels = _LevelService.CurrentWorld.Levels;
+
         _LevelListView.ClearChilds();
-        for (int i = 1; i <= WorldLevelDto.Levels.Count; i++)
+        for (int i = 1; i <= Levels.Count; i++)
         {
-            var levelDto = WorldLevelDto.Levels[i - 1];
+            var levelDto = Levels[i - 1];
             if (levelDto != null)
-                levelDto.NextLevel = i < WorldLevelDto.Levels.Count ? WorldLevelDto.Levels[i] : null;
+                levelDto.NextLevel = i < Levels.Count ? Levels[i] : null;
 
             var item = _LevelListView.CreateItem();
             item.SetText(i.ToString());
@@ -52,5 +67,10 @@ public class BattleTabView : MonoBehaviour
             if (item.TryGetComponent<LevelItemView>(out var levelItemView))
                 levelItemView.Init(levelDto);
         }
+
+        if (_StartButton) _StartButton.SetInteractable(_LevelService.HasLevelSelected);
+        if (_PrevButton) _PrevButton.SetActive(_LevelService.HasPrevWorld);
+        if (_NextButotn) _NextButotn.SetActive(_LevelService.HasNextWorld);
     }
+
 }
