@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,6 +7,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Button))]
 public class ButtonView : MonoBehaviour
 {
+    [SerializeField] protected TMP_Text _Text;
     protected Button _Button;
     public Action OnClick;
 
@@ -33,6 +35,10 @@ public class ButtonView : MonoBehaviour
 
     public void SetInteractable(bool interactable) => _Button.interactable = interactable;
     public void SetActive(bool active) => gameObject.SetActive(active);
+    public void SetText(string text)
+    {
+        if (_Text != null) _Text.text = text;
+    }
 
     public virtual void Enable() => _Button.interactable = true;
     public virtual void Disable() => _Button.interactable = false;

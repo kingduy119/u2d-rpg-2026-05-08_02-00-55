@@ -1,17 +1,40 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using VContainer;
 
 public class GamePlayUIView : MonoBehaviour
 {
     [SerializeField] GameObject _startButton;
     [SerializeField] GameObject _confirmPopup;
     [SerializeField] TMP_Text _confirmMessage;
-    [SerializeField] TMP_Text _goldResetText;
+
+    [SerializeField] ButtonView _SpeedUpButton;
+
+    [Inject] readonly GameManager GameManager;
 
     public CardSelectView CardSelectView;
     public ListView PlayerHealth;
 
+    void Start()
+    {
+        GameManager_OnChange();
+    }
+
+    void OnEnable()
+    {
+        GameManager.OnChange += GameManager_OnChange;
+        if (_SpeedUpButton) _SpeedUpButton.OnClick += GameManager.GameSpeedUp;
+    }
+
+    void OnDisable()
+    {
+        if (_SpeedUpButton) _SpeedUpButton.OnClick -= GameManager.GameSpeedUp;
+    }
+
+    void GameManager_OnChange()
+    {
+        if (_SpeedUpButton) _SpeedUpButton.SetText("x" + GameManager.GameSpeed.ToString());
+    }
 
     public void RefreshListCard()
     {
@@ -22,6 +45,7 @@ public class GamePlayUIView : MonoBehaviour
     public void IdleExit()
     {
         if (CardSelectView != null) CardSelectView.gameObject.SetActive(false);
+        if (_SpeedUpButton != null) _SpeedUpButton.gameObject.SetActive(true);
 
         _startButton.SetActive(false);
     }
@@ -29,6 +53,7 @@ public class GamePlayUIView : MonoBehaviour
     public void IdleEnter()
     {
         if (CardSelectView != null) CardSelectView.gameObject.SetActive(true);
+        if (_SpeedUpButton != null) _SpeedUpButton.gameObject.SetActive(false);
 
         _startButton.SetActive(true);
         _confirmPopup.SetActive(false);

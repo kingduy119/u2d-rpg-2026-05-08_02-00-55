@@ -8,11 +8,11 @@ public class LevelDto : ScriptableObject
 {
     public string Id;
     public bool Locked = true;
-    [SerializeField] List<LevelDto> RelatedLevels;
     public List<Wave> Waves;
     public ResourceData Reward;
     public LevelDto NextLevel;
 
+    public List<LevelDto> RelatedLevels;
 
     private int iWave = 0;
     public Wave CurrentWave => Waves[iWave];

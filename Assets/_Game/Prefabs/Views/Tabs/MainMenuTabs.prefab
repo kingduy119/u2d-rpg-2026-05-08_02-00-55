@@ -3831,7 +3831,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52cce144a452548178880fa7b11981ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleTabView
-  _TitleTxt: {fileID: 6457508902889670750}
+  _WorldName: {fileID: 6457508902889670750}
   _LevelListView: {fileID: 185314240056236912}
   _StartButton: {fileID: 8339964221714074745}
   _PrevButton: {fileID: 8096861850871669342}

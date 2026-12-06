@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelDto
   Id: 
   Locked: 0
-  LockedLevel: []
   Waves:
   - Reward:
       Food: 50
@@ -23,15 +22,8 @@ MonoBehaviour:
     Slots:
     - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-  - Reward:
-      Food: 50
-      Gold: 50
-      Wood: 50
-    Slots:
-    - position: 0
-      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-    - position: 3
-      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
   Reward:
     Diamond: 0
     Gold: 500
+  NextLevel: {fileID: 0}
+  RelatedLevels: []

@@ -4,7 +4,7 @@ using VContainer;
 
 public class BattleTabView : MonoBehaviour
 {
-    [SerializeField] TMP_Text _TitleTxt;
+    [SerializeField] TMP_Text _WorldName;
     [SerializeField] ListView _LevelListView;
 
     [SerializeField] ButtonView _StartButton;
@@ -68,6 +68,7 @@ public class BattleTabView : MonoBehaviour
                 levelItemView.Init(levelDto);
         }
 
+        if (_WorldName) _WorldName.text = _LevelService.CurrentWorld.Name;
         if (_StartButton) _StartButton.SetInteractable(_LevelService.HasLevelSelected);
         if (_PrevButton) _PrevButton.SetActive(_LevelService.HasPrevWorld);
         if (_NextButotn) _NextButotn.SetActive(_LevelService.HasNextWorld);

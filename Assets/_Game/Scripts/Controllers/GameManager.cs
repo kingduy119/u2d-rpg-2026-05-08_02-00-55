@@ -7,6 +7,7 @@ using IAPLib;
 using UnityEngine.Purchasing;
 using System.Collections.Generic;
 using AdsLib;
+using UnityEngine;
 
 public enum IAPProductKeys
 {
@@ -24,6 +25,15 @@ public class GameManager : IAsyncStartable, IDisposable
     [Inject] readonly IAPManager _IAPManager;
     [Inject] readonly AdsManager _AdsManager;
     [Inject] readonly AdsSettingSO _AdsSettingSO;
+
+    public Action OnChange;
+
+    public int GameSpeed = 1;
+    public void GameSpeedUp()
+    {
+        GameSpeed = GameSpeed == 1 ? 2 : 1;
+        Time.timeScale = Time.timeScale == 1 ? 2 : 1;
+    }
 
     public async UniTask StartAsync(CancellationToken cancellation = default)
     {

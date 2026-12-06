@@ -13,12 +13,9 @@ MonoBehaviour:
   m_Name: World 3
   m_EditorClassIdentifier: Assembly-CSharp::WorldLevelDto
   Id: World_3
+  Name: World Map 3
   Locked: 1
   Levels:
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
-  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
   - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
   PrevWorld: {fileID: 11400000}
   NextWorld: {fileID: 0}

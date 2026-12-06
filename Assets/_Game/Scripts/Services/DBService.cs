@@ -4,7 +4,6 @@ using Firebase;
 using Firebase.Database;
 using Firebase.Extensions;
 using UnityEngine;
-using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System;
 
@@ -108,48 +107,3 @@ public class DBService : IStartable
         }, "LoadUserResource");
 }
 
-
-
-// public void WriteDatabase(string name, string key, string value)
-// {
-//     db.Child(name).Child(key).SetValueAsync(value).ContinueWith(task =>
-//     {
-//         if (task.IsCompleted)
-//         {
-//             Debug.Log("Data written successfully.");
-//         }
-//         else
-//         {
-//             Debug.LogError("Failed to write data: " + task.Exception);
-//         }
-//     });
-// }
-
-// public void ReadDatabase(string name, string key)
-// {
-//     db.Child(name).Child(key).GetValueAsync().ContinueWith(task =>
-//     {
-//         if (task.IsCompleted)
-//         {
-//             DataSnapshot snapshot = task.Result;
-//             if (snapshot.Exists)
-//             {
-//                 Debug.Log("Data read successfully: " + snapshot.Value.ToString());
-//             }
-//             else
-//             {
-//                 Debug.LogWarning("No data found at the specified path.");
-//             }
-//         }
-//         else
-//         {
-//             Debug.LogError("Failed to read data: " + task.Exception);
-//         }
-//     });
-// }
-
-// public async UniTask<string> FetchUserById(string id)
-// {
-//     ReadDatabase("Users", id);
-//     return id;
-// }

@@ -87,7 +87,7 @@ public class ProfileSerice : Service
         }
         UserResource -= item.PurchaseResource;
         OnChange?.Invoke(this);
-        // ClaimRewards(item.Rewards);
+
         onSuccess?.Invoke(item.Rewards);
     }
 

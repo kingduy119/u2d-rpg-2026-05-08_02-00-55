@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: World 2
   m_EditorClassIdentifier: Assembly-CSharp::WorldLevelDto
   Id: World_2
+  Name: World Map 2
   Locked: 1
   Levels:
   - {fileID: 11400000, guid: fa714a8750d5b4b19b90b1b161285984, type: 2}

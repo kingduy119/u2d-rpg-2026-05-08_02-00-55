@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using Core;
 using Cysharp.Threading.Tasks;
 using InventoryLib;
@@ -30,9 +29,9 @@ public class InventoryService : InventoryDB
         ).Forget();
     }
 
-    public async UniTask Load(string userId)
+    public async UniTask Load()
     {
-        var data = await LoadInventory(userId);
+        var data = await LoadInventory();
 
         if (data != null) Data = new(data.Datas);
         else Data = new();
@@ -48,10 +47,11 @@ public class InventoryDB : Service
 
     public List<InventoryData> Data { get; protected set; }
 
-    public UniTask<ListInventoryData> LoadInventory(string playerId) =>
+    public UniTask<ListInventoryData> LoadInventory() =>
     m_DBService.Run(action: async () =>
     {
-        var snap = await m_DBService.db.Child("user-inventories").Child(playerId).GetValueAsync().AsUniTask();
+        var userId = m_ProfileService.User?.UserId;
+        var snap = await m_DBService.db.Child("user-inventories").Child(userId).GetValueAsync().AsUniTask();
 
         if (!snap.Exists) return null;
 

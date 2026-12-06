@@ -43,7 +43,7 @@ public class MainMenuController : Service
     private async UniTask InventoryLoad()
     {
         await UniTask.WaitUntil(() => _ProfileSerice.User != null);
-        await _InventoryService.Load(_ProfileSerice.User.UserId);
+        await _InventoryService.Load();
     }
 
     public override void Dispose()
