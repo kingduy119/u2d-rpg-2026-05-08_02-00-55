@@ -29,6 +29,25 @@ public class DBService : IStartable
         });
     }
 
+    // public async UniTask Run(Func<UniTask> action, string name, Action onSuccess = null, Action<string> onError = null)
+    // {
+    //     try
+    //     {
+    //         await action();
+    //     }
+    //     catch (OperationCanceledException)
+    //     {
+    //         Debug.LogError("OperationCanceledException");
+    //         onError?.Invoke("OperationCanceledException");
+    //     }
+    //     catch (Exception e)
+    //     {
+    //         Debug.LogError($"{name} Error: {e.Message}");
+    //         onError?.Invoke(e.Message);
+    //     }
+    //     onSuccess?.Invoke();
+    // }
+
     public async UniTask<bool> Run(Func<UniTask> action, string name, Action onSuccess = default)
     {
         try
@@ -46,7 +65,6 @@ public class DBService : IStartable
         }
         onSuccess?.Invoke();
         return true;
-
     }
 
     public async UniTask<T> Run<T>(Func<UniTask<T>> action, string name, T fallback = default)

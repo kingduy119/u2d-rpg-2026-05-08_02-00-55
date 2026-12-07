@@ -17,5 +17,6 @@ MonoBehaviour:
   Locked: 1
   Levels:
   - {fileID: 11400000, guid: 9a7450ae0d225486b85c33ba064f03ce, type: 2}
-  PrevWorld: {fileID: 0}
-  NextWorld: {fileID: 11400000, guid: 9580477131ac04563ad8f5690f4f7713, type: 2}
+  - {fileID: 11400000, guid: adf6a5d49f3b04062bb921a52e44b5f0, type: 2}
+  RelatedWorlds: []
+  LevelUnlocked: 1

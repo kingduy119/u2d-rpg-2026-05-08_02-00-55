@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using VContainer;
@@ -19,13 +20,17 @@ public class BattleTabView : MonoBehaviour
     void Start()
     {
         UpdateView();
+
+        _LevelService.LoadWorldLevels().Forget();
     }
 
     void OnEnable()
     {
         ButtonEvents.OnSelectLevel += OnSelectLevel;
-        _LevelService.OnChange += UpdateView;
 
+        if (_LevelService == null) return;
+
+        _LevelService.OnChange += UpdateView;
         if (_StartButton) _StartButton.OnClick += _LevelService.StartSelectedLevel;
         if (_PrevButton) _PrevButton.OnClick += _LevelService.PrevWorld;
         if (_NextButotn) _NextButotn.OnClick += _LevelService.NextWorld;
@@ -34,8 +39,10 @@ public class BattleTabView : MonoBehaviour
     void OnDisable()
     {
         ButtonEvents.OnSelectLevel -= OnSelectLevel;
-        _LevelService.OnChange -= UpdateView;
 
+        if (_LevelService == null) return;
+
+        _LevelService.OnChange -= UpdateView;
         if (_StartButton) _StartButton.OnClick -= _LevelService.StartSelectedLevel;
         if (_PrevButton) _PrevButton.OnClick -= _LevelService.PrevWorld;
         if (_NextButotn) _NextButotn.OnClick -= _LevelService.NextWorld;

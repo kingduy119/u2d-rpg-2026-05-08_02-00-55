@@ -4,10 +4,13 @@ using Firebase.Extensions;
 using UnityEngine;
 using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
 
 public class LevelData
 {
-
+    public string Id;
+    public string Name;
+    public bool Locked;
 }
 
 public class WorldLevelData
@@ -15,8 +18,15 @@ public class WorldLevelData
     public string Id;
     public string Name;
     public bool Locked;
-    public int Level;
+    public int LevelUnlocked;
     public int MaxLevel;
+}
+
+public class WorldLevelEntryData
+{
+    public int WorldTotal = 0;
+    public int WorldUnlocked = 0;
+    public Dictionary<string, WorldLevelData> Datas;
 }
 
 public class DBLevel : DBRoot

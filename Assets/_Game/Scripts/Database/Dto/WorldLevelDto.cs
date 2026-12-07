@@ -9,28 +9,30 @@ public class WorldLevelDto : ScriptableObject
     public string Id;
     public string Name;
     public bool Locked = true;
-    public List<LevelDto> Levels;
 
-    public WorldLevelDto PrevWorld;
-    public WorldLevelDto NextWorld;
+    public List<LevelDto> Levels;
     public List<WorldLevelDto> RelatedWorlds;
 
-    public void UnlockNextLevel(LevelDto levelDto, Action<int> onUnlock, Action unlockNextWorld = null)
+    public int LevelUnlocked;
+    public int MaxLevel => Levels != null ? Levels.Count : 0;
+
+    public void UnlockNextLevel(LevelDto levelDto, Action OnSuccess = null, Action OnMaxLevel = null)
     {
         if (levelDto == null) return;
 
         levelDto.UnlockRelatedLevels();
 
-        if (levelDto.NextLevel != null) // Auto set at LevelSercie
+        if (levelDto.NextLevel != null && levelDto.NextLevel.Locked) // Auto set NextLevel at LevelSercie
         {
             levelDto.NextLevel.Unlock();
-            onUnlock?.Invoke(Levels.IndexOf(levelDto.NextLevel));
+            LevelUnlocked = Levels.IndexOf(levelDto.NextLevel);
+            OnSuccess?.Invoke();
         }
 
         if (Levels.IndexOf(levelDto) < Levels.Count - 1) return;
         UnlockRelatedWorlds();
 
-        unlockNextWorld?.Invoke();
+        OnMaxLevel?.Invoke();
     }
 
     private void UnlockRelatedWorlds()
@@ -42,6 +44,16 @@ public class WorldLevelDto : ScriptableObject
     public void Unlock()
     {
         Locked = true;
-        if (Levels != null && Levels.Count > 0) Levels[0].Unlock();
+        LevelUnlocked = 0;
+        if (Levels != null && Levels.Count > 0) Levels[LevelUnlocked].Unlock();
     }
+
+    public WorldLevelData WorldLevelData => new()
+    {
+        Id = Id,
+        Name = Name,
+        Locked = Locked,
+        LevelUnlocked = LevelUnlocked,
+        MaxLevel = MaxLevel
+    };
 }

@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelDto
   Id: 
   Locked: 1
-  LockedLevel: []
   Waves:
   - Reward:
       Food: 50
@@ -26,3 +25,5 @@ MonoBehaviour:
   Reward:
     Diamond: 0
     Gold: 500
+  NextLevel: {fileID: 0}
+  RelatedLevels: []
