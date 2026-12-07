@@ -13,15 +13,18 @@ public class LevelData
     public bool Locked;
 }
 
+[Serializable]
 public class WorldLevelData
 {
     public string Id;
     public string Name;
     public bool Locked;
+    // public List<int> UnlockedLevels;
     public int LevelUnlocked;
     public int MaxLevel;
 }
 
+[Serializable]
 public class WorldLevelEntryData
 {
     public int WorldTotal = 0;

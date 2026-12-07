@@ -63,6 +63,7 @@ public class DBService : IStartable
             Debug.LogError($"{name} Error: {e.Message}");
             return false;
         }
+
         onSuccess?.Invoke();
         return true;
     }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: W1_Level 2
   m_EditorClassIdentifier: Assembly-CSharp::LevelDto
   Id: 
-  Locked: 1
+  Locked: 0
   Waves:
   - Reward:
       Food: 50
