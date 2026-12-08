@@ -29,7 +29,7 @@ public class WorldLevelEntryData
 {
     public int WorldTotal = 0;
     public int WorldUnlocked = 0;
-    public Dictionary<string, WorldLevelData> Datas;
+    public Dictionary<string, WorldLevelData> Datas = new();
 }
 
 public class DBLevel : DBRoot

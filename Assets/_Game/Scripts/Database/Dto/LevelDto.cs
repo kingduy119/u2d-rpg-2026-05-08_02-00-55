@@ -7,7 +7,7 @@ using UnityEngine;
 public class LevelDto : ScriptableObject
 {
     public string Id;
-    public bool Locked = true;
+    public bool Locked;
     public List<Wave> Waves;
     public ResourceData Reward;
     public LevelDto NextLevel;
@@ -17,7 +17,11 @@ public class LevelDto : ScriptableObject
     private int iWave = 0;
     public Wave CurrentWave => Waves[iWave];
 
-    public void Reset() => iWave = 0;
+    public void Reset()
+    {
+        Locked = true;
+        iWave = 0;
+    }
     public bool NextWave()
     {
         iWave++;

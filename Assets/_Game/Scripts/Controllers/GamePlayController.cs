@@ -80,7 +80,7 @@ public class GamePlayController : IStartable, IDisposable, ITickable
 
     private void HandleConfirmClick()
     {
-        if (LevelService.Level.NextWave())
+        if (LevelService.LevelSelected.NextWave())
         {
             if (States.CurrentState is not GamePlayIdleState)
                 States.TransitionTo(IdleState);
@@ -89,7 +89,7 @@ public class GamePlayController : IStartable, IDisposable, ITickable
         {
             LevelService.UnlockNextLevel();
 
-            var reward = LevelService.Level.Reward;
+            var reward = LevelService.LevelSelected.Reward;
             ProfileSerice.ClaimRewards(reward);
 
             _AdsManager.ShowAds = true;
@@ -109,7 +109,7 @@ public class GamePlayController : IStartable, IDisposable, ITickable
 
     public void SpawnEnemies()
     {
-        foreach (var slot in LevelService.Level.CurrentWave.Slots)
+        foreach (var slot in LevelService.LevelSelected.CurrentWave.Slots)
         {
             if (slot.position < Tilemap.EnemyCells.Count)
             {
@@ -144,7 +144,7 @@ public class GamePlayController : IStartable, IDisposable, ITickable
 
     public void FillResource()
     {
-        var resource = LevelService.Level.CurrentWave.Reward;
+        var resource = LevelService.LevelSelected.CurrentWave.Reward;
         ProfileSerice.gResources.Add(resource);
     }
 

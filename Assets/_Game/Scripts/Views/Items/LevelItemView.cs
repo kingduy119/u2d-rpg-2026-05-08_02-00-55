@@ -14,16 +14,18 @@ public class LevelItemView : ButtonView
 
     protected override void HandleClick()
     {
-        if (Dto == null || Dto.Locked) return;
-
+        // Disable();
+        SetShow(_SelectedView, false);
         ButtonEvents.OnSelectLevel?.Invoke(this, Dto);
-        Selected();
     }
 
     public void Init(LevelDto dto)
     {
         Dto = dto;
-        SetLock(Dto.Locked);
+        // SetLock(Dto.Locked);
+        SetShow(_LockedView, Dto.Locked);
+        SetShow(_SelectedView, false);
+        SetInteractable(Dto.Locked);
     }
 
     public void SetLock(bool isShow)
@@ -31,16 +33,20 @@ public class LevelItemView : ButtonView
         if (_LockedView) _LockedView.SetActive(isShow);
     }
 
-    public override void Selected()
+    public void SetShow(GameObject obj, bool isShow)
     {
-        base.Selected();
-        if (_SelectedView) _SelectedView.SetActive(true);
-    }
-    public override void UnSelected()
-    {
-        base.UnSelected();
-        if (_SelectedView) _SelectedView.SetActive(false);
+        if (obj) obj.SetActive(isShow);
     }
 
+    // public override void Enable()
+    // {
+    //     base.Enable();
+    //     // SetShow(_SelectedView, false);
+    // }
 
+    // public override void Disable()
+    // {
+    //     // SetShow(_SelectedView, true);
+    //     base.Disable();
+    // }
 }

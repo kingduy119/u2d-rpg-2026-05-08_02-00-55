@@ -22,12 +22,13 @@ public class GamePlayUIView : MonoBehaviour
 
     void OnEnable()
     {
-        GameManager.OnChange += GameManager_OnChange;
+        if (GameManager != null) GameManager.OnChange += GameManager_OnChange;
         if (_SpeedUpButton) _SpeedUpButton.OnClick += GameManager.GameSpeedUp;
     }
 
     void OnDisable()
     {
+        if (GameManager != null) GameManager.OnChange -= GameManager_OnChange;
         if (_SpeedUpButton) _SpeedUpButton.OnClick -= GameManager.GameSpeedUp;
     }
 

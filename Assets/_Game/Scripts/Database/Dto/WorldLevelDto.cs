@@ -8,14 +8,19 @@ public class WorldLevelDto : ScriptableObject
 
     public string Id;
     public string Name;
-    public bool Locked = true;
+    public bool Locked;
+    public int LevelUnlocked;
+    public int MaxLevel => Levels != null ? Levels.Count : 0;
 
+    // public List<int> UnlockedLevels = new();
     public List<LevelDto> Levels;
     public List<WorldLevelDto> RelatedWorlds;
 
-    // public List<int> UnlockedLevels = new();
-    public int LevelUnlocked;
-    public int MaxLevel => Levels != null ? Levels.Count : 0;
+    public void Reset()
+    {
+        Locked = true;
+        foreach (var level in Levels) level.Reset();
+    }
 
     public void Unlock()
     {

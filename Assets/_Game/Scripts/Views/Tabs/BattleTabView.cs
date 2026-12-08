@@ -50,8 +50,10 @@ public class BattleTabView : MonoBehaviour
 
     void OnSelectLevel(ButtonView buttonView, LevelDto levelDto)
     {
+        if (levelDto == null) return;
+
         if (_SelectedButton != null)
-            _SelectedButton.UnSelected();
+            _SelectedButton.Enable();
 
         _LevelService.SelectLevel(levelDto);
         _SelectedButton = buttonView;

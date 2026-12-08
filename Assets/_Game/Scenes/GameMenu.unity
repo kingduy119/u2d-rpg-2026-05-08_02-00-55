@@ -2182,6 +2182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 866189f343b014d699165cde4b717b49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BottomBarView
+  _Text: {fileID: 0}
   _tab: {fileID: 180565179}
 --- !u!1 &1079851239 stripped
 GameObject:
@@ -2323,6 +2324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 866189f343b014d699165cde4b717b49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BottomBarView
+  _Text: {fileID: 0}
   _tab: {fileID: 3278529661013622826}
 --- !u!1001 &1275651266
 PrefabInstance:
@@ -2712,6 +2714,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 866189f343b014d699165cde4b717b49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BottomBarView
+  _Text: {fileID: 0}
   _tab: {fileID: 1079851239}
 --- !u!1 &1758613946
 GameObject:
@@ -3158,6 +3161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 866189f343b014d699165cde4b717b49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BottomBarView
+  _Text: {fileID: 0}
   _tab: {fileID: 1797837631}
 --- !u!114 &94836690295720759
 MonoBehaviour:
@@ -3763,6 +3767,10 @@ PrefabInstance:
     - target: {fileID: 3845651176046211214, guid: fb03bf9722ba64f869deac6facb3880e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3927899729277725909, guid: fb03bf9722ba64f869deac6facb3880e, type: 3}
+      propertyPath: m_Interactable
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3997832030152150763, guid: fb03bf9722ba64f869deac6facb3880e, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4806,6 +4814,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 866189f343b014d699165cde4b717b49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BottomBarView
+  _Text: {fileID: 0}
   _tab: {fileID: 80007433}
 --- !u!222 &8035906508240495192
 CanvasRenderer:
