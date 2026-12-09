@@ -12,7 +12,6 @@ public class WorldLevelDto : ScriptableObject
     public int LevelUnlocked;
     public int MaxLevel => Levels != null ? Levels.Count : 0;
 
-    // public List<int> UnlockedLevels = new();
     public List<LevelDto> Levels;
     public List<WorldLevelDto> RelatedWorlds;
 
@@ -26,7 +25,6 @@ public class WorldLevelDto : ScriptableObject
     {
         Locked = true;
         LevelUnlocked = 1;
-        // UnlockedLevels.Add(0);
         if (Levels != null && Levels.Count > 0) Levels[0].Unlock();
     }
 
@@ -35,7 +33,6 @@ public class WorldLevelDto : ScriptableObject
         Id = Id,
         Name = Name,
         Locked = Locked,
-        // UnlockedLevels = UnlockedLevels,
         LevelUnlocked = LevelUnlocked,
         MaxLevel = MaxLevel
     };

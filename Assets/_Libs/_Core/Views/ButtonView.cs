@@ -33,7 +33,7 @@ public class ButtonView : MonoBehaviour
         OnClick?.Invoke();
     }
 
-    public void SetInteractable(bool interactable) => _Button.interactable = interactable;
+    public void SetInteractable(bool enable) => _Button.interactable = enable;
     public void SetActive(bool active) => gameObject.SetActive(active);
     public void SetText(string text)
     {

@@ -50,31 +50,31 @@ public class BattleTabView : MonoBehaviour
 
     void OnSelectLevel(ButtonView buttonView, LevelDto levelDto)
     {
-        if (levelDto == null) return;
+        if (levelDto == null || levelDto.Locked) return;
 
         if (_SelectedButton != null)
             _SelectedButton.Enable();
 
-        _LevelService.SelectLevel(levelDto);
+        _LevelService.LevelSelected = levelDto;
         _SelectedButton = buttonView;
     }
 
     void UpdateView()
     {
-        var Levels = _LevelService.CurrentWorld.Levels;
+        var levels = _LevelService.CurrentWorld.Levels;
 
         _LevelListView.ClearChilds();
-        for (int i = 1; i <= Levels.Count; i++)
+        for (int i = 1; i <= levels.Count; i++)
         {
-            var levelDto = Levels[i - 1];
-            if (levelDto != null)
-                levelDto.NextLevel = i < Levels.Count ? Levels[i] : null;
+            var levelDto = levels[i - 1];
+            if (levelDto == null) continue;
 
             var item = _LevelListView.CreateItem();
             item.SetText(i.ToString());
-
             if (item.TryGetComponent<LevelItemView>(out var levelItemView))
                 levelItemView.Init(levelDto);
+
+            levelDto.NextLevel = i < levels.Count ? levels[i] : null;
         }
 
         if (_WorldName) _WorldName.text = _LevelService.CurrentWorld.Name;
@@ -82,5 +82,4 @@ public class BattleTabView : MonoBehaviour
         if (_PrevButton) _PrevButton.SetActive(_LevelService.HasPrevWorld);
         if (_NextButotn) _NextButotn.SetActive(_LevelService.HasNextWorld);
     }
-
 }

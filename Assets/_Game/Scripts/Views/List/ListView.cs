@@ -65,8 +65,5 @@ public class ListView : MonoBehaviour
         }
     }
 
-    public ItemView CreateItem()
-    {
-        return Instantiate(_ItemPrefab, transform);
-    }
+    public ItemView CreateItem() => Instantiate(_ItemPrefab, transform);
 }

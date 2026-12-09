@@ -19,7 +19,6 @@ public class WorldLevelData
     public string Id;
     public string Name;
     public bool Locked;
-    // public List<int> UnlockedLevels;
     public int LevelUnlocked;
     public int MaxLevel;
 }
