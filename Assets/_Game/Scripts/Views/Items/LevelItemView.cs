@@ -5,7 +5,40 @@ public class LevelItemView : ButtonView
     [SerializeField] GameObject _LockedView;
     [SerializeField] GameObject _SelectedView;
 
+    [SerializeField] bool _seleted = false;
+    [SerializeField] bool _locked = true;
+
+    public bool Seledted
+    {
+        get => _seleted;
+        set
+        {
+            _seleted = value;
+            SetShow(_SelectedView, _seleted);
+        }
+    }
+    public bool Locked
+    {
+        get => _locked;
+        set
+        {
+            _locked = value;
+            SetShow(_LockedView, _locked);
+        }
+    }
+
     public LevelDto Dto;
+
+    void OnValidate()
+    {
+        SetShow(_SelectedView, Seledted);
+        SetShow(_LockedView, Locked);
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+    }
 
     protected override void HandleClick()
     {
@@ -18,23 +51,24 @@ public class LevelItemView : ButtonView
         Dto = dto;
         if (Dto == null) return;
 
-        SetShow(_LockedView, Dto.Locked);
-        SetShow(_SelectedView, false);
-        SetInteractable(!Dto.Locked);
+        Locked = Dto.Locked;
+        Seledted = false;
+    }
+
+    void UpdateView()
+    {
+        SetShow(_SelectedView, Seledted);
+        SetShow(_LockedView, Locked);
+        SetInteractable(!Locked);
     }
 
     public override void Enable()
     {
-        SetShow(_SelectedView, false);
+        Seledted = false;
     }
     public override void Disable()
     {
-        SetShow(_SelectedView, true);
-    }
-
-    void SetLock(bool isShow)
-    {
-        if (_LockedView) _LockedView.SetActive(isShow);
+        Seledted = true;
     }
 
     void SetShow(GameObject obj, bool isShow)

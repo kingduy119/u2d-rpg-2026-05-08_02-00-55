@@ -152,7 +152,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4776882543047347915
 RectTransform:
   m_ObjectHideFlags: 0
@@ -362,6 +362,8 @@ MonoBehaviour:
   _Text: {fileID: 0}
   _LockedView: {fileID: 4040592911065965442}
   _SelectedView: {fileID: 7060987965450166716}
+  Seledted: 0
+  Locked: 1
   Dto: {fileID: 0}
 --- !u!114 &8877197250199971521
 MonoBehaviour:
@@ -424,7 +426,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4215648832329533394
 RectTransform:
   m_ObjectHideFlags: 0

@@ -6,31 +6,6 @@ using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
 
-public class LevelData
-{
-    public string Id;
-    public string Name;
-    public bool Locked;
-}
-
-[Serializable]
-public class WorldLevelData
-{
-    public string Id;
-    public string Name;
-    public bool Locked;
-    public int LevelUnlocked;
-    public int MaxLevel;
-}
-
-[Serializable]
-public class WorldLevelEntryData
-{
-    public int WorldTotal = 0;
-    public int WorldUnlocked = 0;
-    public Dictionary<string, WorldLevelData> Datas = new();
-}
-
 public class DBLevel : DBRoot
 {
     public UserData User;

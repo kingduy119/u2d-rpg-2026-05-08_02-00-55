@@ -22,6 +22,7 @@ public class GamePlayController : IStartable, IDisposable, ITickable
     [Inject] readonly public GamePlayResourceView ResourceView;
 
     [Inject] readonly AdsManager _AdsManager;
+    [Inject] readonly GameManager _GameManager;
 
     public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
     public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
@@ -51,6 +52,8 @@ public class GamePlayController : IStartable, IDisposable, ITickable
 
     public void Dispose()
     {
+        if (_GameManager != null) _GameManager.GameSpeed = 1;
+
         ProfileSerice.gResources.Reset();
 
         CterEvent.Shoot -= Character_Shoot;

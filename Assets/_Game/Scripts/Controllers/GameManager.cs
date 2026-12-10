@@ -33,6 +33,7 @@ public class GameManager : IAsyncStartable, IDisposable
     {
         GameSpeed = GameSpeed == 1 ? 2 : 1;
         Time.timeScale = Time.timeScale == 1 ? 2 : 1;
+        OnChange?.Invoke();
     }
 
     public async UniTask StartAsync(CancellationToken cancellation = default)

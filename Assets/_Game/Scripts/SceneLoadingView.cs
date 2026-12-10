@@ -12,7 +12,7 @@ public class SceneLoadingView : MonoBehaviour
     [SerializeField] private TMP_Text _progressText;
     [SerializeField] private TMP_Text _dataText;
 
-    [Inject] DownloadService _downloadService;
+    [Inject] readonly DownloadService _downloadService;
 
     void Awake()
     {
@@ -22,7 +22,7 @@ public class SceneLoadingView : MonoBehaviour
 
     private void Start()
     {
-        _downloadService.StartLoading(this).Forget();
+        _downloadService?.StartLoading(this).Forget();
     }
 
     public void UpdateProgress(float percent, long downloaded, long total)

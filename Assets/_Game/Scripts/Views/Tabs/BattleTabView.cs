@@ -19,9 +19,17 @@ public class BattleTabView : MonoBehaviour
 
     void Start()
     {
-        UpdateView();
+        // UpdateView();
+        // _LevelService.LoadWorldLevels().Forget();
 
-        _LevelService.LoadWorldLevels().Forget();
+        _LevelListView.ClearChilds();
+        LoadData().Forget();
+    }
+
+    async UniTaskVoid LoadData()
+    {
+        await _LevelService.LoadWorldLevels();
+        UpdateView();
     }
 
     void OnEnable()

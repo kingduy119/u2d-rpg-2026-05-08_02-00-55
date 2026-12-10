@@ -3,11 +3,20 @@ using System.Collections.Generic;
 using Characters;
 using UnityEngine;
 
+[Serializable]
+public class LevelData
+{
+    public string Id;
+    public string Name;
+    // public bool Locked;
+}
+
 [CreateAssetMenu(fileName = "LevelDto", menuName = "Level/LevelDto")]
 public class LevelDto : ScriptableObject
 {
     public string Id;
     public bool Locked;
+    public bool Unlocked => !Locked;
     public List<Wave> Waves;
     public ResourceData Reward;
     public LevelDto NextLevel;
@@ -50,4 +59,9 @@ public class LevelDto : ScriptableObject
         public List<Slot> Slots = new();
     }
 
+    public LevelData Data => new()
+    {
+        Id = Id,
+        Name = name,
+    };
 }
