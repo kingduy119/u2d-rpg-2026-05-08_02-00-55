@@ -22,10 +22,22 @@ public class SceneLoadingView : MonoBehaviour
 
     private void Start()
     {
-        _downloadService?.StartLoading(this).Forget();
+        _downloadService?.StartLoading().Forget();
     }
 
-    public void UpdateProgress(float percent, long downloaded, long total)
+    void OnEnable()
+    {
+        if (_downloadService == null) return;
+        _downloadService.OnProgress += OnProgress;
+    }
+
+    void OnDisable()
+    {
+        if (_downloadService == null) return;
+        _downloadService.OnProgress -= OnProgress;
+    }
+
+    public void OnProgress(float percent, long downloaded, long total)
     {
         _progressSlider.value = percent;
         _progressText.text = $"{percent * 100:F2}%";

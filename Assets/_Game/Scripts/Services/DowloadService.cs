@@ -27,8 +27,9 @@ IDisposable
         // AddressableLabels.Projectile
     };
 
-    SceneLoadingView _SceneLoadingView;
     readonly FactoryService _factoryService;
+
+    public Action<float, long, long> OnProgress;
 
     public DownloadService(
         FactoryService factoryService
@@ -57,7 +58,7 @@ IDisposable
             totalSize = await sizeHandle.ToUniTask();
             if (totalSize > 0)
             {
-                _SceneLoadingView.UpdateProgress(percentComplete, downloadedSize, totalSize);
+                OnProgress?.Invoke(percentComplete, downloadedSize, totalSize);
 
                 var downloadHandle = Addressables.DownloadDependenciesAsync(keys, Addressables.MergeMode.Union);
                 await HandleProgress(downloadHandle, "Download Failed");
@@ -76,10 +77,8 @@ IDisposable
     bool HasSyncAssets;
     string loadingSceneName = SceneEvents.GAME_AUTH;
 
-    public async UniTask StartLoading(SceneLoadingView view)
+    public async UniTask StartLoading()
     {
-        _SceneLoadingView = view;
-
         if (!HasSyncAssets)
         {
             await SyncAssets();
@@ -132,7 +131,8 @@ IDisposable
             var status = handle.GetDownloadStatus();
             downloadedSize = status.DownloadedBytes;
             percentComplete = status.Percent;
-            _SceneLoadingView.UpdateProgress(percentComplete, downloadedSize, totalSize);
+
+            OnProgress?.Invoke(percentComplete, downloadedSize, totalSize);
             await UniTask.Delay(500);
         }
 
@@ -145,7 +145,8 @@ IDisposable
             var finalStatus = handle.GetDownloadStatus();
             downloadedSize = finalStatus.DownloadedBytes;
             percentComplete = 1f;
-            _SceneLoadingView.UpdateProgress(percentComplete, downloadedSize, totalSize);
+
+            OnProgress?.Invoke(percentComplete, downloadedSize, totalSize);
         }
 
         await UniTask.Delay(500);

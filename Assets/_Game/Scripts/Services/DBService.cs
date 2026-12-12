@@ -29,25 +29,6 @@ public class DBService : IStartable
         });
     }
 
-    // public async UniTask Run(Func<UniTask> action, string name, Action onSuccess = null, Action<string> onError = null)
-    // {
-    //     try
-    //     {
-    //         await action();
-    //     }
-    //     catch (OperationCanceledException)
-    //     {
-    //         Debug.LogError("OperationCanceledException");
-    //         onError?.Invoke("OperationCanceledException");
-    //     }
-    //     catch (Exception e)
-    //     {
-    //         Debug.LogError($"{name} Error: {e.Message}");
-    //         onError?.Invoke(e.Message);
-    //     }
-    //     onSuccess?.Invoke();
-    // }
-
     public async UniTask<bool> Run(Func<UniTask> action, string name, Action onSuccess = default)
     {
         try

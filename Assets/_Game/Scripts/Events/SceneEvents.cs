@@ -72,7 +72,11 @@ public static class GameDefenseEvents
 
 public static class GameEvents
 {
+    public static Action<int> LoadingBar;
     public static Action<GameEventsEnum> ButtonClick;
+
+    public static Action<WorldLevelDto> WorldLevelUnlock;
+    public static Action<LevelDto> LevelUnlock;
 }
 
 public enum GameEventsEnum

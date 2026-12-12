@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81fa811fc377b4109bb8d6ff7bd92aca, type: 3}
   m_Name: W1_Level 2
   m_EditorClassIdentifier: Assembly-CSharp::LevelDto
-  Id: 
-  Locked: 0
+  Id: World_1_2
+  Locked: 1
   Waves:
   - Reward:
       Food: 50
@@ -25,5 +25,5 @@ MonoBehaviour:
   Reward:
     Diamond: 0
     Gold: 500
-  NextLevel: {fileID: 0}
+  NextLevel: {fileID: 11400000, guid: fd0d3d0e9ad66458386962703e6bb2af, type: 2}
   RelatedLevels: []

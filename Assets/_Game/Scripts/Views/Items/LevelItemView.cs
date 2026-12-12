@@ -53,6 +53,7 @@ public class LevelItemView : ButtonView
 
         Locked = Dto.Locked;
         Seledted = false;
+        UpdateView();
     }
 
     void UpdateView()

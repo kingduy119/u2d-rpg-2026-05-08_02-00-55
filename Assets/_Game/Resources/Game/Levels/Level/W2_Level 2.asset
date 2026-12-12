@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81fa811fc377b4109bb8d6ff7bd92aca, type: 3}
   m_Name: W2_Level 2
   m_EditorClassIdentifier: Assembly-CSharp::LevelDto
-  Id: 
+  Id: W2_Level_2
   Locked: 1
   Waves:
   - Reward:

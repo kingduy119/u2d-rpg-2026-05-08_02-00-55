@@ -37,7 +37,11 @@ public class LevelDto : ScriptableObject
         return iWave < Waves.Count;
     }
 
-    public void Unlock() => Locked = false;
+    public void Unlock()
+    {
+        Locked = false;
+        GameEvents.LevelUnlock?.Invoke(this);
+    }
     public void UnlockRelatedLevels()
     {
         foreach (var level in RelatedLevels)

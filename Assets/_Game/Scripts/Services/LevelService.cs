@@ -1,15 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Firebase.Database;
 using Newtonsoft.Json;
+using Unity.Collections;
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
 public class LevelService : LevelServiceDB
 {
-    List<WorldLevelDto> WorldLevels => _WorldLevelDict.Values.ToList();
 
     int WorldIndex = 0;
     int WorlTotal => _WorldLevelDict.Count;
@@ -17,31 +19,60 @@ public class LevelService : LevelServiceDB
     public bool HasLevelSelected => LevelSelected != null;
     public bool HasNextWorld => WorldIndex < WorlTotal - 1;
     public bool HasPrevWorld => WorldIndex > 0;
-    public WorldLevelDto CurrentWorld => WorldLevels[WorldIndex];
 
-    public Action OnChange;
+    List<WorldLevelDto> WorldLevels => _WorldLevelDict.Values.ToList();
+    public WorldLevelDto CurrentWorld => WorldLevels[WorldIndex];
 
     public override void Start()
     {
         debug = true;
+        GameEvents.WorldLevelUnlock += WorldLevelUnlock;
+        GameEvents.LevelUnlock += LevelUnlock;
+
         Init();
     }
 
-    protected override void Init()
+    public override void Dispose()
     {
-        base.Init();
-        if (WorldLevels.Count > 0)
+        GameEvents.WorldLevelUnlock -= WorldLevelUnlock;
+        GameEvents.LevelUnlock -= LevelUnlock;
+    }
+
+    void Init()
+    {
+        _WorldLevelDict = AllWorldLevels
+            .Where(x => x != null)
+            .GroupBy(x => x.Id)
+            .ToDictionary(x => x.Key, x => x.First());
+
+        if (_WorldLevelDict.Count > 0)
         {
             CurrentWorld.Unlock();
             LevelSelected = CurrentWorld.Levels[0];
         }
     }
 
+    void WorldLevelUnlock(WorldLevelDto worldDto)
+    {
+        if (EntryData.WorldLevels.Keys.Contains(worldDto.Id)) return;
+
+        var data = worldDto.Data;
+        EntryData.WorldLevels[worldDto.Id] = data;
+        SaveWorldAsync(data).Forget();
+    }
+    void LevelUnlock(LevelDto level)
+    {
+        if (EntryData.Levels.Keys.Contains(level.Id)) return;
+
+        var data = level.Data;
+        EntryData.Levels[level.Id] = data;
+        SaveLevelAsync(data).Forget();
+    }
+
     public void UnlockNextLevel()
     {
         if (CurrentWorld == null || LevelSelected == null) return;
 
-        // LevelSelected.UnlockRelatedLevels();
 
         int levelIdx = CurrentWorld.Levels.IndexOf(LevelSelected);
         if (levelIdx < CurrentWorld.Levels.Count - 1)
@@ -52,11 +83,6 @@ public class LevelService : LevelServiceDB
             if (nextLevel != null && nextLevel.Unlocked) return;
 
             CurrentWorld.Levels[nextLevelIdx].Unlock();
-            SaveLevelAsync(nextLevel.Data);
-            // CurrentWorld.LevelUnlocked += 1;
-
-            // EntryData.Datas[CurrentWorld.Id] = CurrentWorld.WorldLevelData;
-            // SaveWorldAsync(CurrentWorld.WorldLevelData).Forget();
         }
         else
         {
@@ -66,9 +92,8 @@ public class LevelService : LevelServiceDB
                 var nextWorldLevel = AllWorldLevels[nextWorldIdx];
                 nextWorldLevel.Unlock();
 
-                EntryData.Datas[nextWorldLevel.Id] = nextWorldLevel.Data;
+                EntryData.WorldLevels[nextWorldLevel.Id] = nextWorldLevel.Data;
 
-                SaveWorldAsync(nextWorldLevel.Data).Forget();
             }
         }
     }
@@ -109,46 +134,52 @@ public class LevelService : LevelServiceDB
 public class LevelServiceDB : Service
 {
     readonly string DBKey = "users-levels";
-
     [Inject] readonly protected DBService m_DBService;
     [Inject] readonly protected ProfileSerice m_ProfileService;
     [Inject] protected readonly List<WorldLevelDto> AllWorldLevels;
 
+    public Action OnChange;
+
     protected WorldLevelEntryData EntryData = new();
-    readonly protected Dictionary<string, WorldLevelDto> _WorldLevelDict = new();
+    protected Dictionary<string, WorldLevelDto> _WorldLevelDict;
     readonly protected Dictionary<string, LevelDto> _LevelDict = new();
 
     DatabaseReference EndPoint => m_DBService.db.Child(DBKey).Child(m_ProfileService.User.UserId);
+    bool EndPointLoding() => m_DBService != null && m_ProfileService != null && m_ProfileService.User != null;
 
-    // public UniTask SaveAsync() =>
-    //     m_DBService.Run(() => EndPoint
-    //         .SetRawJsonValueAsync(JsonConvert.SerializeObject(EntryData))
-    //         .AsUniTask(),
-    //         "SaveWorldLevel");
 
-    public UniTask SaveWorldAsync(WorldLevelData data) =>
-        m_DBService.Run(() => EndPoint
-            .Child("Datas")
+    public async UniTask SaveWorldAsync(WorldLevelData data)
+    {
+        await UniTask.WaitUntil(EndPointLoding);
+
+        await m_DBService.Run(() => EndPoint
+            .Child("WorldLevels")
             .Child(data.Id)
             .SetRawJsonValueAsync(JsonConvert.SerializeObject(data))
             .AsUniTask(),
             "SaveWorldAsync");
+    }
 
-    public UniTask SaveLevelAsync(LevelData data) =>
-        m_DBService.Run(() => EndPoint
+
+    public async UniTask SaveLevelAsync(LevelData data)
+    {
+        await UniTask.WaitUntil(EndPointLoding);
+
+        await m_DBService.Run(() => EndPoint
             .Child("Levels")
             .Child(data.Id)
             .SetRawJsonValueAsync(JsonConvert.SerializeObject(data))
             .AsUniTask(),
             "SaveLevelAsync");
+    }
+
 
     public async UniTask LoadWorldLevels()
     {
-        await UniTask.WaitUntil(() => m_DBService != null && m_ProfileService != null && m_ProfileService.User != null);
+        await UniTask.WaitUntil(EndPointLoding);
 
         await m_DBService.Run(async () =>
         {
-
             var snap = await m_DBService.db
                 .Child(DBKey)
                 .Child(m_ProfileService.User.UserId)
@@ -165,25 +196,14 @@ public class LevelServiceDB : Service
 
     void EntryDataSync()
     {
-        if (EntryData == null || EntryData.Datas == null) return;
+        if (EntryData == null || EntryData.WorldLevels == null) return;
 
-        foreach (var worldData in EntryData.Datas.Values.ToList())
+        foreach (var worldData in EntryData.WorldLevels.Values.ToList())
         {
-            if (_WorldLevelDict.TryGetValue(worldData.Id, out var worldLevel))
-                worldLevel.SyncData(worldData);
+            if (_WorldLevelDict.TryGetValue(worldData.Id, out var worldLevelDto))
+                worldLevelDto.SyncData(EntryData.Levels);
         }
-    }
 
-    protected virtual void Init()
-    {
-        foreach (var world in AllWorldLevels)
-        {
-            if (world != null && !_WorldLevelDict.ContainsKey(world.Id))
-            {
-                world.Reset();
-                _WorldLevelDict.Add(world.Id, world);
-            }
-        }
+        OnChange?.Invoke();
     }
-
 }
