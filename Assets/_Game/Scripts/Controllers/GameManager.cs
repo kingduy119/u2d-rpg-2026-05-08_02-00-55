@@ -26,15 +26,20 @@ public class GameManager : IAsyncStartable, IDisposable
     [Inject] readonly AdsManager _AdsManager;
     [Inject] readonly AdsSettingSO _AdsSettingSO;
 
-    public Action OnChange;
 
-    public int GameSpeed = 1;
-    public void GameSpeedUp()
+    public Action OnChange;
+    int _gameSpeed = 1;
+    public int GameSpeed
     {
-        GameSpeed = GameSpeed == 1 ? 2 : 1;
-        Time.timeScale = Time.timeScale == 1 ? 2 : 1;
-        OnChange?.Invoke();
+        get => _gameSpeed;
+        set
+        {
+            _gameSpeed = Mathf.Clamp(value, 1, 2);
+            Time.timeScale = value;
+            OnChange?.Invoke();
+        }
     }
+    public void GameSpeedUp() => GameSpeed++;
 
     public async UniTask StartAsync(CancellationToken cancellation = default)
     {

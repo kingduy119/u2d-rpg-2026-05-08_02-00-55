@@ -9,7 +9,7 @@ using System.Linq;
 using Unity.VisualScripting;
 using AdsLib;
 
-public class GamePlayController : IStartable, IDisposable, ITickable
+public class GamePlayProperties
 {
     [Inject] readonly public FactoryService Factory;
     [Inject] readonly public ProfileSerice ProfileSerice;
@@ -21,13 +21,34 @@ public class GamePlayController : IStartable, IDisposable, ITickable
     [Inject] readonly public GamePlayUIView UIView;
     [Inject] readonly public GamePlayResourceView ResourceView;
 
-    [Inject] readonly AdsManager _AdsManager;
-    [Inject] readonly GameManager _GameManager;
+    [Inject] readonly protected AdsManager _AdsManager;
+    [Inject] readonly protected GameManager _GameManager;
 
     public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
     public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
     public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
     public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
+}
+
+public class GamePlayController : GamePlayProperties, IStartable, IDisposable, ITickable
+{
+    // [Inject] readonly public FactoryService Factory;
+    // [Inject] readonly public ProfileSerice ProfileSerice;
+    // [Inject] readonly public InputService Input;
+    // [Inject] readonly public LevelService LevelService;
+
+
+    // [Inject] readonly public GamePlayTilemapView Tilemap;
+    // [Inject] readonly public GamePlayUIView UIView;
+    // [Inject] readonly public GamePlayResourceView ResourceView;
+
+    // [Inject] readonly AdsManager _AdsManager;
+    // [Inject] readonly GameManager _GameManager;
+
+    // public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
+    // public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
+    // public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
+    // public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
 
     public readonly StateMachine States = new();
     public IState IdleState;

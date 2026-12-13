@@ -8,7 +8,7 @@ public class GamePlayLS : LifetimeScope
 
     protected override void Configure(IContainerBuilder builder)
     {
-        builder.RegisterEntryPoint<GamePlayController>(Lifetime.Singleton);
+        builder.RegisterEntryPoint<GamePlayController>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<InputService>(Lifetime.Singleton).AsSelf();
 
         builder.RegisterInstance<IControlsSettings>(_controlsSettings);

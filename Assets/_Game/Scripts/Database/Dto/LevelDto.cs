@@ -29,6 +29,10 @@ public class LevelDto : ScriptableObject
     public void Reset()
     {
         Locked = true;
+    }
+
+    public void ResetState()
+    {
         iWave = 0;
     }
     public bool NextWave()

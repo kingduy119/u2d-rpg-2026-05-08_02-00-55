@@ -15,11 +15,11 @@ public class LevelService : LevelServiceDB
 
     int WorldIndex = 0;
     int WorlTotal => _WorldLevelDict.Count;
-    public LevelDto LevelSelected;
     public bool HasLevelSelected => LevelSelected != null;
     public bool HasNextWorld => WorldIndex < WorlTotal - 1;
     public bool HasPrevWorld => WorldIndex > 0;
 
+    public LevelDto LevelSelected;
     List<WorldLevelDto> WorldLevels => _WorldLevelDict.Values.ToList();
     public WorldLevelDto CurrentWorld => WorldLevels[WorldIndex];
 
@@ -87,9 +87,9 @@ public class LevelService : LevelServiceDB
         else
         {
             int nextWorldIdx = WorldIndex + 1;
-            if (nextWorldIdx < WorlTotal - 1 && AllWorldLevels[nextWorldIdx].Locked)
+            if (nextWorldIdx < WorlTotal && WorldLevels[nextWorldIdx].Locked)
             {
-                var nextWorldLevel = AllWorldLevels[nextWorldIdx];
+                var nextWorldLevel = WorldLevels[nextWorldIdx];
                 nextWorldLevel.Unlock();
 
                 EntryData.WorldLevels[nextWorldLevel.Id] = nextWorldLevel.Data;
@@ -111,6 +111,7 @@ public class LevelService : LevelServiceDB
     {
         if (LevelSelected == null) return;
 
+        LevelSelected.ResetState();
         SceneEvents.ChangeScene?.Invoke(SceneEnums.GamePlay.ToString());
     }
 
@@ -145,12 +146,12 @@ public class LevelServiceDB : Service
     readonly protected Dictionary<string, LevelDto> _LevelDict = new();
 
     DatabaseReference EndPoint => m_DBService.db.Child(DBKey).Child(m_ProfileService.User.UserId);
-    bool EndPointLoding() => m_DBService != null && m_ProfileService != null && m_ProfileService.User != null;
+    bool EndPointLoading() => m_DBService != null && m_ProfileService != null && m_ProfileService.User != null;
 
 
     public async UniTask SaveWorldAsync(WorldLevelData data)
     {
-        await UniTask.WaitUntil(EndPointLoding);
+        await UniTask.WaitUntil(EndPointLoading);
 
         await m_DBService.Run(() => EndPoint
             .Child("WorldLevels")
@@ -163,7 +164,7 @@ public class LevelServiceDB : Service
 
     public async UniTask SaveLevelAsync(LevelData data)
     {
-        await UniTask.WaitUntil(EndPointLoding);
+        await UniTask.WaitUntil(EndPointLoading);
 
         await m_DBService.Run(() => EndPoint
             .Child("Levels")
@@ -176,7 +177,7 @@ public class LevelServiceDB : Service
 
     public async UniTask LoadWorldLevels()
     {
-        await UniTask.WaitUntil(EndPointLoding);
+        await UniTask.WaitUntil(EndPointLoading);
 
         await m_DBService.Run(async () =>
         {
@@ -201,7 +202,10 @@ public class LevelServiceDB : Service
         foreach (var worldData in EntryData.WorldLevels.Values.ToList())
         {
             if (_WorldLevelDict.TryGetValue(worldData.Id, out var worldLevelDto))
+            {
                 worldLevelDto.SyncData(EntryData.Levels);
+            }
+
         }
 
         OnChange?.Invoke();

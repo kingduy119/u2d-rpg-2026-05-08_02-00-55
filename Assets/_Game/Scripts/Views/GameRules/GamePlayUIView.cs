@@ -10,31 +10,34 @@ public class GamePlayUIView : MonoBehaviour
 
     [SerializeField] ButtonView _SpeedUpButton;
 
-    [Inject] readonly GameManager GameManager;
+    [Inject] readonly GameManager _GameManager;
 
     public CardSelectView CardSelectView;
     public ListView PlayerHealth;
 
     void Start()
     {
-        GameManager_OnChange();
+        OnChange();
     }
 
     void OnEnable()
     {
-        if (GameManager != null) GameManager.OnChange += GameManager_OnChange;
-        if (_SpeedUpButton) _SpeedUpButton.OnClick += GameManager.GameSpeedUp;
+        if (_GameManager == null) return;
+
+        _GameManager.OnChange += OnChange;
+        if (_SpeedUpButton) _SpeedUpButton.OnClick += _GameManager.GameSpeedUp;
     }
 
     void OnDisable()
     {
-        if (GameManager != null) GameManager.OnChange -= GameManager_OnChange;
-        if (_SpeedUpButton) _SpeedUpButton.OnClick -= GameManager.GameSpeedUp;
+        if (_GameManager == null) return;
+        _GameManager.OnChange -= OnChange;
+        if (_SpeedUpButton) _SpeedUpButton.OnClick -= _GameManager.GameSpeedUp;
     }
 
-    void GameManager_OnChange()
+    void OnChange()
     {
-        if (_SpeedUpButton) _SpeedUpButton.SetText("x" + GameManager.GameSpeed.ToString());
+        if (_SpeedUpButton && _GameManager != null) _SpeedUpButton.SetText("x" + _GameManager.GameSpeed.ToString());
     }
 
     public void RefreshListCard()

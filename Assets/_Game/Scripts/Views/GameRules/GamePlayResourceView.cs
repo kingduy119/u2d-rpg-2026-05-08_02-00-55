@@ -11,11 +11,6 @@ public class GamePlayResourceView : MonoBehaviour
 
     [Inject] readonly public ProfileSerice _ProfileService;
 
-    void Awake()
-    {
-        Debug.Log($"_ProfileService: {_ProfileService != null}");
-    }
-
     void OnEnable()
     {
         if (_ProfileService != null) _ProfileService.gResources.OnChange += UpdateView;
