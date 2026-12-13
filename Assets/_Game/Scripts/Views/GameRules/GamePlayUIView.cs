@@ -1,16 +1,19 @@
 using TMPro;
 using UnityEngine;
 using VContainer;
+using Cysharp.Threading.Tasks;
 
 public class GamePlayUIView : MonoBehaviour
 {
     [SerializeField] GameObject _startButton;
     [SerializeField] GameObject _confirmPopup;
     [SerializeField] TMP_Text _confirmMessage;
+    [SerializeField] TMP_Text _waveText;
+
 
     [SerializeField] ButtonView _SpeedUpButton;
 
-    [Inject] readonly GameManager _GameManager;
+    [Inject] readonly GamePlayController _GamePlay;
 
     public CardSelectView CardSelectView;
     public ListView PlayerHealth;
@@ -22,31 +25,54 @@ public class GamePlayUIView : MonoBehaviour
 
     void OnEnable()
     {
-        if (_GameManager == null) return;
+        if (_GamePlay != null)
+        {
+            _GamePlay.OnChange += OnChange;
+            _GamePlay.OnNoticeMatch += OnNoticeMatch;
+            _GamePlay.OnRefreshCards += OnRefreshCards;
 
-        _GameManager.OnChange += OnChange;
-        if (_SpeedUpButton) _SpeedUpButton.OnClick += _GameManager.GameSpeedUp;
+            if (_SpeedUpButton) _SpeedUpButton.OnClick += _GamePlay.GameSpeedUp;
+        }
     }
 
     void OnDisable()
     {
-        if (_GameManager == null) return;
-        _GameManager.OnChange -= OnChange;
-        if (_SpeedUpButton) _SpeedUpButton.OnClick -= _GameManager.GameSpeedUp;
+        if (_GamePlay != null)
+        {
+            _GamePlay.OnChange -= OnChange;
+            _GamePlay.OnNoticeMatch = OnNoticeMatch;
+            _GamePlay.OnRefreshCards -= OnRefreshCards;
+
+            if (_SpeedUpButton) _SpeedUpButton.OnClick -= _GamePlay.GameSpeedUp;
+        }
     }
 
     void OnChange()
     {
-        if (_SpeedUpButton && _GameManager != null) _SpeedUpButton.SetText("x" + _GameManager.GameSpeed.ToString());
+        if (_GamePlay != null && _SpeedUpButton) _SpeedUpButton.SetText("x" + _GamePlay.GameSpeed.ToString());
+
+        ShowStateUI().Forget();
     }
 
-    public void RefreshListCard()
+    public void OnRefreshCards()
     {
-        if (CardSelectView == null) return;
-        CardSelectView.RefreshListCard();
+        if (CardSelectView != null) CardSelectView.RefreshListCard();
     }
 
-    public void IdleExit()
+    async UniTask ShowStateUI()
+    {
+        Debug.Log("ShowStateUI");
+        await UniTask.WaitUntil(() => _GamePlay != null && _GamePlay.States != null);
+
+        if (_GamePlay.States.CurrentState is GamePlayStartState)
+            ShowPlayStateUI();
+        else //GamePlayIdleState
+            ShowIdleStateUI();
+
+        Debug.Log($"ShowStateUI Done: {_GamePlay.States.CurrentState is GamePlayStartState}");
+    }
+
+    public void ShowPlayStateUI() // public void IdleExit()
     {
         if (CardSelectView != null) CardSelectView.gameObject.SetActive(false);
         if (_SpeedUpButton != null) _SpeedUpButton.gameObject.SetActive(true);
@@ -54,7 +80,7 @@ public class GamePlayUIView : MonoBehaviour
         _startButton.SetActive(false);
     }
 
-    public void IdleEnter()
+    public void ShowIdleStateUI() // public void IdleEnter()
     {
         if (CardSelectView != null) CardSelectView.gameObject.SetActive(true);
         if (_SpeedUpButton != null) _SpeedUpButton.gameObject.SetActive(false);
@@ -63,7 +89,8 @@ public class GamePlayUIView : MonoBehaviour
         _confirmPopup.SetActive(false);
     }
 
-    public void ShowConfirm(string message = "")
+    // public void ShowConfirm(string message = "")
+    public void OnNoticeMatch(string message = "")
     {
         _confirmMessage.text = message;
         _confirmPopup.SetActive(true);

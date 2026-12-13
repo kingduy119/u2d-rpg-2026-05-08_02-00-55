@@ -10,8 +10,10 @@ public class GamePlayIdleState : GameplayState
     {
         GamePlayEvents.CterCardSelect += Controller.CterCardSelect;
 
-        Controller.UIView.IdleEnter();
-        Controller.UIView.RefreshListCard();
+        // Controller.UIView.IdleEnter();
+        // Controller.UIView.RefreshListCard();
+        Controller.OnChange?.Invoke();
+        Controller.OnRefreshCards?.Invoke();
 
         Controller.SpawnEnemies();
         Controller.SpawnPlayers();
@@ -33,7 +35,7 @@ public class GamePlayIdleState : GameplayState
     {
         GamePlayEvents.CterCardSelect -= Controller.CterCardSelect;
 
-        Controller.UIView.IdleExit();
+        // Controller.UIView.IdleExit();
     }
 
     private void OnPointerDown()

@@ -18,43 +18,43 @@ public class GamePlayProperties
 
 
     [Inject] readonly public GamePlayTilemapView Tilemap;
-    [Inject] readonly public GamePlayUIView UIView;
+    // [Inject] readonly public GamePlayUIView UIView;
     [Inject] readonly public GamePlayResourceView ResourceView;
 
     [Inject] readonly protected AdsManager _AdsManager;
-    [Inject] readonly protected GameManager _GameManager;
+    // [Inject] readonly protected GameManager _GameManager;
 
     public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
     public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
     public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
     public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
-}
-
-public class GamePlayController : GamePlayProperties, IStartable, IDisposable, ITickable
-{
-    // [Inject] readonly public FactoryService Factory;
-    // [Inject] readonly public ProfileSerice ProfileSerice;
-    // [Inject] readonly public InputService Input;
-    // [Inject] readonly public LevelService LevelService;
-
-
-    // [Inject] readonly public GamePlayTilemapView Tilemap;
-    // [Inject] readonly public GamePlayUIView UIView;
-    // [Inject] readonly public GamePlayResourceView ResourceView;
-
-    // [Inject] readonly AdsManager _AdsManager;
-    // [Inject] readonly GameManager _GameManager;
-
-    // public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
-    // public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
-    // public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
-    // public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
 
     public readonly StateMachine States = new();
     public IState IdleState;
     public IState StartState;
 
     public List<GameObject> PlayerHealths;
+
+    public Action<string> OnNoticeMatch;
+    public Action OnRefreshCards;
+    public Action OnChange;
+    protected int _gameSpeed = 1;
+    protected bool _isDirty = false;
+    public int GameSpeed
+    {
+        get => _gameSpeed;
+        set
+        {
+            _gameSpeed = Mathf.Clamp(value, 1, 2);
+            Time.timeScale = value;
+            _isDirty = true;
+        }
+    }
+
+}
+
+public class GamePlayController : GamePlayProperties, IStartable, IDisposable, ITickable
+{
 
     public void Start()
     {
@@ -66,14 +66,26 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         CterEvent.Shoot += Character_Shoot;
         ButtonEvents.OnClick += ButtonEvents_OnClick;
 
-        PlayerHealths = UIView.PlayerHealth.GetItems();
+        // PlayerHealths = UIView.PlayerHealth.GetItems();
     }
 
-    public void Tick() => States.Execute();
+    public void GameSpeedUp() => GameSpeed++;
+
+    public void Tick()
+    {
+        States.Execute();
+
+        if (_isDirty)
+        {
+            _isDirty = false;
+            OnChange?.Invoke();
+        }
+    }
 
     public void Dispose()
     {
-        if (_GameManager != null) _GameManager.GameSpeed = 1;
+        // if (_GameManager != null) _GameManager.GameSpeed = 1;
+        GameSpeed = 1;
 
         ProfileSerice.gResources.Reset();
 
@@ -126,7 +138,8 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         Resources require = new() { Gold = 2 };
         if (ProfileSerice.gResources.Enough(require))
         {
-            UIView.RefreshListCard();
+            // UIView.RefreshListCard();
+            OnRefreshCards?.Invoke();
             ProfileSerice.gResources.Subtract(require);
         }
     }

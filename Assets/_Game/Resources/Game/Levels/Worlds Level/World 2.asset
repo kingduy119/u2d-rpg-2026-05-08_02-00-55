@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: World_2
   Name: World Map 2
   Locked: 1
+  LevelUnlocked: 0
   Levels:
   - {fileID: 11400000, guid: fa714a8750d5b4b19b90b1b161285984, type: 2}
   - {fileID: 11400000, guid: 1ebe3ffe874284e5e833d339d6d09bb2, type: 2}
-  PrevWorld: {fileID: 11400000, guid: 1086ff0a721ab4328939efc544a8a53b, type: 2}
-  NextWorld: {fileID: 11400000, guid: e1e1323d624d242feac2c9ec41f686d9, type: 2}
+  - {fileID: 11400000, guid: 9597126e667bc6a4e870c2a99d1b7d4a, type: 2}
+  RelatedWorlds: []

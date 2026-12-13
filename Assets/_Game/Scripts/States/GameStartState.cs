@@ -18,6 +18,8 @@ public class GamePlayStartState : GameplayState
 
     public override void Enter()
     {
+        Controller.OnChange?.Invoke();
+
         CterEvent.Dead += CterDead;
 
         foreach (var target in Enemies.Concat(Players))
@@ -55,7 +57,8 @@ public class GamePlayStartState : GameplayState
 
                 if (Enemies.Count <= 0)
                 {
-                    UIView.ShowConfirm("Winner");
+                    // UIView.ShowConfirm("Winner");
+                    Controller.OnNoticeMatch?.Invoke("Winner");
                     _stoped = true;
                 }
             }
@@ -72,7 +75,8 @@ public class GamePlayStartState : GameplayState
 
                 if (Players.Count <= 0)
                 {
-                    UIView.ShowConfirm("Lose");
+                    // UIView.ShowConfirm("Lose");
+                    Controller.OnNoticeMatch?.Invoke("Lose");
                     if (Controller.PlayerHealths.Count > 0)
                     {
                         var item = Controller.PlayerHealths[0];

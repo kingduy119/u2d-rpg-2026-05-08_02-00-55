@@ -1037,6 +1037,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30bcd5cda205e40d588a1a567de417e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NavSceneButtonView
+  _Text: {fileID: 0}
   _sceneName: GamePlay
 --- !u!1 &2015336746222354545
 GameObject:
@@ -1827,7 +1828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.54509807}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.22745098}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3327,6 +3328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3690c998eaa804492ad0ee28f1b9d9aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonView
+  _Text: {fileID: 0}
 --- !u!1 &4984541871815591296
 GameObject:
   m_ObjectHideFlags: 0
@@ -4761,6 +4763,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3690c998eaa804492ad0ee28f1b9d9aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonView
+  _Text: {fileID: 0}
 --- !u!1 &7566397505596310167
 GameObject:
   m_ObjectHideFlags: 0
@@ -5080,6 +5083,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3690c998eaa804492ad0ee28f1b9d9aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonView
+  _Text: {fileID: 0}
 --- !u!1 &8220858126290456752
 GameObject:
   m_ObjectHideFlags: 0
