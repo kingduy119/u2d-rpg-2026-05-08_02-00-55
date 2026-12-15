@@ -8,15 +8,14 @@ public class GamePlayIdleState : GameplayState
 
     public override void Enter()
     {
-        GamePlayEvents.CterCardSelect += Controller.CterCardSelect;
+        // GamePlayEvents.CterCardSelect += Controller.CterCardSelect;
 
-        // Controller.UIView.IdleEnter();
-        // Controller.UIView.RefreshListCard();
         Controller.OnChange?.Invoke();
-        Controller.OnRefreshCards?.Invoke();
+        Controller.OnIdleStateEnter?.Invoke();
+        // Controller.OnRefreshCards?.Invoke();
 
-        Controller.SpawnEnemies();
-        Controller.SpawnPlayers();
+        // Controller.SpawnEnemies();
+        // Controller.SpawnPlayers();
 
         Controller.FillResource();
 
@@ -33,9 +32,7 @@ public class GamePlayIdleState : GameplayState
 
     public override void Exit()
     {
-        GamePlayEvents.CterCardSelect -= Controller.CterCardSelect;
-
-        // Controller.UIView.IdleExit();
+        // GamePlayEvents.CterCardSelect -= Controller.CterCardSelect;
     }
 
     private void OnPointerDown()
@@ -54,32 +51,32 @@ public class GamePlayIdleState : GameplayState
     {
         if (_target == null) return;
 
-        var currentCell = Controller.Tilemap.WorldToCell(_target.GetPosition());
-        var prevCell = _target.Cell;
+        // var currentCell = Controller.Tilemap.WorldToCell(_target.GetPosition());
+        // var prevCell = _target.Cell;
 
-        if (Controller.Tilemap.ActiveCells.Contains(currentCell) && currentCell != prevCell)
-        {
-            Controller.PlayerObjects.TryGetValue(currentCell, out var other);
+        // if (Controller.Tilemap.ActiveCells.Contains(currentCell) && currentCell != prevCell)
+        // {
+        //     Controller.PlayerObjects.TryGetValue(currentCell, out var other);
 
-            if (other != null)
-            {
-                other.SetPosition(Controller.Tilemap.CellToWorld(prevCell));
-                other.Cell = prevCell;
-            }
-            _target.SetPosition(Controller.Tilemap.CellToWorld(currentCell));
-            _target.Cell = currentCell;
+        //     if (other != null)
+        //     {
+        //         other.SetPosition(Controller.Tilemap.CellToWorld(prevCell));
+        //         other.Cell = prevCell;
+        //     }
+        //     _target.SetPosition(Controller.Tilemap.CellToWorld(currentCell));
+        //     _target.Cell = currentCell;
 
-            Controller.PlayerObjects[currentCell] = _target;
-            Controller.PlayerObjects[prevCell] = other;
+        //     Controller.PlayerObjects[currentCell] = _target;
+        //     Controller.PlayerObjects[prevCell] = other;
 
-            Controller.PlayerMapSO.TryGetValue(currentCell, out var soCurrent);
-            Controller.PlayerMapSO.TryGetValue(prevCell, out var soPrev);
-            Controller.PlayerMapSO[currentCell] = soPrev;
-            Controller.PlayerMapSO[prevCell] = soCurrent;
-        }
-        else _target.SetPosition(Controller.Tilemap.CellToWorld(prevCell));
+        //     Controller.PlayerMapSO.TryGetValue(currentCell, out var soCurrent);
+        //     Controller.PlayerMapSO.TryGetValue(prevCell, out var soPrev);
+        //     Controller.PlayerMapSO[currentCell] = soPrev;
+        //     Controller.PlayerMapSO[prevCell] = soCurrent;
+        // }
+        // else _target.SetPosition(Controller.Tilemap.CellToWorld(prevCell));
 
-        Controller.Tilemap.HideTilemaps();
+        // Controller.Tilemap.HideTilemaps();
         _target = null;
     }
 
@@ -88,7 +85,7 @@ public class GamePlayIdleState : GameplayState
         if (_target == null) return;
 
         _target.MoveByPointer(Input.MouseWorldPosition);
-        Controller.Tilemap.ShowPreviewTile(_target.GetPosition());
+        // Controller.Tilemap.ShowPreviewTile(_target.GetPosition());
     }
 }
 

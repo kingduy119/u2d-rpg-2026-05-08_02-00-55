@@ -1,8 +1,12 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using Characters;
+using Cysharp.Threading.Tasks;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using VContainer;
 
 [RequireComponent(typeof(Grid))]
 public class GamePlayTilemapView : MonoBehaviour
@@ -15,14 +19,32 @@ public class GamePlayTilemapView : MonoBehaviour
     [SerializeField] private Tilemap _previewTilemap;
     [SerializeField] private Tilemap _enemyTilemap;
 
-
+    [Inject] readonly GamePlayController _Gameplay;
+    [Inject] readonly FactoryService _Factory;
+    [Inject] readonly ProfileSerice _Profile;
+    [Inject] readonly LevelService _LevelService;
 
     public List<GameObject> _enemies;
     public Grid TileGrid => _TileGrid;
 
     public readonly HashSet<Vector3Int> EnemyCells = new();
     public readonly HashSet<Vector3Int> ActiveCells = new();
-    private readonly Dictionary<Vector3, ITargetController> _map = new();
+
+
+    // public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
+    // public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
+    // private readonly Dictionary<Vector3, ITargetController> _map = new();
+    public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
+    public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
+
+    // List<TargetController> Enemies => EnemyObjects.Values
+    //     .Where(v => v != null)
+    //     .ToList();
+    // List<TargetController> Players => PlayerObjects.Values
+    //     .Where(v => v != null)
+    //     .ToList();
+    List<TargetController> Enemies => _Gameplay.Enemies;
+    List<TargetController> Players => _Gameplay.Players;
 
     void Awake()
     {
@@ -39,6 +61,145 @@ public class GamePlayTilemapView : MonoBehaviour
                 EnemyCells.Add(cell);
         }
         HideTilemaps();
+    }
+
+    void OnEnable()
+    {
+        GamePlayEvents.CterCardSelect += CterCardSelect;
+
+        if (_Gameplay != null)
+        {
+            _Gameplay.OnIdleStateEnter += OnIdleStateEnter;
+            _Gameplay.OnPlayStateEnter += OnPlayStateEnter;
+        }
+    }
+
+    void OnDisable()
+    {
+        GamePlayEvents.CterCardSelect -= CterCardSelect;
+
+        if (_Gameplay != null)
+        {
+            _Gameplay.OnIdleStateEnter -= OnIdleStateEnter;
+        }
+
+    }
+
+    void OnPlayStateEnter()
+    {
+        foreach (var target in Enemies.Concat(Players))
+        {
+            if (target.gameObject.CompareTag("Enemy"))
+                target.SetTargets(Players);
+            else if (target.gameObject.CompareTag("Player"))
+                target.SetTargets(Enemies);
+
+            target.enabled = true;
+        }
+
+        // _stoped = false;
+    }
+
+    void OnIdleStateEnter() => OnIdleStateEnterAsync().Forget();
+
+    async UniTask OnIdleStateEnterAsync()
+    {
+        await UniTask.WaitUntil(() => _LevelService != null);
+
+        ClearMap();
+        SpawnPlayers();
+        SpawnEnemies();
+    }
+
+    void ClearMap()
+    {
+        foreach (var character in Enemies.Concat(Players))
+        {
+            if (character.TryGetComponent<TargetController>(out var target))
+            {
+                target.Deactive();
+            }
+        }
+
+        _Gameplay.EnemyObjects.Clear();
+        _Gameplay.PlayerObjects.Clear();
+    }
+
+    void SpawnEnemies()
+    {
+        foreach (var slot in _LevelService.LevelSelected.CurrentWave.Slots)
+        {
+            if (slot != null && slot.position < EnemyCells.Count)
+            {
+                var cell = EnemyCells.ElementAt(slot.position);
+                var so = slot.character;
+
+                var target = SpawnCharacter(so, cell);
+                if (target != null)
+                {
+                    target.Init("Enemy", "Player");
+                    _Gameplay.EnemyObjects[cell] = target;
+                }
+            }
+        }
+    }
+
+    void SpawnPlayers()
+    {
+        foreach (var pair in PlayerMapSO)
+        {
+            var cell = pair.Key;
+            var so = pair.Value;
+            var target = SpawnCharacter(so, cell);
+
+            if (target != null)
+            {
+                target.Init("Player", "Enemy");
+                _Gameplay.PlayerObjects[cell] = target;
+            }
+        }
+    }
+
+    public TargetController SpawnCharacter(CharacterSO so, Vector3Int cell)
+    {
+        var character = _Factory.GetPrefab(so);
+        if (character == null) return null;
+
+        if (!character.TryGetComponent<TargetController>(out var target))
+        {
+            target = character.AddComponent<TargetController>();
+        }
+
+        target.SetPosition(CellToWorld(cell));
+        target.Cell = cell;
+        target.enabled = false;
+        return target;
+    }
+
+    public void CterCardSelect(ButtonView button, CharacterSO cterSO, Resources resources)
+    {
+        if (!_Profile.gResources.Enough(resources)) return;
+
+        foreach (var cell in ActiveCells)
+        {
+            if (!_Gameplay.PlayerObjects.TryGetValue(cell, out var _))
+            {
+
+                if (TileGrid == null) return;
+                var target = SpawnCharacter(cterSO, cell);
+
+                if (target != null)
+                {
+                    target.Init("Player", "Enemy");
+                    _Gameplay.PlayerObjects[cell] = target;
+                    PlayerMapSO[cell] = cterSO;
+
+                    _Profile.gResources.Subtract(resources);
+                    button.Hidden();
+                }
+                return;
+            }
+        }
     }
 
     public void ShowPreviewTile(Vector3 position)

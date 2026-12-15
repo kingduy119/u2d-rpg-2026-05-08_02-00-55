@@ -17,17 +17,21 @@ public class GamePlayProperties
     [Inject] readonly public LevelService LevelService;
 
 
-    [Inject] readonly public GamePlayTilemapView Tilemap;
-    // [Inject] readonly public GamePlayUIView UIView;
+    // [Inject] readonly public GamePlayTilemapView Tilemap;
     [Inject] readonly public GamePlayResourceView ResourceView;
 
     [Inject] readonly protected AdsManager _AdsManager;
-    // [Inject] readonly protected GameManager _GameManager;
 
     public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
     public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
-    public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
-    public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
+    public List<TargetController> Enemies => EnemyObjects.Values
+        .Where(v => v != null)
+        .ToList();
+    public List<TargetController> Players => PlayerObjects.Values
+        .Where(v => v != null)
+        .ToList();
+    // public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
+    // public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
 
     public readonly StateMachine States = new();
     public IState IdleState;
@@ -36,8 +40,12 @@ public class GamePlayProperties
     public List<GameObject> PlayerHealths;
 
     public Action<string> OnNoticeMatch;
-    public Action OnRefreshCards;
+    // public Action OnRefreshCards;
     public Action OnChange;
+    public Action OnIdleStateEnter;
+    public Action OnPlayStateEnter;
+    // public Action<LevelDto.Wave> OnSpawnEnemies;
+
     protected int _gameSpeed = 1;
     protected bool _isDirty = false;
     public int GameSpeed
@@ -66,7 +74,6 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         CterEvent.Shoot += Character_Shoot;
         ButtonEvents.OnClick += ButtonEvents_OnClick;
 
-        // PlayerHealths = UIView.PlayerHealth.GetItems();
     }
 
     public void GameSpeedUp() => GameSpeed++;
@@ -84,7 +91,6 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
 
     public void Dispose()
     {
-        // if (_GameManager != null) _GameManager.GameSpeed = 1;
         GameSpeed = 1;
 
         ProfileSerice.gResources.Reset();
@@ -99,20 +105,26 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
     {
         switch (eventName)
         {
-            case "Idle_Start":
-                if (States.CurrentState is not GamePlayStartState)
-                    States.TransitionTo(StartState);
-                break;
+            // case "Idle_Start":
+            //     if (States.CurrentState is not GamePlayStartState)
+            //         States.TransitionTo(StartState);
+            //     break;
             case "Play_Confirm":
                 HandleConfirmClick();
                 break;
-            case "GL_ResetCards":
-                HandleResetCards();
-                break;
+            // case "GL_ResetCards":
+            //     HandleResetCards();
+            // break;
             default:
                 break;
         }
     }
+    public void StartWave()
+    {
+        if (States.CurrentState is not GamePlayStartState)
+            States.TransitionTo(StartState);
+    }
+
 
     private void HandleConfirmClick()
     {
@@ -133,86 +145,91 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         }
     }
 
-    private void HandleResetCards()
-    {
-        Resources require = new() { Gold = 2 };
-        if (ProfileSerice.gResources.Enough(require))
-        {
-            // UIView.RefreshListCard();
-            OnRefreshCards?.Invoke();
-            ProfileSerice.gResources.Subtract(require);
-        }
-    }
 
-    public void SpawnEnemies()
-    {
-        foreach (var slot in LevelService.LevelSelected.CurrentWave.Slots)
-        {
-            if (slot.position < Tilemap.EnemyCells.Count)
-            {
-                var cell = Tilemap.EnemyCells.ElementAt(slot.position);
-                var so = slot.character;
+    // public void HandleResetCards()
+    // {
+    //     Resources require = new() { Gold = 2 };
+    //     if (ProfileSerice.gResources.Enough(require))
+    //     {
+    //         OnRefreshCards?.Invoke();
+    //         ProfileSerice.gResources.Subtract(require);
+    //     }
+    // }
 
-                var target = SpawnCharacter(so, cell);
-                if (target != null)
-                {
-                    target.Init("Enemy", "Player");
-                    EnemyObjects[cell] = target;
-                }
-            }
-        }
-    }
 
-    public void SpawnPlayers()
-    {
-        foreach (var pair in PlayerMapSO)
-        {
-            var cell = pair.Key;
-            var so = pair.Value;
-            var target = SpawnCharacter(so, cell);
+    // public void SpawnEnemies()
+    // {
+    //     // OnSpawnEnemies?.Invoke(LevelService.LevelSelected.CurrentWave);
+    //     // 
+    //     // foreach (var slot in LevelService.LevelSelected.CurrentWave.Slots)
+    //     // {
+    //     //     if (slot.position < Tilemap.EnemyCells.Count)
+    //     //     {
+    //     //         var cell = Tilemap.EnemyCells.ElementAt(slot.position);
+    //     //         var so = slot.character;
 
-            if (target != null)
-            {
-                target.Init("Player", "Enemy");
-                PlayerObjects[cell] = target;
-            }
-        }
-    }
+    //     //         var target = SpawnCharacter(so, cell);
+    //     //         if (target != null)
+    //     //         {
+    //     //             target.Init("Enemy", "Player");
+    //     //             EnemyObjects[cell] = target;
+    //     //         }
+    //     //     }
+    //     // }
+    // }
+
+    // public void SpawnPlayers()
+    // {
+    //     // foreach (var pair in PlayerMapSO)
+    //     // {
+    //     //     var cell = pair.Key;
+    //     //     var so = pair.Value;
+    //     //     var target = SpawnCharacter(so, cell);
+
+    //     //     if (target != null)
+    //     //     {
+    //     //         target.Init("Player", "Enemy");
+    //     //         PlayerObjects[cell] = target;
+    //     //     }
+    //     // }
+    // }
+
+
+
+    // public TargetController SpawnCharacter(CharacterSO so, Vector3Int cell)
+    // {
+    //     var character = Factory.GetPrefab(so);
+    //     if (character == null) return null;
+
+    //     if (!character.TryGetComponent<TargetController>(out var target))
+    //     {
+    //         target = character.AddComponent<TargetController>();
+    //     }
+
+    //     target.SetPosition(Tilemap.CellToWorld(cell));
+    //     target.Cell = cell;
+    //     target.enabled = false;
+    //     return target;
+    // }
+
+    // public void ClearMap()
+    // {
+    //     foreach (var entity in EnemyObjects.Values.ToList().Concat(PlayerObjects.Values.ToList()))
+    //     {
+    //         if (entity != null && entity.TryGetComponent<TargetController>(out var target))
+    //         {
+    //             target.Deactive();
+    //         }
+    //     }
+
+    //     EnemyObjects.Clear();
+    //     PlayerObjects.Clear();
+    // }
 
     public void FillResource()
     {
         var resource = LevelService.LevelSelected.CurrentWave.Reward;
         ProfileSerice.gResources.Add(resource);
-    }
-
-    public TargetController SpawnCharacter(CharacterSO so, Vector3Int cell)
-    {
-        var character = Factory.GetPrefab(so);
-        if (character == null) return null;
-
-        if (!character.TryGetComponent<TargetController>(out var target))
-        {
-            target = character.AddComponent<TargetController>();
-        }
-
-        target.SetPosition(Tilemap.CellToWorld(cell));
-        target.Cell = cell;
-        target.enabled = false;
-        return target;
-    }
-
-    public void ClearMap()
-    {
-        foreach (var entity in EnemyObjects.Values.ToList().Concat(PlayerObjects.Values.ToList()))
-        {
-            if (entity != null && entity.TryGetComponent<TargetController>(out var target))
-            {
-                target.Deactive();
-            }
-        }
-
-        EnemyObjects.Clear();
-        PlayerObjects.Clear();
     }
 
     private void Character_Shoot(Character cter, ProjectSO projectSO)
@@ -227,31 +244,31 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         }
     }
 
-    public void CterCardSelect(ButtonView button, CharacterSO cterSO, Resources resources)
-    {
-        if (!ProfileSerice.gResources.Enough(resources)) return;
+    // public void CterCardSelect(ButtonView button, CharacterSO cterSO, Resources resources)
+    // {
+    //     if (!ProfileSerice.gResources.Enough(resources)) return;
 
-        foreach (var cell in Tilemap.ActiveCells)
-        {
-            if (!PlayerObjects.TryGetValue(cell, out var _))
-            {
+    //     foreach (var cell in Tilemap.ActiveCells)
+    //     {
+    //         if (!PlayerObjects.TryGetValue(cell, out var _))
+    //         {
 
-                if (Tilemap.TileGrid == null) return;
-                var target = SpawnCharacter(cterSO, cell);
+    //             if (Tilemap.TileGrid == null) return;
+    //             var target = SpawnCharacter(cterSO, cell);
 
-                if (target != null)
-                {
-                    target.Init("Player", "Enemy");
-                    PlayerObjects[cell] = target;
-                    PlayerMapSO[cell] = cterSO;
+    //             if (target != null)
+    //             {
+    //                 target.Init("Player", "Enemy");
+    //                 PlayerObjects[cell] = target;
+    //                 PlayerMapSO[cell] = cterSO;
 
-                    ProfileSerice.gResources.Subtract(resources);
-                    button.Hidden();
-                }
-                return;
-            }
-        }
-    }
+    //                 ProfileSerice.gResources.Subtract(resources);
+    //                 button.Hidden();
+    //             }
+    //             return;
+    //         }
+    //     }
+    // }
 
 }
 
