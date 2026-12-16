@@ -22,7 +22,7 @@ MonoBehaviour:
     Slots:
     - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-    - position: 0
+    - position: 3
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
   - Reward:
       Food: 0
@@ -31,7 +31,11 @@ MonoBehaviour:
     Slots:
     - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-    - position: 1
+    - position: 0
+      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+    - position: 2
+      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+    - position: 3
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
   - Reward:
       Food: 0

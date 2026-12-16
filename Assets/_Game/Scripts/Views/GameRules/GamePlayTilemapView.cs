@@ -31,18 +31,9 @@ public class GamePlayTilemapView : MonoBehaviour
     public readonly HashSet<Vector3Int> ActiveCells = new();
 
 
-    // public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
-    // public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
-    // private readonly Dictionary<Vector3, ITargetController> _map = new();
     public Dictionary<Vector3Int, CharacterSO> EnemyMapSO = new();
     public Dictionary<Vector3Int, CharacterSO> PlayerMapSO = new();
 
-    // List<TargetController> Enemies => EnemyObjects.Values
-    //     .Where(v => v != null)
-    //     .ToList();
-    // List<TargetController> Players => PlayerObjects.Values
-    //     .Where(v => v != null)
-    //     .ToList();
     List<TargetController> Enemies => _Gameplay.Enemies;
     List<TargetController> Players => _Gameplay.Players;
 
@@ -71,6 +62,8 @@ public class GamePlayTilemapView : MonoBehaviour
         {
             _Gameplay.OnIdleStateEnter += OnIdleStateEnter;
             _Gameplay.OnPlayStateEnter += OnPlayStateEnter;
+            _Gameplay.OnMoveTarget += ShowPreviewTile;
+            _Gameplay.OnChangeTargetPosition += ChangeTargetPosition;
         }
     }
 
@@ -81,6 +74,9 @@ public class GamePlayTilemapView : MonoBehaviour
         if (_Gameplay != null)
         {
             _Gameplay.OnIdleStateEnter -= OnIdleStateEnter;
+            _Gameplay.OnPlayStateEnter -= OnPlayStateEnter;
+            _Gameplay.OnMoveTarget -= ShowPreviewTile;
+            _Gameplay.OnChangeTargetPosition -= ChangeTargetPosition;
         }
 
     }
@@ -96,8 +92,6 @@ public class GamePlayTilemapView : MonoBehaviour
 
             target.enabled = true;
         }
-
-        // _stoped = false;
     }
 
     void OnIdleStateEnter() => OnIdleStateEnterAsync().Forget();
@@ -127,21 +121,60 @@ public class GamePlayTilemapView : MonoBehaviour
 
     void SpawnEnemies()
     {
-        foreach (var slot in _LevelService.LevelSelected.CurrentWave.Slots)
-        {
-            if (slot != null && slot.position < EnemyCells.Count)
-            {
-                var cell = EnemyCells.ElementAt(slot.position);
-                var so = slot.character;
+        var cells = EnemyCells.ToList();
+        var occupied = _Gameplay.EnemyObjects;
 
-                var target = SpawnCharacter(so, cell);
-                if (target != null)
-                {
-                    target.Init("Enemy", "Player");
-                    _Gameplay.EnemyObjects[cell] = target;
-                }
-            }
+        var slots = _LevelService.LevelSelected.CurrentWave.Slots
+            .Where(s => s?.character != null && s.position >= 0 && s.position < cells.Count);
+
+        foreach (var slot in slots)
+        {
+            // Ưu tiên ô mong muốn, nếu bị chiếm thì lấy ô trống đầu tiên
+            Vector3Int? cell = occupied.ContainsKey(cells[slot.position])
+                ? cells.Cast<Vector3Int?>().FirstOrDefault(c => !occupied.ContainsKey(c.Value))
+                : cells[slot.position];
+
+            if (cell == null) break;   // hết ô trống
+
+            var target = SpawnCharacter(slot.character, cell.Value);
+            if (target == null) continue;
+
+            target.Init("Enemy", "Player");
+            occupied[cell.Value] = target;
         }
+
+        // foreach (var slot in _LevelService.LevelSelected.CurrentWave.Slots)
+        // {
+        //     if (slot != null && slot.position < EnemyCells.Count)
+        //     {
+        //         Vector3Int cell = EnemyCells.ElementAt(slot.position);
+        //         var so = slot.character;
+
+        //         bool ready = true;
+        //         if (_Gameplay.EnemyObjects.TryGetValue(cell, out var _))
+        //         {
+        //             ready = false;
+        //             foreach (var newCell in EnemyCells)
+        //             {
+        //                 if (!_Gameplay.EnemyObjects.TryGetValue(newCell, out var _))
+        //                 {
+        //                     cell = newCell;
+        //                     ready = true;
+        //                     return;
+        //                 }
+        //             }
+        //         }
+
+        //         if (!ready) return;
+
+        //         var target = SpawnCharacter(so, cell);
+        //         if (target != null)
+        //         {
+        //             target.Init("Enemy", "Player");
+        //             _Gameplay.EnemyObjects[cell] = target;
+        //         }
+        //     }
+        // }
     }
 
     void SpawnPlayers()
@@ -202,7 +235,7 @@ public class GamePlayTilemapView : MonoBehaviour
         }
     }
 
-    public void ShowPreviewTile(Vector3 position)
+    void ShowPreviewTile(Vector3 position)
     {
         var cell = _TileGrid.WorldToCell(position);
         if (!_previewTilemap.HasTile(cell))
@@ -213,6 +246,37 @@ public class GamePlayTilemapView : MonoBehaviour
 
         ShowTilemaps();
     }
+
+    void ChangeTargetPosition(TargetController target)
+    {
+        var currentCell = WorldToCell(target.GetPosition());
+        var prevCell = target.Cell;
+
+        if (ActiveCells.Contains(currentCell) && currentCell != prevCell)
+        {
+            _Gameplay.PlayerObjects.TryGetValue(currentCell, out var other);
+
+            if (other != null)
+            {
+                other.SetPosition(CellToWorld(prevCell));
+                other.Cell = prevCell;
+            }
+            target.SetPosition(CellToWorld(currentCell));
+            target.Cell = currentCell;
+
+            _Gameplay.PlayerObjects[currentCell] = target;
+            _Gameplay.PlayerObjects[prevCell] = other;
+
+            PlayerMapSO.TryGetValue(currentCell, out var soCurrent);
+            PlayerMapSO.TryGetValue(prevCell, out var soPrev);
+            PlayerMapSO[currentCell] = soPrev;
+            PlayerMapSO[prevCell] = soCurrent;
+        }
+        else target.SetPosition(CellToWorld(prevCell));
+
+        HideTilemaps();
+    }
+
 
     public Vector3 CellToWorld(Vector3Int cell) => CellToWorld(cell, new(1, 1));
     public Vector3 CellToWorld(Vector3Int cell, Vector2Int size)

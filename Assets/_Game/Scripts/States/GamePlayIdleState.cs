@@ -8,14 +8,8 @@ public class GamePlayIdleState : GameplayState
 
     public override void Enter()
     {
-        // GamePlayEvents.CterCardSelect += Controller.CterCardSelect;
-
         Controller.OnChange?.Invoke();
         Controller.OnIdleStateEnter?.Invoke();
-        // Controller.OnRefreshCards?.Invoke();
-
-        // Controller.SpawnEnemies();
-        // Controller.SpawnPlayers();
 
         Controller.FillResource();
 
@@ -30,10 +24,10 @@ public class GamePlayIdleState : GameplayState
         HandleTarget();
     }
 
-    public override void Exit()
-    {
-        // GamePlayEvents.CterCardSelect -= Controller.CterCardSelect;
-    }
+    // public override void Exit()
+    // {
+    //     // GamePlayEvents.CterCardSelect -= Controller.CterCardSelect;
+    // }
 
     private void OnPointerDown()
     {
@@ -50,7 +44,8 @@ public class GamePlayIdleState : GameplayState
     private void OnPointerUp()
     {
         if (_target == null) return;
-
+        Controller.OnChangeTargetPosition?.Invoke(_target);
+        _target = null;
         // var currentCell = Controller.Tilemap.WorldToCell(_target.GetPosition());
         // var prevCell = _target.Cell;
 
@@ -77,7 +72,7 @@ public class GamePlayIdleState : GameplayState
         // else _target.SetPosition(Controller.Tilemap.CellToWorld(prevCell));
 
         // Controller.Tilemap.HideTilemaps();
-        _target = null;
+        // _target = null;
     }
 
     private void HandleTarget()
@@ -85,6 +80,7 @@ public class GamePlayIdleState : GameplayState
         if (_target == null) return;
 
         _target.MoveByPointer(Input.MouseWorldPosition);
+        Controller.OnMoveTarget?.Invoke(_target.GetPosition());
         // Controller.Tilemap.ShowPreviewTile(_target.GetPosition());
     }
 }
