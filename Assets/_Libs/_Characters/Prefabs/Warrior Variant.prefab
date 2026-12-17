@@ -78,6 +78,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8584034311757245001}
+    - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3755096132713895509}
   m_SourcePrefab: {fileID: 100100000, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
 --- !u!1 &6472744946692200004 stripped
 GameObject:
@@ -96,6 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b143b243c69a949ee908af5ef93e7162, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Warrior
+  CharacterCombat: {fileID: 3755096132713895509}
   DefaultSO: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
 --- !u!114 &8584034311757245001
 MonoBehaviour:
@@ -113,6 +117,18 @@ MonoBehaviour:
   _spriteRender: {fileID: 7858567091729348304}
   _animator: {fileID: 8436805901105246035}
   _character: {fileID: 7090710162935956768}
+--- !u!114 &3755096132713895509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6472744946692200004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab94926ae83344a5fb3b3766dc18892c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterCombat
 --- !u!212 &7858567091729348304 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6923297153456327289, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}

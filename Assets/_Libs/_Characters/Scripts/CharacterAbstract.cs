@@ -11,6 +11,7 @@ namespace Characters
     public abstract class CharacterAbstract : MonoBehaviour,
         ICterAbstract
     {
+        public CharacterCombatState CharacterCombat;
         public CharacterSO DefaultSO;
 
         public Animator Anim { get; protected set; }

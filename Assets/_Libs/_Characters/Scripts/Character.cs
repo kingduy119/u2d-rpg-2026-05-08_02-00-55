@@ -40,11 +40,13 @@ namespace Characters
         {
             idleState = new IdleState(this);
             moveState = new MovementSate(this);
+            combatState = CharacterCombat;
 
-            var combat = new CombatState(this);
-            combatState = combat;
+            // var combat = new CombatState(this);
+            // combatState = combat;
 
-            _states.Add(combat); // For state can call Tick() in Update 
+
+            // _states.Add(combat); // For state can call Tick() in Update 
         }
 
         protected virtual void Update()
