@@ -281,6 +281,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 22100000, guid: 80313aca34d0846289abde9d271e91a9, type: 2}
+    - target: {fileID: 8584034311757245001, guid: 2e32c58b4fcf04e5d9d5813533c9a4fe, type: 3}
+      propertyPath: _color
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -547,7 +551,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.GameManagerView
   projectSO: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
-  KeyBoard: {fileID: 4280476658468880056, guid: 2117113d46c6b4d85b71a31e75bfc141, type: 3}
 --- !u!4 &1037153935
 Transform:
   m_ObjectHideFlags: 0
@@ -599,7 +602,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -2479751996634614016, guid: 4a9cee534a4884fc5826d8a151a2bbb7, type: 3}
       propertyPath: _color
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 929199984735509462, guid: 4a9cee534a4884fc5826d8a151a2bbb7, type: 3}
       propertyPath: m_Radius

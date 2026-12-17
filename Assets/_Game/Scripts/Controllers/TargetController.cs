@@ -156,16 +156,17 @@ public class TargetController : MonoBehaviour, ITargetController
     public void Deactive()
     {
         gameObject.tag = "Untagged";
-        this.enabled = false;
+        enabled = false;
         Character.Deactive();
     }
 
     public void Init(string layer, LayerMask targetLayer, Transform defaultTarget = null)
     {
-        gameObject.tag = layer;
-        gameObject.layer = LayerMask.NameToLayer(layer);
         TargetLayer = targetLayer;
         DefaultTarget = defaultTarget;
+
+        gameObject.tag = layer;
+        gameObject.layer = LayerMask.NameToLayer(layer);
 
         Character.SetTargetLayer(TargetLayer);
     }

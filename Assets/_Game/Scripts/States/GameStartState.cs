@@ -1,7 +1,5 @@
 using Characters;
 using UnityEngine;
-using System.Linq;
-using System.Collections.Generic;
 
 public class GamePlayStartState : GameplayState
 {
@@ -17,17 +15,6 @@ public class GamePlayStartState : GameplayState
         Controller.OnPlayStateEnter?.Invoke();
 
         CterEvent.Dead += CterDead;
-
-        // foreach (var target in Enemies.Concat(Players))
-        // {
-        //     if (target.gameObject.CompareTag("Enemy"))
-        //         target.SetTargets(Players);
-        //     else if (target.gameObject.CompareTag("Player"))
-        //         target.SetTargets(Enemies);
-
-        //     target.enabled = true;
-        // }
-
         _stoped = false;
     }
 
@@ -65,16 +52,16 @@ public class GamePlayStartState : GameplayState
 
                 if (Controller.Players.Count <= 0)
                 {
-                    Controller.OnNoticeMatch?.Invoke("Lose");
-                    if (Controller.PlayerHealths.Count > 0)
-                    {
-                        var item = Controller.PlayerHealths[0];
-                        Controller.PlayerHealths.RemoveAt(0);
-                        item.SetActive(false);
-                    }
+                    PlayerTakeHealth(-1);
+                    Controller.OnNoticeMatch?.Invoke(Controller.PlayerHealth <= 0 ? "Gameover" : "Lose");
                     _stoped = true;
                 }
             }
         }
+    }
+
+    void PlayerTakeHealth(int health)
+    {
+        Controller.PlayerHealth += health;
     }
 }

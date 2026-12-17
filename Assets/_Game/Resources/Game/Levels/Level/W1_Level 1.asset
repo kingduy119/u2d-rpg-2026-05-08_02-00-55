@@ -22,7 +22,9 @@ MonoBehaviour:
     Slots:
     - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-    - position: 3
+    - position: 0
+      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+    - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
   - Reward:
       Food: 0
@@ -33,10 +35,10 @@ MonoBehaviour:
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
     - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-    - position: 2
+    - position: 0
       character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
-    - position: 3
-      character: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+    - position: 0
+      character: {fileID: 11400000, guid: 0fcbd4149145d41078048b18bf4538be, type: 2}
   - Reward:
       Food: 0
       Gold: 50

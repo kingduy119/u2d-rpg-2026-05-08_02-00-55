@@ -33,8 +33,6 @@ public class GamePlayProperties
     public IState IdleState;
     public IState StartState;
 
-    public List<GameObject> PlayerHealths;
-
     public Action OnChange;
     public Action OnIdleStateEnter;
     public Action OnPlayStateEnter;
@@ -42,20 +40,29 @@ public class GamePlayProperties
     public Action<Vector3> OnMoveTarget;
     public Action<TargetController> OnChangeTargetPosition;
 
-    protected int _gameSpeed = 1;
     protected bool _isDirty = false;
+    protected int _gameSpeed = 1;
     public int GameSpeed
     {
         get => _gameSpeed;
         set
         {
-            _gameSpeed = value;
-            _gameSpeed = _gameSpeed % 2 + 1;
+            _gameSpeed = (value <= 0 || value >= 3) ? 1 : value;
             Time.timeScale = _gameSpeed;
             _isDirty = true;
         }
     }
 
+    int _playerHealth = 3;
+    public int PlayerHealth
+    {
+        get => _playerHealth;
+        set
+        {
+            _playerHealth = value;
+            _isDirty = true;
+        }
+    }
 }
 
 public class GamePlayController : GamePlayProperties, IStartable, IDisposable, ITickable
@@ -77,8 +84,8 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
 
         if (_isDirty)
         {
-            _isDirty = false;
             OnChange?.Invoke();
+            _isDirty = false;
         }
     }
 
@@ -103,6 +110,13 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
 
     public void HandleConfirmClick()
     {
+        if (PlayerHealth <= 0)
+        {
+            _AdsManager.ShowAds = true;
+            SceneEvents.ChangeScene?.Invoke(SceneEvents.GAME_MENU);
+            return;
+        }
+
         if (LevelService.LevelSelected.NextWave())
         {
             if (States.CurrentState is not GamePlayIdleState)

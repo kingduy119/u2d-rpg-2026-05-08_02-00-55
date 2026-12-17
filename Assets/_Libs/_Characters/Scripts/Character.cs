@@ -1,13 +1,10 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
 namespace Characters
 {
-    public class Character : CharacterAbstract,
-    ICter,
-    IPoolable<Character>
+    public class Character : CharacterAbstract, ICter, IPoolable<Character>
     {
         public IObjectPool<Character> Pool { get; set; }
         public LayerMask TargetLayer { get; private set; }
@@ -41,8 +38,6 @@ namespace Characters
 
         protected virtual void InitStates()
         {
-            // _combat.Init(this);
-
             idleState = new IdleState(this);
             moveState = new MovementSate(this);
 
@@ -88,6 +83,25 @@ namespace Characters
             if (States.CurrentState is not CombatState)
                 nextState = combatState;
         }
+
+        public void DamagableTrigger()
+        {
+            Debug.Log("DamagableTrigger");
+            var combat = SO.Combat;
+
+            Collider2D[] targets = Physics2D.OverlapCircleAll(
+                AttackPoint.position,
+                combat.AttackRange,
+                TargetLayer
+            );
+
+            if (targets.Length > 0)
+            {
+                DamageableHelper.CheckCollisionInterfaces(targets[0].gameObject, combat.AttackDamage);
+            }
+        }
+
+
 
         public void Dead()
         {

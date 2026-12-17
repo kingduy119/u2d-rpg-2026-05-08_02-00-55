@@ -26,21 +26,6 @@ public class GameManager : IAsyncStartable, IDisposable
     [Inject] readonly AdsManager _AdsManager;
     [Inject] readonly AdsSettingSO _AdsSettingSO;
 
-
-    // public Action OnChange;
-    // int _gameSpeed = 1;
-    // public int GameSpeed
-    // {
-    //     get => _gameSpeed;
-    //     set
-    //     {
-    //         _gameSpeed = Mathf.Clamp(value, 1, 2);
-    //         Time.timeScale = value;
-    //         OnChange?.Invoke();
-    //     }
-    // }
-    // public void GameSpeedUp() => GameSpeed++;
-
     public async UniTask StartAsync(CancellationToken cancellation = default)
     {
         ButtonEvents.OnAuth += OnAuth;

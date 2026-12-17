@@ -142,39 +142,6 @@ public class GamePlayTilemapView : MonoBehaviour
             target.Init("Enemy", "Player");
             occupied[cell.Value] = target;
         }
-
-        // foreach (var slot in _LevelService.LevelSelected.CurrentWave.Slots)
-        // {
-        //     if (slot != null && slot.position < EnemyCells.Count)
-        //     {
-        //         Vector3Int cell = EnemyCells.ElementAt(slot.position);
-        //         var so = slot.character;
-
-        //         bool ready = true;
-        //         if (_Gameplay.EnemyObjects.TryGetValue(cell, out var _))
-        //         {
-        //             ready = false;
-        //             foreach (var newCell in EnemyCells)
-        //             {
-        //                 if (!_Gameplay.EnemyObjects.TryGetValue(newCell, out var _))
-        //                 {
-        //                     cell = newCell;
-        //                     ready = true;
-        //                     return;
-        //                 }
-        //             }
-        //         }
-
-        //         if (!ready) return;
-
-        //         var target = SpawnCharacter(so, cell);
-        //         if (target != null)
-        //         {
-        //             target.Init("Enemy", "Player");
-        //             _Gameplay.EnemyObjects[cell] = target;
-        //         }
-        //     }
-        // }
     }
 
     void SpawnPlayers()
