@@ -3,19 +3,25 @@ using Weapons;
 
 namespace Characters
 {
+    [RequireComponent(typeof(ArcherCombatState))]
     public class Archer : Character
     {
-        [SerializeField] private ProjectSO _projectSO;
+        [SerializeField] ProjectSO _projectSO;
+        public ArcherCombatState archerCombat;
+        public ProjectSO ProjectDto;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            archerCombat = GetComponent<ArcherCombatState>();
+        }
 
         protected override void InitStates()
         {
-            var archerCombat = new ArcherCombatState(this, _projectSO);
+            base.InitStates();
+            archerCombat.Init(this, _projectSO);
 
-            idleState = new IdleState(this);
-            moveState = new MovementSate(this);
-            combatState = archerCombat;
-
-            _states.Add(archerCombat); // For state can call Tick() in Update 
+            CombatState = archerCombat;
         }
     }
 }

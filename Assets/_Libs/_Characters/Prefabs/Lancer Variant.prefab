@@ -74,6 +74,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6480564766919257693}
+    - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 227538610037819108}
   m_SourcePrefab: {fileID: 100100000, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
 --- !u!1 &1770249120354556319 stripped
 GameObject:
@@ -92,6 +95,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 684f99892b28a4cad81100b4b6f2a78c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Lancer
+  CharacterCombatState: {fileID: 227538610037819108}
   DefaultSO: {fileID: 11400000, guid: 3f59213fc5f614fbb8549a37d943cbd3, type: 2}
 --- !u!114 &6480564766919257693
 MonoBehaviour:
@@ -109,6 +113,18 @@ MonoBehaviour:
   _spriteRender: {fileID: 3192421205411854603}
   _animator: {fileID: 3771607777427415176}
   _character: {fileID: 3462882051908167846}
+--- !u!114 &227538610037819108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770249120354556319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab94926ae83344a5fb3b3766dc18892c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterCombatState
 --- !u!212 &3192421205411854603 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6923297153456327289, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}

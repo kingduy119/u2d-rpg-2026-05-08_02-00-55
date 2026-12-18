@@ -1,42 +1,30 @@
 using UnityEngine;
-using Cysharp.Threading.Tasks;
-using System;
 using Weapons;
 
 namespace Characters
 {
-    public class ArcherCombatState : CombatState
+    public class ArcherCombatState : CharacterCombatState
     {
-        private ProjectSO _projectSO;
+        public ProjectSO ProjectDto;
 
-        public ArcherCombatState(Character character, ProjectSO projectSO = null) : base(character)
+        public void Init(Character character, ProjectSO projectDto)
         {
-            _projectSO = projectSO;
+            Init(character);
+            ProjectDto = projectDto;
         }
 
-        protected override async UniTask Attack()
+        public override void Enter()
         {
-            if (!AttackActive) return;
-
-            if (_Character == null || _Character.Anim == null)
-                return;
-
+            base.Enter();
             FlipToShoot();
-            _attacking = true;
-            _Character.Anim.SetBool(IsAttacking1Hash, true);
+        }
 
-            await UniTask.Delay(200);
-            CterEvent.Shoot?.Invoke(_Character, _projectSO);
-            // await UniTask.Delay(100);
-
-            if (_Character == null || _Character.Anim == null)
-                return;
-
+        public void Shoot()
+        {
+            CterEvent.Shoot?.Invoke(_Character, ProjectDto);
             _Character.Anim.SetBool(IsAttacking1Hash, false);
-
-            await UniTask.Delay(200);
-            _attacking = false;
             _attackCooldown = _combatData.AttackSpeed;
+            _attacking = false;
         }
 
         private void FlipToShoot()

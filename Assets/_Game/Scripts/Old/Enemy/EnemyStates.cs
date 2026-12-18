@@ -1,24 +1,15 @@
 using UnityEngine;
 using Characters;
-using System.Collections;
 using Cysharp.Threading.Tasks;
 
 public class EnemyState : State
 {
     protected EnemyController2 _EnemyCtl;
-    // protected EnemyController _control;
     public EnemyState(EnemyController2 control)
     {
         _EnemyCtl = control;
     }
-    // public EnemyState(EnemyController control)
-    // {
-    //     _control = control;
-    // }
 }
-
-
-
 
 public class EnemyChaseState1 : EnemyState
 {

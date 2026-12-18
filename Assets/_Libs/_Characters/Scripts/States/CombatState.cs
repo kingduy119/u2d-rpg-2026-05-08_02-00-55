@@ -6,7 +6,7 @@ using Weapons;
 namespace Characters
 {
 
-    public class CombatState : CharacterState, ICterState
+    public class CombatState : CharacterState//, ICterState
     {
         protected static readonly int IsAttacking1Hash = Animator.StringToHash("isAttacking1");
         protected CombatData _combatData;
@@ -29,15 +29,15 @@ namespace Characters
         {
             if (AttackActive)
             {
-                _Character.nextState = _Character.idleState;
+                _Character.nextState = _Character.IdleState;
                 _Character.States.TransitionTo(_Character.nextState);
             }
         }
 
-        public virtual void Tick(float deltaTime)
-        {
-            if (_attackCooldown > 0) _attackCooldown -= deltaTime;
-        }
+        // public virtual void Tick(float deltaTime)
+        // {
+        //     if (_attackCooldown > 0) _attackCooldown -= deltaTime;
+        // }
 
         protected virtual async UniTask Attack()
         {
@@ -51,7 +51,7 @@ namespace Characters
             _Character.Anim.SetBool(IsAttacking1Hash, true);
 
             await UniTask.Delay(200);
-            // CheckAttackCollision2D();
+            CheckAttackCollision2D();
 
             if (_Character == null || _Character.Anim == null)
                 return;

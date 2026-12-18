@@ -89,6 +89,9 @@ PrefabInstance:
       addedObject: {fileID: 2186264064421168102}
     - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 7433672334554780640}
+    - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
       addedObject: {fileID: -2479751996634614016}
   m_SourcePrefab: {fileID: 100100000, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
 --- !u!1 &6520057707645219398 stripped
@@ -108,8 +111,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb98837be1c34772a653154db168ae5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Archer
+  CharacterCombatState: {fileID: 7433672334554780640}
   DefaultSO: {fileID: 11400000, guid: 0fcbd4149145d41078048b18bf4538be, type: 2}
   _projectSO: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
+  ArcherCombat: {fileID: 7433672334554780640}
+  ProjectDto: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
+--- !u!114 &7433672334554780640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6520057707645219398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eca750693467f4d4e8afdd3c2e8472ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.ArcherCombatState
+  ProjectDto: {fileID: 0}
 --- !u!114 &-2479751996634614016
 MonoBehaviour:
   m_ObjectHideFlags: 0

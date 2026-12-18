@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -16,11 +15,9 @@ namespace Characters
 
         public StateMachine States = new();
         public IState nextState;
-        public IState idleState;
-        public IState moveState;
-        public IState combatState;
-
-        protected readonly List<ICterState> _states = new();
+        public IState IdleState;
+        public IState MovementState;
+        public IState CombatState;
 
         protected override void Awake()
         {
@@ -32,29 +29,20 @@ namespace Characters
         {
             InitStates();
 
-            nextState = idleState;
-            States.Initialize(idleState);
+            States.Initialize(IdleState);
+            nextState = IdleState;
         }
 
         protected virtual void InitStates()
         {
-            idleState = new IdleState(this);
-            moveState = new MovementSate(this);
-            combatState = CharacterCombat;
+            idleState.Init(this);
+            movementState.Init(this);
+            combatState.Init(this);
 
-            // var combat = new CombatState(this);
-            // combatState = combat;
+            IdleState = idleState;
+            MovementState = movementState;
+            CombatState = combatState;
 
-
-            // _states.Add(combat); // For state can call Tick() in Update 
-        }
-
-        protected virtual void Update()
-        {
-            foreach (var state in _states)
-            {
-                state.Tick(Time.deltaTime);
-            }
         }
 
         protected virtual void FixedUpdate()
@@ -64,7 +52,7 @@ namespace Characters
 
         public void Idle()
         {
-            nextState = idleState;
+            nextState = IdleState;
             Direction = Vector2.zero;
         }
 
@@ -74,36 +62,17 @@ namespace Characters
 
             Direction = input;
             if (Direction == Vector2.zero)
-                nextState = idleState;
+                nextState = IdleState;
             else
-                nextState = moveState;
+                nextState = MovementState;
         }
 
         public void Attack(Transform target)
         {
             Target = target;
-            if (States.CurrentState is not CombatState)
-                nextState = combatState;
+            if (States.CurrentState is not ICterCombat)
+                nextState = CombatState;
         }
-
-        public void DamagableTrigger()
-        {
-            Debug.Log("DamagableTrigger");
-            var combat = SO.Combat;
-
-            Collider2D[] targets = Physics2D.OverlapCircleAll(
-                AttackPoint.position,
-                combat.AttackRange,
-                TargetLayer
-            );
-
-            if (targets.Length > 0)
-            {
-                DamageableHelper.CheckCollisionInterfaces(targets[0].gameObject, combat.AttackDamage);
-            }
-        }
-
-
 
         public void Dead()
         {

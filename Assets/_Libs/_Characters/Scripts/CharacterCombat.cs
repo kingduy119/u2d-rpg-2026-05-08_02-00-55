@@ -31,7 +31,7 @@ public class CharacterCombat : MonoBehaviour, IState
     {
         if (AttackActive)
         {
-            _Character.nextState = _Character.idleState;
+            _Character.nextState = _Character.IdleState;
             _Character.States.TransitionTo(_Character.nextState);
         }
     }

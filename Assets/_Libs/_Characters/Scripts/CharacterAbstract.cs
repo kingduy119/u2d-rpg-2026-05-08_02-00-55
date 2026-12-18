@@ -7,17 +7,23 @@ namespace Characters
 {
     [RequireComponent(typeof(Animator))]
     [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(CharacterIdleState))]
+    [RequireComponent(typeof(CharacterMovementState))]
+    [RequireComponent(typeof(CharacterCombatState))]
     // [RequireComponent(typeof(CharacterCombat))]
     public abstract class CharacterAbstract : MonoBehaviour,
-        ICterAbstract
+            ICterAbstract
     {
-        public CharacterCombatState CharacterCombat;
         public CharacterSO DefaultSO;
 
         public Animator Anim { get; protected set; }
         public Rigidbody2D Rb { get; protected set; }
 
         public CharacterSO SO { get; set; }
+
+        public CharacterIdleState idleState;
+        public CharacterMovementState movementState;
+        public CharacterCombatState combatState;
 
 
         protected void OnValidate()
@@ -31,7 +37,14 @@ namespace Characters
             Rb = GetComponent<Rigidbody2D>();
             SO = DefaultSO;
 
-            // _combat = GetComponent<CharacterCombat>();
+            idleState = GetComponent<CharacterIdleState>();
+            movementState = GetComponent<CharacterMovementState>();
+            combatState = GetComponent<CharacterCombatState>();
+        }
+
+        protected virtual void Update()
+        {
+            combatState.RunCoolDown();
         }
 
         public void Flip()

@@ -6,8 +6,8 @@ using System.Linq;
 
 public interface ITargetController
 {
-    void Init(string layer, LayerMask targetLayer, Transform defaultTarget = null);
-    void Init(Vector3 position, string layer, string targetLayer);
+    // void Init(string layer, LayerMask targetLayer, Transform defaultTarget = null);
+    // void Init(Vector3 position, string layer, string targetLayer);
     void SetTargets(List<TargetController> targets);
     void MoveByPointer(Vector3 position);
     void BackToPosition();
@@ -160,28 +160,6 @@ public class TargetController : MonoBehaviour, ITargetController
         Character.Deactive();
     }
 
-    public void Init(string layer, LayerMask targetLayer, Transform defaultTarget = null)
-    {
-        TargetLayer = targetLayer;
-        DefaultTarget = defaultTarget;
-
-        gameObject.tag = layer;
-        gameObject.layer = LayerMask.NameToLayer(layer);
-
-        Character.SetTargetLayer(TargetLayer);
-    }
-
-    public void Init(Vector3 position, string layer, string targetLayer)
-    {
-        if (position != null) SetPosition(position);
-
-        gameObject.tag = layer;
-        gameObject.layer = LayerMask.NameToLayer(layer);
-        TargetLayer = LayerMask.GetMask(targetLayer);
-
-        Character.SetTargetLayer(TargetLayer);
-    }
-
     public void Init(string layer, string targetLayer)
     {
         gameObject.tag = layer;
@@ -191,6 +169,27 @@ public class TargetController : MonoBehaviour, ITargetController
         Character.SetTargetLayer(TargetLayer);
     }
 
+    // public void Init(string layer, LayerMask targetLayer, Transform defaultTarget = null)
+    // {
+    //     TargetLayer = targetLayer;
+    //     DefaultTarget = defaultTarget;
+
+    //     gameObject.tag = layer;
+    //     gameObject.layer = LayerMask.NameToLayer(layer);
+
+    //     Character.SetTargetLayer(TargetLayer);
+    // }
+
+    // public void Init(Vector3 position, string layer, string targetLayer)
+    // {
+    //     if (position != null) SetPosition(position);
+
+    //     gameObject.tag = layer;
+    //     gameObject.layer = LayerMask.NameToLayer(layer);
+    //     TargetLayer = LayerMask.GetMask(targetLayer);
+
+    //     Character.SetTargetLayer(TargetLayer);
+    // }
 
 }
 

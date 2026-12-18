@@ -5,12 +5,13 @@ using Weapons;
 
 namespace Characters
 {
-    public class MovementSate : CharacterState
+    public class CharacterMovementState : CharacterStateView
     {
-        private readonly MoveData Data;
         private static readonly int RunSpeedHash = Animator.StringToHash("RunSpeed");
-        public MovementSate(Character character) : base(character)
+        protected MoveData Data;
+        public override void Init(Character character)
         {
+            base.Init(character);
             Data = _Character.SO.Move;
         }
 
@@ -18,8 +19,8 @@ namespace Characters
         {
             HandleMovement(_Character.Direction);
 
-            if (_Character.nextState is CombatState)
-                _Character.States.TransitionTo(_Character.combatState);
+            if (_Character.nextState is ICterCombat)
+                _Character.States.TransitionTo(_Character.CombatState);
         }
 
         public override void Exit()
