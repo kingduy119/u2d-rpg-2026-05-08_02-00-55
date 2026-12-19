@@ -28,7 +28,7 @@ namespace EffectPack
 
         public virtual void Deactivate()
         {
-            gameObject.SetActive(false);
+            // gameObject.SetActive(false);
         }
     }
 

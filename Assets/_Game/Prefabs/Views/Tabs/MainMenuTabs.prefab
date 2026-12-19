@@ -4117,6 +4117,9 @@ GameObject:
   - component: {fileID: 2163099250298860076}
   - component: {fileID: 855496343935700607}
   - component: {fileID: 6784834755480887800}
+  - component: {fileID: 8136847761621166161}
+  - component: {fileID: 7738239866508915839}
+  - component: {fileID: 7441470438924112876}
   m_Layer: 8
   m_Name: Character Example
   m_TagString: Untagged
@@ -4328,6 +4331,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Warrior
   DefaultSO: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+  idleState: {fileID: 0}
+  movementState: {fileID: 0}
+  combatState: {fileID: 0}
 --- !u!114 &855496343935700607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4356,6 +4362,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ad6c2aaca9a04026b5f0af40e64c6f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HiddenOnStart
+--- !u!114 &8136847761621166161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6507501088456993868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bf7aff9aa9be41fba145c93e5e3082d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterIdleState
+--- !u!114 &7738239866508915839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6507501088456993868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0aaa6bb30964000a96545f7586d3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterMovementState
+--- !u!114 &7441470438924112876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6507501088456993868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab94926ae83344a5fb3b3766dc18892c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterCombatState
 --- !u!1 &6613540185438816523
 GameObject:
   m_ObjectHideFlags: 0
