@@ -563,7 +563,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1037153934
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -706,6 +706,79 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1216324102}
   m_SourcePrefab: {fileID: 100100000, guid: 4a9cee534a4884fc5826d8a151a2bbb7, type: 3}
+--- !u!1001 &1235806503
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2702833119088729357, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_Name
+      value: Arrow
+      objectReference: {fileID: 0}
+    - target: {fileID: 2702833119088729357, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4846173802094440638, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_Time
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4846173802094440638, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].time
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4846173802094440638, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
+      value: 0.06976801
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967558677430196962, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
 --- !u!1001 &1390224434
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -950,6 +1023,8 @@ GameObject:
   - component: {fileID: 9040044881370716594}
   - component: {fileID: 9040044881370716596}
   - component: {fileID: 9040044881370716597}
+  - component: {fileID: 9040044881370716599}
+  - component: {fileID: 9040044881370716598}
   m_Layer: 0
   m_Name: Blue Warrior - player
   m_TagString: Untagged
@@ -1209,8 +1284,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b143b243c69a949ee908af5ef93e7162, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Warrior
-  CharacterCombatState: {fileID: 9040044881370716597}
   DefaultSO: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+  idleState: {fileID: 0}
+  movementState: {fileID: 0}
+  combatState: {fileID: 0}
 --- !u!114 &9040044881370716595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1252,6 +1329,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab94926ae83344a5fb3b3766dc18892c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterCombatState
+--- !u!114 &9040044881370716598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895144262229554359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0aaa6bb30964000a96545f7586d3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterMovementState
+--- !u!114 &9040044881370716599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895144262229554359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bf7aff9aa9be41fba145c93e5e3082d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterIdleState
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1261,3 +1362,4 @@ SceneRoots:
   - {fileID: 1814519061}
   - {fileID: 1037153935}
   - {fileID: 2126981930}
+  - {fileID: 1235806503}

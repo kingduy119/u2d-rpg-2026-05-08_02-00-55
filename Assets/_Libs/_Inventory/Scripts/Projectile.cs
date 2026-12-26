@@ -10,22 +10,27 @@ namespace Weapons
         public IObjectPool<Projectile> Pool { get; set; }
         public ProjectSO SO;
         ProjectileData Data;
-        Vector3 Direction;
-        float _lifeTime;
+        Vector3 Direction = Vector3.right;
+        float _lifeTime = 9f;
 
         public GameObject Target;
 
         void Awake()
         {
+
+            if (SO == null) return;
+
             Data = new(SO.Data);
+            _lifeTime = Data.LifeTime;
+            RotateArrow();
         }
 
         public void Launch(Transform parent, Vector2 direction)
         {
-            transform.position = parent.position;
             Direction = direction;
+            transform.position = parent.position;
+
             RotateArrow();
-            _lifeTime = Data.LifeTime;
         }
 
         protected virtual void Update()
@@ -53,7 +58,11 @@ namespace Weapons
             Deactivate();
         }
 
-        public virtual void Deactivate() => Pool.Release(this);
+        public virtual void Deactivate()
+        {
+            if (Pool == null) Destroy(gameObject);
+            else Pool?.Release(this);
+        }
     }
 
 }
