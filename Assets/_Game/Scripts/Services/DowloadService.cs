@@ -12,19 +12,28 @@ public static class AddressableLabels
     public const string Inventory = "inventory_pack";
     public const string Character = "character_pack";
     public const string Projectile = "projectile_pack";
+
+    public static readonly string[] DefaultPacks =
+    {
+        "default",
+        "inventory_pack",
+        "character_pack",
+        "projectile_pack"
+    };
 }
 
-public class DownloadService : IStartable,//IAsyncStartable
-IDisposable
+public class DownloadService : IStartable, IDisposable
 {
     long totalSize;
+    bool HasSyncAssets;
     long downloadedSize = 0;
     float percentComplete = 0f;
+    string loadingSceneName = SceneEvents.GAME_AUTH;
+
     private readonly string[] keys = {
         AddressableLabels.Default,
         AddressableLabels.Inventory,
         AddressableLabels.Character,
-        // AddressableLabels.Projectile
     };
 
     readonly FactoryService _factoryService;
@@ -65,7 +74,6 @@ IDisposable
 
                 Addressables.Release(downloadHandle);
             }
-
         }
         finally
         {
@@ -73,9 +81,6 @@ IDisposable
             Addressables.Release(sizeHandle);
         }
     }
-
-    bool HasSyncAssets;
-    string loadingSceneName = SceneEvents.GAME_AUTH;
 
     public async UniTask StartLoading()
     {
@@ -116,7 +121,7 @@ IDisposable
     private async UniTask NavToLoadingScene()
     {
         var scene = Addressables.LoadSceneAsync(
-            SceneEvents.GAME_LOADING, //"GameLoading",
+            SceneEvents.GAME_LOADING,
             UnityEngine.SceneManagement.LoadSceneMode.Single,
             activateOnLoad: true
         );

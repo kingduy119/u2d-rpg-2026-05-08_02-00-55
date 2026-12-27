@@ -6,8 +6,6 @@ using System.Linq;
 
 public interface ITargetController
 {
-    // void Init(string layer, LayerMask targetLayer, Transform defaultTarget = null);
-    // void Init(Vector3 position, string layer, string targetLayer);
     void SetTargets(List<TargetController> targets);
     void MoveByPointer(Vector3 position);
     void BackToPosition();
@@ -17,24 +15,23 @@ public interface ITargetController
     Vector3 GetPrevPosition();
 }
 
-public class TargetController : MonoBehaviour, ITargetController
+public class TargetControllerProps : MonoBehaviour
 {
     public LayerMask TargetLayer;
     public Transform Target;
     public List<Transform> Targets = new();
     public Transform DefaultTarget;
-
-    private float _targetDetect;
-    private float _attackRange;
-    private Vector3 _prevPosition;
     public Vector3Int Cell;
-
-    private Rigidbody2D _rb;
-
-    public Character Character { get; private set; }
-
+    public Character Character { get; protected set; }
     public bool isDebug;
 
+    protected float _attackRange;
+    protected Vector3 _prevPosition;
+    protected Rigidbody2D _rb;
+}
+
+public class TargetController : TargetControllerProps, ITargetController
+{
     public void MoveByPointer(Vector3 position)
     {
         if (_rb != null)
@@ -66,7 +63,6 @@ public class TargetController : MonoBehaviour, ITargetController
         if (TryGetComponent<Character>(out var cter))
         {
             Character = cter;
-            _targetDetect = cter.SO.Combat.DetectionRange;
             _attackRange = cter.SO.Combat.AttackRange;
         }
     }
@@ -103,6 +99,15 @@ public class TargetController : MonoBehaviour, ITargetController
             }
         }
         else Character.Idle();
+    }
+
+    public void Init(string layer, string targetLayer)
+    {
+        gameObject.tag = layer;
+        gameObject.layer = LayerMask.NameToLayer(layer);
+        TargetLayer = LayerMask.GetMask(targetLayer);
+
+        Character.SetTargetLayer(TargetLayer);
     }
 
     private (Transform nearest, float distance) GetNearestTarget(List<Transform> targets)
@@ -159,37 +164,5 @@ public class TargetController : MonoBehaviour, ITargetController
         enabled = false;
         Character.Deactive();
     }
-
-    public void Init(string layer, string targetLayer)
-    {
-        gameObject.tag = layer;
-        gameObject.layer = LayerMask.NameToLayer(layer);
-        TargetLayer = LayerMask.GetMask(targetLayer);
-
-        Character.SetTargetLayer(TargetLayer);
-    }
-
-    // public void Init(string layer, LayerMask targetLayer, Transform defaultTarget = null)
-    // {
-    //     TargetLayer = targetLayer;
-    //     DefaultTarget = defaultTarget;
-
-    //     gameObject.tag = layer;
-    //     gameObject.layer = LayerMask.NameToLayer(layer);
-
-    //     Character.SetTargetLayer(TargetLayer);
-    // }
-
-    // public void Init(Vector3 position, string layer, string targetLayer)
-    // {
-    //     if (position != null) SetPosition(position);
-
-    //     gameObject.tag = layer;
-    //     gameObject.layer = LayerMask.NameToLayer(layer);
-    //     TargetLayer = LayerMask.GetMask(targetLayer);
-
-    //     Character.SetTargetLayer(TargetLayer);
-    // }
-
 }
 

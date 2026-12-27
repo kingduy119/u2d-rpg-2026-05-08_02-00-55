@@ -129,12 +129,12 @@ public class GamePlayTilemapView : MonoBehaviour
 
         foreach (var slot in slots)
         {
-            // Ưu tiên ô mong muốn, nếu bị chiếm thì lấy ô trống đầu tiên
+            // Get next slot if not empty slot
             Vector3Int? cell = occupied.ContainsKey(cells[slot.position])
                 ? cells.Cast<Vector3Int?>().FirstOrDefault(c => !occupied.ContainsKey(c.Value))
                 : cells[slot.position];
 
-            if (cell == null) break;   // hết ô trống
+            if (cell == null) break;   // full of slot
 
             var target = SpawnCharacter(slot.character, cell.Value);
             if (target == null) continue;

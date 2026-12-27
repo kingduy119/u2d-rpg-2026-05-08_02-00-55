@@ -7,7 +7,6 @@ using IAPLib;
 using UnityEngine.Purchasing;
 using System.Collections.Generic;
 using AdsLib;
-using UnityEngine;
 
 public enum IAPProductKeys
 {
@@ -15,8 +14,9 @@ public enum IAPProductKeys
 }
 public class GameManager : IAsyncStartable, IDisposable
 {
-
-    [Inject] readonly DownloadService _DownloadService;
+    // [Inject] readonly DownloadService _DownloadService;
+    [Inject] readonly GameSetting _GameSetting;
+    [Inject] readonly SceneController _SceneController;
     [Inject] readonly AuthService _AuthService;
     [Inject] readonly FacebookService _FacebookService;
     [Inject] readonly ProfileSerice _ProfileService;
@@ -31,14 +31,20 @@ public class GameManager : IAsyncStartable, IDisposable
         ButtonEvents.OnAuth += OnAuth;
 
         GameEvents.ButtonClick += GameEvents_ButtonClick;
+
         _AuthService.OnLoginSuccess += OnLoginSuccess;
-        _AuthService.SignInAnonymouslyAsync(cancellation).Forget();
 
-        _IAPManager.OnFetchProduct += OnFetchProduct;
-        await _IAPManager.ConnectAsync().AsUniTask().AttachExternalCancellation(cancellation);
+        if (_GameSetting.RunFullProcess)
+        {
+            // await _SceneController.LoadScene(SceneEnums.GameAuth);
+            await _AuthService.SignInAnonymouslyAsync(cancellation);
+        }
 
-        if (_AdsManager != null && _AdsSettingSO != null)
-            _AdsManager.Init(_AdsSettingSO);
+        // _IAPManager.OnFetchProduct += OnFetchProduct;
+        // await _IAPManager.ConnectAsync().AsUniTask().AttachExternalCancellation(cancellation);
+
+        // if (_AdsManager != null && _AdsSettingSO != null)
+        //     _AdsManager.Init(_AdsSettingSO);
     }
 
     private void OnFetchProduct(StoreController store)
@@ -67,14 +73,20 @@ public class GameManager : IAsyncStartable, IDisposable
         switch (type)
         {
             case GameEventsEnum.NavToMenu:
-                _DownloadService.SceneEvents_ChangeScene(SceneEvents.GAME_MENU);
+                // _DownloadService.SceneEvents_ChangeScene(SceneEvents.GAME_MENU);
                 break;
             default: break;
         }
     }
 
-    private void OnLoginSuccess(string PlayerId) =>
-        _ProfileService.LoadUserAsync(PlayerId).Forget();
+    private void OnLoginSuccess(string PlayerId) => OnLoginSuccessAsync(PlayerId).Forget();
+    async UniTask OnLoginSuccessAsync(string PlayerId)
+    {
+        var User = await _ProfileService.LoadUserAsync(PlayerId);
+        var sceneName = User.FirstLogin ? SceneEnums.GameAuth : SceneEnums.GameMenu;
+        _SceneController.LoadScene(sceneName).Forget();
+    }
+
 
     public void OnAuth(AuthMethods method)
     {

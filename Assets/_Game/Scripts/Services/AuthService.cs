@@ -35,7 +35,6 @@ public class AuthService : IAsyncStartable, IDisposable //IAsyncStartable, IStar
 
             // Shows how to get an access token
             // Debug.Log($"Access Token: {AuthenticationService.Instance.AccessToken}");
-
         };
 
         AuthenticationService.Instance.SignInFailed += (err) =>

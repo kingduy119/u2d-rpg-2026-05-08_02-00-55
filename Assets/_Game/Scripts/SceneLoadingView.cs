@@ -12,7 +12,8 @@ public class SceneLoadingView : MonoBehaviour
     [SerializeField] private TMP_Text _progressText;
     [SerializeField] private TMP_Text _dataText;
 
-    [Inject] readonly DownloadService _downloadService;
+    // [Inject] readonly DownloadService _downloadService;
+    [Inject] readonly SceneController _SceneController;
 
     void Awake()
     {
@@ -22,25 +23,29 @@ public class SceneLoadingView : MonoBehaviour
 
     private void Start()
     {
-        _downloadService?.StartLoading().Forget();
+        // _downloadService?.StartLoading().Forget();
+        // Debug.Log("SceneLoadingView.Start");
+        _SceneController.LoadingSceneStart().Forget();
     }
 
     void OnEnable()
     {
-        if (_downloadService == null) return;
-        _downloadService.OnProgress += OnProgress;
+        // if (_downloadService == null) return;
+        // _downloadService.OnProgress += OnProgress;
+        if (_SceneController != null) _SceneController.OnProgress += OnProgress;
     }
 
     void OnDisable()
     {
-        if (_downloadService == null) return;
-        _downloadService.OnProgress -= OnProgress;
+        // if (_downloadService == null) return;
+        // _downloadService.OnProgress -= OnProgress;
+        if (_SceneController != null) _SceneController.OnProgress -= OnProgress;
     }
 
-    public void OnProgress(float percent, long downloaded, long total)
+    public void OnProgress(float percent, long downloadedSize, long totalDownloadSize)
     {
         _progressSlider.value = percent;
         _progressText.text = $"{percent * 100:F2}%";
-        _dataText.text = $"{SizeFormatter.Format(downloaded)} / {SizeFormatter.Format(total)}";
+        _dataText.text = $"{SizeFormatter.Format(downloadedSize)} / {SizeFormatter.Format(totalDownloadSize)}";
     }
 }
