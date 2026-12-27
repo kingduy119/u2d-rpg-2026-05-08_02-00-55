@@ -6,7 +6,7 @@ namespace Characters
     [RequireComponent(typeof(ArcherCombatState))]
     public class Archer : Character
     {
-        [SerializeField] ProjectSO _projectSO;
+        // [SerializeField] ProjectSO _projectSO;
         public ArcherCombatState archerCombat;
         public ProjectSO ProjectDto;
 
@@ -19,7 +19,7 @@ namespace Characters
         protected override void InitStates()
         {
             base.InitStates();
-            archerCombat.Init(this, _projectSO);
+            archerCombat.Init(this);
 
             CombatState = archerCombat;
         }

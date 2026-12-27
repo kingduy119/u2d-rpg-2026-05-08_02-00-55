@@ -147,8 +147,8 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
 
         if (projectile != null)
         {
-            projectile.Target = cter.Target.gameObject;
-            projectile.Launch(cter.AttackPoint.transform, direction);
+            // projectile.Target = cter.Target.gameObject;
+            // projectile.Launch(cter.AttackPoint.transform, direction);
         }
     }
 }

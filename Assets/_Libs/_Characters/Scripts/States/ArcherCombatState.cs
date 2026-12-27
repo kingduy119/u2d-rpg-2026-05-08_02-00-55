@@ -5,13 +5,7 @@ namespace Characters
 {
     public class ArcherCombatState : CharacterCombatState
     {
-        public ProjectSO ProjectDto;
-
-        public void Init(Character character, ProjectSO projectDto)
-        {
-            Init(character);
-            ProjectDto = projectDto;
-        }
+        public ProjectilePool ProjectilePool;
 
         public override void Enter()
         {
@@ -21,7 +15,8 @@ namespace Characters
 
         public void Shoot()
         {
-            CterEvent.Shoot?.Invoke(_Character, ProjectDto);
+            if (ProjectilePool) ProjectilePool.Shoot(_Character.AttackPoint, _Character.Target);
+
             _Character.Anim.SetBool(IsAttacking1Hash, false);
             _attackCooldown = _combatData.AttackSpeed;
             _attacking = false;

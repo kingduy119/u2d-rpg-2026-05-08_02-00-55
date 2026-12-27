@@ -33,11 +33,6 @@ namespace Characters
             _Character.Anim.SetBool(IsAttacking1Hash, true);
         }
 
-        // void Update()
-        // {
-        //     if (_attackCooldown > 0) _attackCooldown -= Time.deltaTime;
-        // }
-
         public void Execute()
         {
             if (CanAttack)

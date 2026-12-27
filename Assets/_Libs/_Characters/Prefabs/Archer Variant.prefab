@@ -1,5 +1,53 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6713189878521724649
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2133803763437617849}
+  - component: {fileID: 6888769852714591994}
+  m_Layer: 0
+  m_Name: Projectile Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2133803763437617849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6713189878521724649}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4786423405114838124}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6888769852714591994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6713189878521724649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62186a56d12ca43c6b47f622fba10dcf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectilePool
+  projectilePrefab: {fileID: 1447171813455009458, guid: 181af78c862fe409ea7759b7b7c011f8, type: 3}
+  collectionCheck: 1
+  defaultCapacity: 20
+  maxSize: 100
 --- !u!1001 &1059306863152093355
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82,7 +130,10 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 535a2a71599644017a3cbab73804bf03, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5539325565991654599, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2133803763437617849}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
       insertIndex: -1
@@ -93,7 +144,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
       insertIndex: -1
       addedObject: {fileID: -2479751996634614016}
+    - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3384992417338447715}
+    - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6123603638340682683}
   m_SourcePrefab: {fileID: 100100000, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+--- !u!4 &4786423405114838124 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5539325565991654599, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+  m_PrefabInstance: {fileID: 1059306863152093355}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &6520057707645219398 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
@@ -111,10 +173,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb98837be1c34772a653154db168ae5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Archer
-  CharacterCombatState: {fileID: 7433672334554780640}
   DefaultSO: {fileID: 11400000, guid: 0fcbd4149145d41078048b18bf4538be, type: 2}
+  idleState: {fileID: 0}
+  movementState: {fileID: 0}
+  combatState: {fileID: 0}
   _projectSO: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
-  ArcherCombat: {fileID: 7433672334554780640}
+  archerCombat: {fileID: 0}
   ProjectDto: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
 --- !u!114 &7433672334554780640
 MonoBehaviour:
@@ -129,6 +193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.ArcherCombatState
   ProjectDto: {fileID: 0}
+  ProjectilePool: {fileID: 6888769852714591994}
 --- !u!114 &-2479751996634614016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,6 +210,30 @@ MonoBehaviour:
   _spriteRender: {fileID: 7973367979279422162}
   _animator: {fileID: 8556175774455597905}
   _character: {fileID: 2186264064421168102}
+--- !u!114 &3384992417338447715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6520057707645219398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bf7aff9aa9be41fba145c93e5e3082d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterIdleState
+--- !u!114 &6123603638340682683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6520057707645219398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0aaa6bb30964000a96545f7586d3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterMovementState
 --- !u!212 &7973367979279422162 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6923297153456327289, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}

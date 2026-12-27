@@ -25,9 +25,19 @@ namespace Weapons
             RotateArrow();
         }
 
-        public void Launch(Transform parent, Vector2 direction)
+        void OnEnable()
         {
-            Direction = direction;
+            _lifeTime = Data.LifeTime;
+        }
+
+        public void Launch(Transform parent, Transform target)
+        {
+            Target = target.gameObject;
+
+            Collider2D col = target.GetComponent<Collider2D>();
+            Vector3 aimPoint = col != null ? col.bounds.center : target.position;
+
+            Direction = (aimPoint - parent.transform.position).normalized;
             transform.position = parent.position;
 
             RotateArrow();
@@ -47,7 +57,7 @@ namespace Weapons
         private void RotateArrow()
         {
             float angle = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+            transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle + 180f));
         }
 
         private void OnTriggerEnter2D(Collider2D collision)
