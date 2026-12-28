@@ -28,7 +28,6 @@ public class GameManagerLS : LifetimeScope
         builder.RegisterEntryPoint<DBService>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<ProfileSerice>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<LevelService>(Lifetime.Singleton).AsSelf();
-        // builder.RegisterEntryPoint<DownloadService>(Lifetime.Singleton).AsSelf();
 
         builder.Register<IAPManager>(Lifetime.Singleton).AsSelf();
         builder.Register<AdsManager>(Lifetime.Singleton).AsSelf();

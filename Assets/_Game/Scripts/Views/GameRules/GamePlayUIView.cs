@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using VContainer;
@@ -14,8 +15,13 @@ public class GamePlayUIView : MonoBehaviour
     [SerializeField] ButtonView _confirmButton;
     [SerializeField] ButtonView _speedUpButton;
 
+    [Header("Setting Pannel")]
+    [SerializeField] ButtonView _resumeGameButton;
+    [SerializeField] ButtonView _quitGameButton;
+
     [Inject] readonly GamePlayController _GamePlay;
     [Inject] readonly ProfileSerice _Profile;
+    [Inject] readonly SceneController _SceneController;
 
     public CardSelectView CardSelectView;
     public ListView _playerHealth;
@@ -38,6 +44,8 @@ public class GamePlayUIView : MonoBehaviour
             _speedUpButton.OnClick += _GamePlay.GameSpeedUp;
             _confirmButton.OnClick += _GamePlay.HandleConfirmClick;
             _refreshCardsButton.OnClick += RefreshCardClick;
+            // _resumeGameButton.OnClick
+            _quitGameButton.OnClick += OnQuitGame;
         }
     }
 
@@ -54,8 +62,11 @@ public class GamePlayUIView : MonoBehaviour
             _speedUpButton.OnClick -= _GamePlay.GameSpeedUp;
             _confirmButton.OnClick -= _GamePlay.HandleConfirmClick;
             _refreshCardsButton.OnClick -= RefreshCardClick;
+            _quitGameButton.OnClick -= OnQuitGame;
         }
     }
+
+    void OnQuitGame() => _SceneController.LoadScene(SceneEnums.GameMenu).Forget();
 
     void OnChange()
     {

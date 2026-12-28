@@ -12,7 +12,6 @@ public class SceneLoadingView : MonoBehaviour
     [SerializeField] private TMP_Text _progressText;
     [SerializeField] private TMP_Text _dataText;
 
-    // [Inject] readonly DownloadService _downloadService;
     [Inject] readonly SceneController _SceneController;
 
     void Awake()
@@ -23,22 +22,16 @@ public class SceneLoadingView : MonoBehaviour
 
     private void Start()
     {
-        // _downloadService?.StartLoading().Forget();
-        // Debug.Log("SceneLoadingView.Start");
         _SceneController.LoadingSceneStart().Forget();
     }
 
     void OnEnable()
     {
-        // if (_downloadService == null) return;
-        // _downloadService.OnProgress += OnProgress;
         if (_SceneController != null) _SceneController.OnProgress += OnProgress;
     }
 
     void OnDisable()
     {
-        // if (_downloadService == null) return;
-        // _downloadService.OnProgress -= OnProgress;
         if (_SceneController != null) _SceneController.OnProgress -= OnProgress;
     }
 

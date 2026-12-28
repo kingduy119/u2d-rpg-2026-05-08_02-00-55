@@ -44,7 +44,6 @@ public static class ButtonEvents
     public static Action<ButtonView, CharacterSO> GamePlayCardSelect;
 
     public static Action<AuthMethods> OnAuth;
-    public static Action<string> ConfirmChangeNickname;
 }
 
 public static class ShopEvents
@@ -72,15 +71,7 @@ public static class GameDefenseEvents
 public static class GameEvents
 {
     public static Action<int> LoadingBar;
-    public static Action<GameEventsEnum> ButtonClick;
 
     public static Action<WorldLevelDto> WorldLevelUnlock;
     public static Action<LevelDto> LevelUnlock;
-}
-
-public enum GameEventsEnum
-{
-    Settings,
-    Pause,
-    NavToMenu
 }

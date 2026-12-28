@@ -1,18 +1,26 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using VContainer;
+using Cysharp.Threading.Tasks;
 
 
 public class FormCreateNameView : MonoBehaviour
 {
     [SerializeField] private TMP_InputField inputField;
-    [SerializeField] private Button submitButton;
+    [SerializeField] private ButtonView submitButton;
 
-    // public event Action<string> OnSubmit;
 
-    private void Awake()
+    [Inject] readonly ProfileSerice _ProfileSerice;
+    [Inject] readonly SceneController _SceneController;
+
+    void OnEnable()
     {
-        submitButton.onClick.AddListener(OnSubmitClicked);
+        submitButton.OnClick += OnSubmitClicked;
+    }
+    void OnDisable()
+    {
+        submitButton.OnClick -= OnSubmitClicked;
     }
 
     private void OnSubmitClicked()
@@ -20,8 +28,9 @@ public class FormCreateNameView : MonoBehaviour
         string nickname = inputField.text.Trim();
         if (!string.IsNullOrEmpty(nickname))
         {
-            // OnSubmit?.Invoke(name);
-            ButtonEvents.ConfirmChangeNickname?.Invoke(nickname);
+            _ProfileSerice?.ChangeNickname(nickname,
+            onSuccess: () => _SceneController.LoadScene(SceneEnums.GameMenu).Forget());
+
         }
         else
         {

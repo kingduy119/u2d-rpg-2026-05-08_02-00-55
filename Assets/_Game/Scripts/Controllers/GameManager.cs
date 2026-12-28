@@ -14,7 +14,6 @@ public enum IAPProductKeys
 }
 public class GameManager : IAsyncStartable, IDisposable
 {
-    // [Inject] readonly DownloadService _DownloadService;
     [Inject] readonly GameSetting _GameSetting;
     [Inject] readonly SceneController _SceneController;
     [Inject] readonly AuthService _AuthService;
@@ -30,21 +29,19 @@ public class GameManager : IAsyncStartable, IDisposable
     {
         ButtonEvents.OnAuth += OnAuth;
 
-        GameEvents.ButtonClick += GameEvents_ButtonClick;
-
         _AuthService.OnLoginSuccess += OnLoginSuccess;
+        _IAPManager.OnFetchProduct += OnFetchProduct;
+
+        await _IAPManager.ConnectAsync().AsUniTask().AttachExternalCancellation(cancellation);
+
+        if (_AdsManager != null && _AdsSettingSO != null)
+            _AdsManager.Init(_AdsSettingSO);
 
         if (_GameSetting.RunFullProcess)
         {
-            // await _SceneController.LoadScene(SceneEnums.GameAuth);
             await _AuthService.SignInAnonymouslyAsync(cancellation);
         }
 
-        // _IAPManager.OnFetchProduct += OnFetchProduct;
-        // await _IAPManager.ConnectAsync().AsUniTask().AttachExternalCancellation(cancellation);
-
-        // if (_AdsManager != null && _AdsSettingSO != null)
-        //     _AdsManager.Init(_AdsSettingSO);
     }
 
     private void OnFetchProduct(StoreController store)
@@ -66,17 +63,6 @@ public class GameManager : IAsyncStartable, IDisposable
 
         _FactoryService.Release();
 
-    }
-
-    private void GameEvents_ButtonClick(GameEventsEnum type)
-    {
-        switch (type)
-        {
-            case GameEventsEnum.NavToMenu:
-                // _DownloadService.SceneEvents_ChangeScene(SceneEvents.GAME_MENU);
-                break;
-            default: break;
-        }
     }
 
     private void OnLoginSuccess(string PlayerId) => OnLoginSuccessAsync(PlayerId).Forget();

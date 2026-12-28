@@ -10,7 +10,6 @@ using Core;
 
 public class ProfileSerice : Service
 {
-    // [Inject] readonly DownloadService m_DownloadService;
     [Inject] readonly DBService m_DBService;
 
     public Action<ProfileSerice> OnChange;
@@ -24,11 +23,9 @@ public class ProfileSerice : Service
 
     public override void Start()
     {
-        ButtonEvents.ConfirmChangeNickname += ConfirmChangeNickname;
     }
     public override void Dispose()
     {
-        ButtonEvents.ConfirmChangeNickname -= ConfirmChangeNickname;
     }
 
     public async UniTask<UserData> LoadUserAsync(string PlayerId)
@@ -53,8 +50,6 @@ public class ProfileSerice : Service
         OnChange?.Invoke(this);
 
         return User;
-        // var scene = User.FirstLogin ? SceneEvents.GAME_AUTH : SceneEvents.GAME_MENU;
-        // await m_DownloadService.LoadScene(scene);
     }
 
     public void ClaimRewards(List<RewardItem> rewards)
@@ -92,16 +87,13 @@ public class ProfileSerice : Service
         onSuccess?.Invoke(item.Rewards);
     }
 
-    private void ConfirmChangeNickname(string nickname)
+    public void ChangeNickname(string nickname, Action onSuccess = default)
     {
         if (User != null)
         {
             User.Nickname = nickname;
             User.FirstLogin = false;
-            m_DBService.SaveUserAsync(User, onSuccess: () =>
-            {
-                // m_DownloadService.LoadScene(SceneEvents.GAME_MENU).Forget();
-            });
+            m_DBService.SaveUserAsync(User, onSuccess).Forget();
         }
         else
         {

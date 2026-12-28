@@ -98,3 +98,20 @@ public class SceneController
         await UniTask.Delay(500);
     }
 }
+
+
+public static class AddressableLabels
+{
+    public const string Default = "default";
+    public const string Inventory = "inventory_pack";
+    public const string Character = "character_pack";
+    public const string Projectile = "projectile_pack";
+
+    public static readonly string[] DefaultPacks =
+    {
+        "default",
+        "inventory_pack",
+        "character_pack",
+        "projectile_pack"
+    };
+}

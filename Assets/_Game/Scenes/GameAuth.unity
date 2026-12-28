@@ -486,6 +486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
+  _Text: {fileID: 0}
   authEvent: 2
 --- !u!114 &230402691
 MonoBehaviour:
@@ -581,6 +582,7 @@ GameObject:
   - component: {fileID: 296476642}
   - component: {fileID: 296476641}
   - component: {fileID: 296476640}
+  - component: {fileID: 296476643}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -690,6 +692,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 296476638}
   m_CullTransparentMesh: 1
+--- !u!114 &296476643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296476638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3690c998eaa804492ad0ee28f1b9d9aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonView
+  _Text: {fileID: 0}
 --- !u!1 &380967853
 GameObject:
   m_ObjectHideFlags: 0
@@ -1054,6 +1069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
+  _Text: {fileID: 0}
   authEvent: 1
 --- !u!114 &674915102
 MonoBehaviour:
@@ -1326,6 +1342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
+  _Text: {fileID: 0}
   authEvent: 0
 --- !u!114 &965347818
 MonoBehaviour:
@@ -1423,6 +1440,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
+  _Text: {fileID: 0}
   authEvent: 4
 --- !u!114 &1057276850
 MonoBehaviour:
@@ -1624,7 +1642,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateNameView
   inputField: {fileID: 21161924}
-  submitButton: {fileID: 296476640}
+  submitButton: {fileID: 296476643}
 --- !u!1 &1314424056
 GameObject:
   m_ObjectHideFlags: 0
