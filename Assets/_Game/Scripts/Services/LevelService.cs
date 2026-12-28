@@ -107,14 +107,6 @@ public class LevelService : LevelServiceDB
         }
     }
 
-    public void StartSelectedLevel()
-    {
-        if (LevelSelected == null) return;
-
-        LevelSelected.ResetState();
-        SceneEvents.ChangeScene?.Invoke(SceneEnums.GamePlay.ToString());
-    }
-
     public void PrevWorld()
     {
         if (!HasPrevWorld) return;

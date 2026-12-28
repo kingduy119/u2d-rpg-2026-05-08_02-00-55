@@ -14,13 +14,9 @@ public class FormCreateNameView : MonoBehaviour
     [Inject] readonly ProfileSerice _ProfileSerice;
     [Inject] readonly SceneController _SceneController;
 
-    void OnEnable()
+    void Start()
     {
-        submitButton.OnClick += OnSubmitClicked;
-    }
-    void OnDisable()
-    {
-        submitButton.OnClick -= OnSubmitClicked;
+        submitButton.OnClick = OnSubmitClicked;
     }
 
     private void OnSubmitClicked()

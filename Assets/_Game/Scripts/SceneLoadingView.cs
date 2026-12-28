@@ -13,6 +13,7 @@ public class SceneLoadingView : MonoBehaviour
     [SerializeField] private TMP_Text _dataText;
 
     [Inject] readonly SceneController _SceneController;
+    [Inject] readonly FactoryService _FactoryService;
 
     void Awake()
     {
@@ -20,10 +21,7 @@ public class SceneLoadingView : MonoBehaviour
         _dataText.text = "";
     }
 
-    private void Start()
-    {
-        _SceneController.LoadingSceneStart().Forget();
-    }
+    void Start() => AsyncLoading().Forget();
 
     void OnEnable()
     {
@@ -33,6 +31,19 @@ public class SceneLoadingView : MonoBehaviour
     void OnDisable()
     {
         if (_SceneController != null) _SceneController.OnProgress -= OnProgress;
+    }
+
+    async UniTask AsyncLoading()
+    {
+        if (!_SceneController.LoadedAddessable)
+        {
+            await _SceneController.LoadAddressableAssets();
+        }
+
+        if (!_FactoryService.LoadedAssets)
+            await _FactoryService.LoadAssets();
+
+        _SceneController.LoadingSceneStart().Forget();
     }
 
     public void OnProgress(float percent, long downloadedSize, long totalDownloadSize)

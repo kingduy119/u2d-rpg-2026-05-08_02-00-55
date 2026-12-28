@@ -19,7 +19,7 @@ public class AuthService : IAsyncStartable, IDisposable //IAsyncStartable, IStar
     {
         _token = cancellation;
 
-        await UnityServices.InitializeAsync().AsUniTask().AttachExternalCancellation(cancellation);
+        // await UnityServices.InitializeAsync().AsUniTask().AttachExternalCancellation(cancellation);
 
         // PlayerAccountService.Instance.SignedIn += OnPlayerAccountSignedIn;
 

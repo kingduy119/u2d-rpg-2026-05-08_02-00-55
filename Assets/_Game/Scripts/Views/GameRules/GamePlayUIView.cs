@@ -29,6 +29,12 @@ public class GamePlayUIView : MonoBehaviour
     void Start()
     {
         OnChange();
+
+        _startButton.OnClick = _GamePlay.StartWave;
+        _speedUpButton.OnClick = _GamePlay.GameSpeedUp;
+        _confirmButton.OnClick = _GamePlay.HandleConfirmClick;
+        _refreshCardsButton.OnClick = RefreshCardClick;
+        _quitGameButton.OnClick = OnQuitGame;
     }
 
     void OnEnable()
@@ -40,12 +46,11 @@ public class GamePlayUIView : MonoBehaviour
             _GamePlay.OnPlayStateEnter += OnPlayStateEnter;
             _GamePlay.OnNoticeMatch += OnNoticeMatch;
 
-            _startButton.OnClick += _GamePlay.StartWave;
-            _speedUpButton.OnClick += _GamePlay.GameSpeedUp;
-            _confirmButton.OnClick += _GamePlay.HandleConfirmClick;
-            _refreshCardsButton.OnClick += RefreshCardClick;
-            // _resumeGameButton.OnClick
-            _quitGameButton.OnClick += OnQuitGame;
+            // _startButton.OnClick += _GamePlay.StartWave;
+            // _speedUpButton.OnClick += _GamePlay.GameSpeedUp;
+            // _confirmButton.OnClick += _GamePlay.HandleConfirmClick;
+            // _refreshCardsButton.OnClick += RefreshCardClick;
+            // _quitGameButton.OnClick += OnQuitGame;
         }
     }
 
@@ -58,11 +63,11 @@ public class GamePlayUIView : MonoBehaviour
             _GamePlay.OnPlayStateEnter -= OnPlayStateEnter;
             _GamePlay.OnNoticeMatch -= OnNoticeMatch;
 
-            _startButton.OnClick -= _GamePlay.StartWave;
-            _speedUpButton.OnClick -= _GamePlay.GameSpeedUp;
-            _confirmButton.OnClick -= _GamePlay.HandleConfirmClick;
-            _refreshCardsButton.OnClick -= RefreshCardClick;
-            _quitGameButton.OnClick -= OnQuitGame;
+            // _startButton.OnClick -= _GamePlay.StartWave;
+            // _speedUpButton.OnClick -= _GamePlay.GameSpeedUp;
+            // _confirmButton.OnClick -= _GamePlay.HandleConfirmClick;
+            // _refreshCardsButton.OnClick -= RefreshCardClick;
+            // _quitGameButton.OnClick -= OnQuitGame;
         }
     }
 

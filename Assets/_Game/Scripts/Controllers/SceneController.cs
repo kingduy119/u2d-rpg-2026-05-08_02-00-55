@@ -1,7 +1,4 @@
 
-
-
-
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -16,6 +13,8 @@ public class SceneController
     float percentComplete = 0f;
     string _sceneName = SceneEvents.GAME_AUTH;
     public Action<float, long, long> OnProgress;
+
+    public bool LoadedAddessable = false;
 
     public async UniTask LoadScene(SceneEnums sceneName)
     {
@@ -52,22 +51,17 @@ public class SceneController
     public async UniTask LoadAddressableAssets()
     {
         var getSizeHandle = Addressables.GetDownloadSizeAsync(AddressableLabels.DefaultPacks);
-        try
+        var totalSize = await getSizeHandle.ToUniTask();
+        if (totalSize > 0)
         {
-            var totalSize = await getSizeHandle.ToUniTask();
-            if (totalSize > 0)
-            {
-                var downloadHandle = Addressables.DownloadDependenciesAsync(AddressableLabels.DefaultPacks, Addressables.MergeMode.Union);
-                await HandleProgress(downloadHandle, "Download Failed");
+            var downloadHandle = Addressables.DownloadDependenciesAsync(AddressableLabels.DefaultPacks, Addressables.MergeMode.Union);
+            await HandleProgress(downloadHandle, "Download Failed");
 
-                Addressables.Release(downloadHandle);
-            }
+            Addressables.Release(downloadHandle);
         }
-        finally
-        {
-            // await _factoryService.LoadAssets();
-            Addressables.Release(getSizeHandle);
-        }
+        Addressables.Release(getSizeHandle);
+
+        LoadedAddessable = true;
     }
 
     private async UniTask HandleProgress(AsyncOperationHandle handle, string message)
@@ -109,9 +103,8 @@ public static class AddressableLabels
 
     public static readonly string[] DefaultPacks =
     {
-        "default",
-        "inventory_pack",
-        "character_pack",
-        "projectile_pack"
+        Default,
+        Inventory,
+        Character
     };
 }

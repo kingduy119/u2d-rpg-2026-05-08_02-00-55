@@ -32,6 +32,7 @@ public class FactoryManager
 
     public Projectile GetPrefab(ProjectSO type) => projectiles.GetObject(type);
     public Character GetPrefab(CharacterSO type) => characters.GetObject(type);
+    public bool LoadedAssets = false;
 
     public async UniTask LoadAssets()
     {
@@ -45,6 +46,7 @@ public class FactoryManager
         await handle.ToUniTask();
         OnCompeleted(handle);
         await UniTask.Delay(500);
+        LoadedAssets = true;
     }
 
     protected void OnCompeleted(AsyncOperationHandle<IList<GameObject>> asyncHandle)

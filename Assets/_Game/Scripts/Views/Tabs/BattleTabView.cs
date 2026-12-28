@@ -13,7 +13,7 @@ public class BattleTabView : MonoBehaviour
     [SerializeField] ButtonView _NextButotn;
 
     [Inject] readonly LevelService _LevelService;
-
+    [Inject] readonly SceneController _SceneController;
 
     ButtonView _SelectedButton;
 
@@ -21,24 +21,18 @@ public class BattleTabView : MonoBehaviour
     {
         UpdateView();
         _LevelService.LoadWorldLevels().Forget();
-    }
 
-    // async UniTaskVoid LoadData()
-    // {
-    //     await _LevelService.LoadWorldLevels();
-    //     UpdateView();
-    // }
+        _StartButton.OnClick = StartSelectedLevel;
+        _PrevButton.OnClick = _LevelService.PrevWorld;
+        _NextButotn.OnClick = _LevelService.NextWorld;
+    }
 
     void OnEnable()
     {
         ButtonEvents.OnSelectLevel += OnSelectLevel;
 
         if (_LevelService == null) return;
-
         _LevelService.OnChange += UpdateView;
-        if (_StartButton) _StartButton.OnClick += _LevelService.StartSelectedLevel;
-        if (_PrevButton) _PrevButton.OnClick += _LevelService.PrevWorld;
-        if (_NextButotn) _NextButotn.OnClick += _LevelService.NextWorld;
     }
 
     void OnDisable()
@@ -46,11 +40,16 @@ public class BattleTabView : MonoBehaviour
         ButtonEvents.OnSelectLevel -= OnSelectLevel;
 
         if (_LevelService == null) return;
-
         _LevelService.OnChange -= UpdateView;
-        if (_StartButton) _StartButton.OnClick -= _LevelService.StartSelectedLevel;
-        if (_PrevButton) _PrevButton.OnClick -= _LevelService.PrevWorld;
-        if (_NextButotn) _NextButotn.OnClick -= _LevelService.NextWorld;
+    }
+
+    void StartSelectedLevel()
+    {
+        if (_LevelService.LevelSelected)
+        {
+            _LevelService.LevelSelected.ResetState();
+            _SceneController.LoadScene(SceneEnums.GamePlay).Forget();
+        }
     }
 
     void OnSelectLevel(ButtonView buttonView, LevelDto levelDto)

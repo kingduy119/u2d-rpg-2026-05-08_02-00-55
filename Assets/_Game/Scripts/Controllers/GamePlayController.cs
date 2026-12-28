@@ -73,8 +73,6 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         IdleState = new GamePlayIdleState(this);
         StartState = new GamePlayStartState(this);
         States.Initialize(IdleState);
-
-        // CterEvent.Shoot += Character_Shoot;
     }
 
 
@@ -94,7 +92,6 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         GameSpeed = 1;
 
         ProfileSerice.gResources.Reset();
-        // CterEvent.Shoot -= Character_Shoot;
         Factory.ClearPool();
     }
 
@@ -137,17 +134,5 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
         var resource = LevelService.LevelSelected.CurrentWave.Reward;
         ProfileSerice.gResources.Add(resource);
     }
-
-    // private void Character_Shoot(Character cter, ProjectSO projectSO)
-    // {
-    //     Vector2 direction = (cter.Target.position - cter.transform.position).normalized;
-    //     var projectile = Factory.GetPrefab(projectSO);
-
-    //     if (projectile != null)
-    //     {
-    //         // projectile.Target = cter.Target.gameObject;
-    //         // projectile.Launch(cter.AttackPoint.transform, direction);
-    //     }
-    // }
 }
 

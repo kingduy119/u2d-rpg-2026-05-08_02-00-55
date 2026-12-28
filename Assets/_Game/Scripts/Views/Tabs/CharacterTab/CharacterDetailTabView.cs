@@ -3,6 +3,7 @@ using Characters;
 using System.Collections.Generic;
 using VContainer;
 using TMPro;
+using Cysharp.Threading.Tasks;
 
 public class CharacterDetailTabView : MonoBehaviour
 {
@@ -10,16 +11,6 @@ public class CharacterDetailTabView : MonoBehaviour
     [SerializeField] TMP_Text _damageView;
     [SerializeField] TMP_Text _amorView;
     [SerializeField] TMP_Text _healthView;
-    // [SerializeField] TMP_Text _goldView;
-
-    private void UpdateDetailView()
-    {
-        if (_currentSO == null) return;
-        _damageView.text = $"{_currentSO.Combat.AttackDamage} Physics Damage";
-        _amorView.text = $"{_currentSO.Combat.PhysicsAmor} Physics Amor";
-        _healthView.text = $"{_currentSO.Health.MaxHealth} Health";
-    }
-
     [SerializeField] CterItemSlotView _slotPrefab;
     [SerializeField] Transform _listParent;
 
@@ -35,6 +26,7 @@ public class CharacterDetailTabView : MonoBehaviour
     private Character _cterSelected;
 
     [Inject] FactoryService _factory;
+    [Inject] SceneController _SceneController;
 
     private void Start()
     {
@@ -48,6 +40,7 @@ public class CharacterDetailTabView : MonoBehaviour
 
             UpdateView();
         }
+
     }
 
     private void OnEnable()
@@ -59,7 +52,6 @@ public class CharacterDetailTabView : MonoBehaviour
     {
         ButtonEvents.SelectByCharacterSO -= ButtonEvents_SelectByCharacterSO;
     }
-
 
     private void ButtonEvents_SelectByCharacterSO(ButtonView button, CharacterSO cterSO)
     {
@@ -86,6 +78,14 @@ public class CharacterDetailTabView : MonoBehaviour
         }
 
         UpdateDetailView();
+    }
+
+    private void UpdateDetailView()
+    {
+        if (_currentSO == null) return;
+        _damageView.text = $"{_currentSO.Combat.AttackDamage} Physics Damage";
+        _amorView.text = $"{_currentSO.Combat.PhysicsAmor} Physics Amor";
+        _healthView.text = $"{_currentSO.Health.MaxHealth} Health";
     }
 
     private void RefreshCharacterList()

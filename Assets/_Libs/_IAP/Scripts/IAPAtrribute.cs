@@ -90,8 +90,6 @@ public class IAPPurchaseHandle : IAPProductFetchHandle
     private string _name = "IAPPurchaseHandle";
     public override void RegisteEvents()
     {
-        if (_StoreController == null) return;
-
         base.RegisteEvents();
         _StoreController.OnPurchasesFetched += OnPurchasesFetched;
         _StoreController.OnPurchasesFetchFailed += OnPurchasesFetchFailed;
@@ -103,8 +101,6 @@ public class IAPPurchaseHandle : IAPProductFetchHandle
 
     public override void RemoveEvents()
     {
-        if (_StoreController == null) return;
-
         base.RemoveEvents();
         _StoreController.OnPurchasesFetched -= OnPurchasesFetched;
         _StoreController.OnPurchasesFetchFailed -= OnPurchasesFetchFailed;

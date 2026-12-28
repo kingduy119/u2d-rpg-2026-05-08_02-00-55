@@ -7,6 +7,8 @@ using IAPLib;
 using UnityEngine.Purchasing;
 using System.Collections.Generic;
 using AdsLib;
+using Unity.Services.Core;
+using Unity.Services.Core.Environments;
 
 public enum IAPProductKeys
 {
@@ -31,6 +33,9 @@ public class GameManager : IAsyncStartable, IDisposable
 
         _AuthService.OnLoginSuccess += OnLoginSuccess;
         _IAPManager.OnFetchProduct += OnFetchProduct;
+
+        var option = new InitializationOptions().SetEnvironmentName("develop");
+        await UnityServices.InitializeAsync(option);
 
         await _IAPManager.ConnectAsync().AsUniTask().AttachExternalCancellation(cancellation);
 

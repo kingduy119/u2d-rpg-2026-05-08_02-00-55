@@ -13,16 +13,18 @@ namespace IAPLib
         public event Action<StoreController> OnFetchProduct;
         public StoreController Controller => _StoreController;
 
-        public async Task ConnectAsync(string env = "development")
+        public async Task ConnectAsync(string env = "develop")
         {
             try
             {
-                var option = new InitializationOptions().SetEnvironmentName(env);
-                await UnityServices.InitializeAsync(option);
+                // var option = new InitializationOptions().SetEnvironmentName(env);
+                // await UnityServices.InitializeAsync(option);
 
                 _StoreController ??= UnityIAPServices.StoreController();
-                RegisteEvents();
 
+                if (_StoreController == null) return;
+
+                RegisteEvents();
                 await _StoreController.Connect();
                 OnFetchProduct?.Invoke(_StoreController);
             }
