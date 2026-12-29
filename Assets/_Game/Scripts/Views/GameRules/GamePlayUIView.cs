@@ -74,7 +74,7 @@ public class GamePlayUIView : MonoBehaviour
     void OnIdleStateEnter()
     {
         CardSelectView.gameObject.SetActive(true);
-        _speedUpButton.gameObject.SetActive(false);
+        // _speedUpButton.gameObject.SetActive(false);
 
         _startButton.SetActive(true);
         _confirmPopup.SetActive(false);
@@ -84,7 +84,7 @@ public class GamePlayUIView : MonoBehaviour
     void OnPlayStateEnter()
     {
         CardSelectView.gameObject.SetActive(false);
-        _speedUpButton.gameObject.SetActive(true);
+        // _speedUpButton.gameObject.SetActive(true);
 
         _startButton.SetActive(false);
     }
