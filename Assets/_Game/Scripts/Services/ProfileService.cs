@@ -21,13 +21,6 @@ public class ProfileSerice : Service
     // Gameplay Data
     public Resources gResources { get; private set; } = new();
 
-    public override void Start()
-    {
-    }
-    public override void Dispose()
-    {
-    }
-
     public async UniTask<UserData> LoadUserAsync(string PlayerId)
     {
         User = await m_DBService.LoadUserAsync(PlayerId);

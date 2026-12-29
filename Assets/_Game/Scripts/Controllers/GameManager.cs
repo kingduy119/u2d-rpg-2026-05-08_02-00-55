@@ -29,8 +29,6 @@ public class GameManager : IAsyncStartable, IDisposable
 
     public async UniTask StartAsync(CancellationToken cancellation = default)
     {
-        ButtonEvents.OnAuth += OnAuth;
-
         _AuthService.OnLoginSuccess += OnLoginSuccess;
         _IAPManager.OnFetchProduct += OnFetchProduct;
 
@@ -62,43 +60,18 @@ public class GameManager : IAsyncStartable, IDisposable
 
     public void Dispose()
     {
-        ButtonEvents.OnAuth -= OnAuth;
-
         _AuthService.OnLoginSuccess -= OnLoginSuccess;
 
         _FactoryService.Release();
 
     }
 
-    private void OnLoginSuccess(string PlayerId) => OnLoginSuccessAsync(PlayerId).Forget();
+    void OnLoginSuccess(string PlayerId) => OnLoginSuccessAsync(PlayerId).Forget();
     async UniTask OnLoginSuccessAsync(string PlayerId)
     {
         var User = await _ProfileService.LoadUserAsync(PlayerId);
         var sceneName = User.FirstLogin ? SceneEnums.GameAuth : SceneEnums.GameMenu;
         _SceneController.LoadScene(sceneName).Forget();
     }
-
-
-    public void OnAuth(AuthMethods method)
-    {
-        switch (method)
-        {
-            case AuthMethods.Anonymously:
-                _AuthService.SignInAnonymouslyAsync().Forget();
-                break;
-            case AuthMethods.Facebook:
-                _FacebookService.Login();
-                break;
-            case AuthMethods.FacebookUnlink:
-                _FacebookService.UnlinkFacebookAsync().Forget();
-                break;
-            case AuthMethods.Logout:
-                _AuthService.SignOut();
-                break;
-            default:
-                break;
-        }
-    }
-
 }
 

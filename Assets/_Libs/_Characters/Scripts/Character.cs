@@ -42,7 +42,6 @@ namespace Characters
             IdleState = idleState;
             MovementState = movementState;
             CombatState = combatState;
-
         }
 
         protected virtual void FixedUpdate()
@@ -79,15 +78,16 @@ namespace Characters
             Deactive();
             CterEvent.Dead?.Invoke(gameObject);
         }
+
         public void Deactive()
         {
-            if (Pool != null)
-            {
-                if (gameObject.activeInHierarchy)
-                    Pool.Release(this);
-            }
-            else
-                Destroy(gameObject);
+            if (_isRelease) return;
+
+            _isRelease = true;
+            Target = null;
+
+            if (Pool == null) Destroy(gameObject);
+            else Pool?.Release(this);
         }
     }
 

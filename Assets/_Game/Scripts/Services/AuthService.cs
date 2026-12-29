@@ -9,6 +9,27 @@ using Cysharp.Threading.Tasks;
 using Facebook.Unity;
 using System.Collections.Generic;
 
+// void OnAuth(AuthMethods method)
+//     {
+//         switch (method)
+//         {
+//             case AuthMethods.Anonymously:
+//                 _AuthService.SignInAnonymouslyAsync().Forget();
+//                 break;
+//             case AuthMethods.Facebook:
+//                 _FacebookService.Login();
+//                 break;
+//             case AuthMethods.FacebookUnlink:
+//                 _FacebookService.UnlinkFacebookAsync().Forget();
+//                 break;
+//             case AuthMethods.Logout:
+//                 _AuthService.SignOut();
+//                 break;
+//             default:
+//                 break;
+//         }
+//     }
+
 
 public class AuthService : IAsyncStartable, IDisposable //IAsyncStartable, IStartable
 {

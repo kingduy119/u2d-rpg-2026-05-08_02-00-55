@@ -8,11 +8,11 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 public class SceneController
 {
     long totalSize;
-    // bool HasSyncAssets;
     long downloadedSize = 0;
     float percentComplete = 0f;
     string _sceneName = SceneEvents.GAME_AUTH;
-    public Action<float, long, long> OnProgress;
+
+    public Action<float, long, long> OnProgress; // (percent, downloaded, totalSize)
 
     public bool LoadedAddessable = false;
 

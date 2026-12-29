@@ -42,8 +42,6 @@ public static class ButtonEvents
     public static Action<ButtonView, CharacterSO> SelectByCharacterSO;
 
     public static Action<ButtonView, CharacterSO> GamePlayCardSelect;
-
-    public static Action<AuthMethods> OnAuth;
 }
 
 public static class ShopEvents

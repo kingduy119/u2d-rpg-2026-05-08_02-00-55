@@ -17,9 +17,6 @@ namespace IAPLib
         {
             try
             {
-                // var option = new InitializationOptions().SetEnvironmentName(env);
-                // await UnityServices.InitializeAsync(option);
-
                 _StoreController ??= UnityIAPServices.StoreController();
 
                 if (_StoreController == null) return;

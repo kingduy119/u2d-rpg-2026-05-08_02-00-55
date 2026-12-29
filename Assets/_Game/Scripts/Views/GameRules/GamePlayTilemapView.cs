@@ -60,9 +60,9 @@ public class GamePlayTilemapView : MonoBehaviour
 
         if (_Gameplay != null)
         {
+            _Gameplay.OnMoveTarget += ShowPreviewTile;
             _Gameplay.OnIdleStateEnter += OnIdleStateEnter;
             _Gameplay.OnPlayStateEnter += OnPlayStateEnter;
-            _Gameplay.OnMoveTarget += ShowPreviewTile;
             _Gameplay.OnChangeTargetPosition += ChangeTargetPosition;
         }
     }
@@ -73,9 +73,9 @@ public class GamePlayTilemapView : MonoBehaviour
 
         if (_Gameplay != null)
         {
+            _Gameplay.OnMoveTarget -= ShowPreviewTile;
             _Gameplay.OnIdleStateEnter -= OnIdleStateEnter;
             _Gameplay.OnPlayStateEnter -= OnPlayStateEnter;
-            _Gameplay.OnMoveTarget -= ShowPreviewTile;
             _Gameplay.OnChangeTargetPosition -= ChangeTargetPosition;
         }
 
@@ -90,7 +90,7 @@ public class GamePlayTilemapView : MonoBehaviour
             else if (target.gameObject.CompareTag("Player"))
                 target.SetTargets(Enemies);
 
-            target.enabled = true;
+            target.Unlock();
         }
     }
 
@@ -110,9 +110,7 @@ public class GamePlayTilemapView : MonoBehaviour
         foreach (var character in Enemies.Concat(Players))
         {
             if (character.TryGetComponent<TargetController>(out var target))
-            {
                 target.Deactive();
-            }
         }
 
         _Gameplay.EnemyObjects.Clear();
@@ -134,7 +132,7 @@ public class GamePlayTilemapView : MonoBehaviour
                 ? cells.Cast<Vector3Int?>().FirstOrDefault(c => !occupied.ContainsKey(c.Value))
                 : cells[slot.position];
 
-            if (cell == null) break;   // full of slot
+            if (cell == null) break; // full of slot
 
             var target = SpawnCharacter(slot.character, cell.Value);
             if (target == null) continue;
@@ -172,7 +170,6 @@ public class GamePlayTilemapView : MonoBehaviour
 
         target.SetPosition(CellToWorld(cell));
         target.Cell = cell;
-        target.enabled = false;
         return target;
     }
 

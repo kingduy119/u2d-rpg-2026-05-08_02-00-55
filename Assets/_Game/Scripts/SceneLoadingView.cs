@@ -36,9 +36,7 @@ public class SceneLoadingView : MonoBehaviour
     async UniTask AsyncLoading()
     {
         if (!_SceneController.LoadedAddessable)
-        {
             await _SceneController.LoadAddressableAssets();
-        }
 
         if (!_FactoryService.LoadedAssets)
             await _FactoryService.LoadAssets();

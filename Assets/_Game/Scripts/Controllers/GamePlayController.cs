@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using AdsLib;
+using Cysharp.Threading.Tasks;
 
 public class GamePlayProperties
 {
@@ -17,8 +18,8 @@ public class GamePlayProperties
     [Inject] readonly public LevelService LevelService;
 
     [Inject] readonly public GamePlayResourceView ResourceView;
-
     [Inject] readonly protected AdsManager _AdsManager;
+    [Inject] readonly public SceneController _SceneController;
 
     public Dictionary<Vector3Int, TargetController> EnemyObjects = new();
     public Dictionary<Vector3Int, TargetController> PlayerObjects = new();
@@ -125,7 +126,7 @@ public class GamePlayController : GamePlayProperties, IStartable, IDisposable, I
             ProfileSerice.ClaimRewards(reward);
 
             _AdsManager.ShowAds = true;
-            SceneEvents.ChangeScene?.Invoke(SceneEvents.GAME_MENU);
+            _SceneController.LoadScene(SceneEnums.GameMenu).Forget();
         }
     }
 

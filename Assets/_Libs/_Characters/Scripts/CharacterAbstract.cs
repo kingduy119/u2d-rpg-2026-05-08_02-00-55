@@ -25,10 +25,16 @@ namespace Characters
         public CharacterMovementState movementState;
         public CharacterCombatState combatState;
 
+        protected bool _isRelease = false;
 
         protected void OnValidate()
         {
             SO = DefaultSO;
+        }
+
+        protected void OnEnable()
+        {
+            _isRelease = false;
         }
 
         protected virtual void Awake()

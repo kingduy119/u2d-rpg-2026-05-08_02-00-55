@@ -12,6 +12,7 @@ namespace Weapons
         ProjectileData Data;
         Vector3 Direction = Vector3.right;
         float _lifeTime = 9f;
+        bool _isRelease = false;
 
         public GameObject Target;
 
@@ -28,6 +29,8 @@ namespace Weapons
         void OnEnable()
         {
             _lifeTime = Data.LifeTime;
+            _isRelease = false;
+            transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
         }
 
         public void Launch(Transform parent, Transform target)
@@ -70,6 +73,9 @@ namespace Weapons
 
         public virtual void Deactivate()
         {
+            if (_isRelease) return;
+
+            _isRelease = true;
             if (Pool == null) Destroy(gameObject);
             else Pool?.Release(this);
         }

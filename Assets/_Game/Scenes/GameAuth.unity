@@ -446,9 +446,8 @@ GameObject:
   - component: {fileID: 230402693}
   - component: {fileID: 230402692}
   - component: {fileID: 230402691}
-  - component: {fileID: 230402690}
   m_Layer: 5
-  m_Name: Button (3)
+  m_Name: Button FB Unlink
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -474,20 +473,6 @@ RectTransform:
   m_AnchoredPosition: {x: 247.85745, y: -417.20325}
   m_SizeDelta: {x: 495.7149, y: 166.8813}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &230402690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 230402688}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
-  _Text: {fileID: 0}
-  authEvent: 2
 --- !u!114 &230402691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -991,9 +976,8 @@ GameObject:
   - component: {fileID: 674915100}
   - component: {fileID: 674915099}
   - component: {fileID: 674915102}
-  - component: {fileID: 674915101}
   m_Layer: 5
-  m_Name: Button (1)
+  m_Name: Button FB Login
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1057,20 +1041,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 674915097}
   m_CullTransparentMesh: 1
---- !u!114 &674915101
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 674915097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
-  _Text: {fileID: 0}
-  authEvent: 1
 --- !u!114 &674915102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1264,9 +1234,8 @@ GameObject:
   - component: {fileID: 965347816}
   - component: {fileID: 965347815}
   - component: {fileID: 965347818}
-  - component: {fileID: 965347817}
   m_Layer: 5
-  m_Name: Button
+  m_Name: 'Button anonymous '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1330,20 +1299,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 965347813}
   m_CullTransparentMesh: 1
---- !u!114 &965347817
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 965347813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
-  _Text: {fileID: 0}
-  authEvent: 0
 --- !u!114 &965347818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1400,9 +1355,8 @@ GameObject:
   - component: {fileID: 1057276852}
   - component: {fileID: 1057276851}
   - component: {fileID: 1057276850}
-  - component: {fileID: 1057276849}
   m_Layer: 5
-  m_Name: Button (2)
+  m_Name: Button Logout
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1428,20 +1382,6 @@ RectTransform:
   m_AnchoredPosition: {x: 247.85745, y: -584.0846}
   m_SizeDelta: {x: 495.7149, y: 166.8813}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1057276849
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1057276847}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72e36188a125941ffa13c99621f0c12b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AuthButtonView
-  _Text: {fileID: 0}
-  authEvent: 4
 --- !u!114 &1057276850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1562,7 +1502,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 146}
+  m_AnchoredPosition: {x: 0, y: 56}
   m_SizeDelta: {x: 400, y: 212.3789}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1066724406
@@ -1790,8 +1730,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1982905199}
   - {fileID: 2038391193}
+  - {fileID: 1982905199}
   - {fileID: 1066724405}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2198,7 +2138,7 @@ GameObject:
   - component: {fileID: 1982905199}
   - component: {fileID: 1982905200}
   m_Layer: 5
-  m_Name: List
+  m_Name: List Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -45,12 +45,6 @@ public class GamePlayUIView : MonoBehaviour
             _GamePlay.OnIdleStateEnter += OnIdleStateEnter;
             _GamePlay.OnPlayStateEnter += OnPlayStateEnter;
             _GamePlay.OnNoticeMatch += OnNoticeMatch;
-
-            // _startButton.OnClick += _GamePlay.StartWave;
-            // _speedUpButton.OnClick += _GamePlay.GameSpeedUp;
-            // _confirmButton.OnClick += _GamePlay.HandleConfirmClick;
-            // _refreshCardsButton.OnClick += RefreshCardClick;
-            // _quitGameButton.OnClick += OnQuitGame;
         }
     }
 
@@ -62,12 +56,6 @@ public class GamePlayUIView : MonoBehaviour
             _GamePlay.OnIdleStateEnter -= OnIdleStateEnter;
             _GamePlay.OnPlayStateEnter -= OnPlayStateEnter;
             _GamePlay.OnNoticeMatch -= OnNoticeMatch;
-
-            // _startButton.OnClick -= _GamePlay.StartWave;
-            // _speedUpButton.OnClick -= _GamePlay.GameSpeedUp;
-            // _confirmButton.OnClick -= _GamePlay.HandleConfirmClick;
-            // _refreshCardsButton.OnClick -= RefreshCardClick;
-            // _quitGameButton.OnClick -= OnQuitGame;
         }
     }
 

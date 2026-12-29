@@ -17,21 +17,41 @@ public interface ITargetController
 
 public class TargetControllerProps : MonoBehaviour
 {
+    public bool isDebug;
     public LayerMask TargetLayer;
     public Transform Target;
     public List<Transform> Targets = new();
     public Transform DefaultTarget;
     public Vector3Int Cell;
     public Character Character { get; protected set; }
-    public bool isDebug;
 
     protected float _attackRange;
     protected Vector3 _prevPosition;
     protected Rigidbody2D _rb;
-}
 
-public class TargetController : TargetControllerProps, ITargetController
-{
+    protected bool _isLock;
+    public void Unlock() => _isLock = true;
+
+    public void SetTargets(List<Transform> targets) => Targets = targets;
+    public void SetTargets(List<TargetController> targets) => Targets = targets.Select(t => t.transform).ToList();
+    public void BackToPosition() => transform.position = _prevPosition;
+    public Vector3 GetPrevPosition() => _prevPosition;
+    public Vector3 GetPosition() => transform.position;
+    public void SetPosition(Vector3 position)
+    {
+        transform.position = position;
+        _prevPosition = position;
+    }
+
+    public void Init(string layer, string targetLayer)
+    {
+        gameObject.tag = layer;
+        gameObject.layer = LayerMask.NameToLayer(layer);
+        TargetLayer = LayerMask.GetMask(targetLayer);
+
+        Character.SetTargetLayer(TargetLayer);
+    }
+
     public void MoveByPointer(Vector3 position)
     {
         if (_rb != null)
@@ -46,18 +66,10 @@ public class TargetController : TargetControllerProps, ITargetController
     {
         (Cell, other.Cell) = (other.Cell, Cell);
     }
+}
 
-    public void SetTargets(List<Transform> targets) => Targets = targets;
-    public void SetTargets(List<TargetController> targets) => Targets = targets.Select(t => t.transform).ToList();
-    public void BackToPosition() => transform.position = _prevPosition;
-    public Vector3 GetPrevPosition() => _prevPosition;
-    public Vector3 GetPosition() => transform.position;
-    public void SetPosition(Vector3 position)
-    {
-        transform.position = position;
-        _prevPosition = position;
-    }
-
+public class TargetController : TargetControllerProps, ITargetController
+{
     private void Awake()
     {
         if (TryGetComponent<Character>(out var cter))
@@ -69,6 +81,7 @@ public class TargetController : TargetControllerProps, ITargetController
 
     private void Update()
     {
+        if (!_isLock) return;
         HandleCharacter();
     }
 
@@ -84,9 +97,7 @@ public class TargetController : TargetControllerProps, ITargetController
             var (target, distance) = GetNearestTarget(colliders);
 
             if (distance <= _attackRange)
-            {
                 Character.Attack(target);
-            }
         }
         else if (Targets.Count > 0)
         {
@@ -99,15 +110,6 @@ public class TargetController : TargetControllerProps, ITargetController
             }
         }
         else Character.Idle();
-    }
-
-    public void Init(string layer, string targetLayer)
-    {
-        gameObject.tag = layer;
-        gameObject.layer = LayerMask.NameToLayer(layer);
-        TargetLayer = LayerMask.GetMask(targetLayer);
-
-        Character.SetTargetLayer(TargetLayer);
     }
 
     private (Transform nearest, float distance) GetNearestTarget(List<Transform> targets)
@@ -160,8 +162,7 @@ public class TargetController : TargetControllerProps, ITargetController
 
     public void Deactive()
     {
-        gameObject.tag = "Untagged";
-        enabled = false;
+        _isLock = false;
         Character.Deactive();
     }
 }
