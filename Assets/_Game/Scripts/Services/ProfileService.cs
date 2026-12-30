@@ -80,13 +80,27 @@ public class ProfileSerice : Service
         onSuccess?.Invoke(item.Rewards);
     }
 
-    public void ChangeNickname(string nickname, Action onSuccess = default)
+    public void ChangeNickname(string nickname)
     {
         if (User != null)
         {
             User.Nickname = nickname;
             User.FirstLogin = false;
-            m_DBService.SaveUserAsync(User, onSuccess).Forget();
+            m_DBService.SaveUserAsync(User).Forget();
+        }
+        else
+        {
+            Debug.LogWarning("User is null. Cannot set nickname.");
+        }
+    }
+
+    public async UniTask CreateNickname(string nickname)
+    {
+        if (User != null)
+        {
+            User.Nickname = nickname;
+            User.FirstLogin = false;
+            await m_DBService.SaveUserAsync(User);
         }
         else
         {

@@ -4,6 +4,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
 
 public class SceneController
 {
@@ -15,6 +16,8 @@ public class SceneController
     public Action<float, long, long> OnProgress; // (percent, downloaded, totalSize)
 
     public bool LoadedAddessable = false;
+    private AsyncOperationHandle<SceneInstance> _currentSceneHandle;
+    private AsyncOperationHandle<SceneInstance> _loadingSceneHandle;
 
     public async UniTask LoadScene(SceneEnums sceneName)
     {
@@ -22,30 +25,60 @@ public class SceneController
 
         // To Loading Scene
         var handle = Addressables.LoadSceneAsync(
-            SceneEvents.GAME_LOADING,
+            SceneEnums.GameLoading.ToString(),
             UnityEngine.SceneManagement.LoadSceneMode.Single,
             activateOnLoad: true
         );
         await handle.ToUniTask();
-        Addressables.Release(handle);
+
+        if (handle.Status == AsyncOperationStatus.Succeeded)
+            _loadingSceneHandle = handle;
+        else
+            Debug.Log("Failed to load scene Loading");
+        // Addressables.Release(handle);
+
+        await UnloadHandle(_currentSceneHandle);
     }
 
-    public async UniTask LoadingSceneStart()
+    public async UniTask UnloadLoading() => await UnloadHandle(_loadingSceneHandle);
+
+    public async UniTask LoadingCurrentScene()
     {
-        var loadSceneHandle = Addressables.LoadSceneAsync(
+        var handle = Addressables.LoadSceneAsync(
             _sceneName,
             UnityEngine.SceneManagement.LoadSceneMode.Single,
             activateOnLoad: false
         );
-        await HandleProgress(loadSceneHandle, "Load Scene Failed");
 
-        if (loadSceneHandle.Status == AsyncOperationStatus.Succeeded)
+        await HandleProgress(handle, "Load Scene Failed");
+        if (handle.Status == AsyncOperationStatus.Succeeded)
         {
             await UniTask.Delay(500);
-            await loadSceneHandle.Result.ActivateAsync();
+            await handle.Result.ActivateAsync();
+            _currentSceneHandle = handle;
+        }
+        else
+            Debug.Log($"Failed to load scene {_sceneName}");
+
+        await UnloadHandle(_loadingSceneHandle);
+    }
+
+    async UniTask LoadingSceneStart()
+    {
+        var handle = Addressables.LoadSceneAsync(
+            _sceneName,
+            UnityEngine.SceneManagement.LoadSceneMode.Single,
+            activateOnLoad: false
+        );
+        await HandleProgress(handle, "Load Scene Failed");
+
+        if (handle.Status == AsyncOperationStatus.Succeeded)
+        {
+            await UniTask.Delay(500);
+            await handle.Result.ActivateAsync();
         }
 
-        Addressables.Release(loadSceneHandle);
+        Addressables.Release(handle);
     }
 
     public async UniTask LoadAddressableAssets()
@@ -64,12 +97,13 @@ public class SceneController
         LoadedAddessable = true;
     }
 
-    private async UniTask HandleProgress(AsyncOperationHandle handle, string message)
+    async UniTask HandleProgress(AsyncOperationHandle handle, string message)
     {
         while (!handle.IsDone)
         {
             var status = handle.GetDownloadStatus();
             downloadedSize = status.DownloadedBytes;
+            totalSize = status.TotalBytes;
             percentComplete = status.Percent;
 
             OnProgress?.Invoke(percentComplete, downloadedSize, totalSize);
@@ -90,6 +124,12 @@ public class SceneController
         }
 
         await UniTask.Delay(500);
+    }
+
+    async UniTask UnloadHandle(AsyncOperationHandle<SceneInstance> handle)
+    {
+        if (!handle.IsValid()) return;
+        await Addressables.UnloadSceneAsync(handle);
     }
 }
 

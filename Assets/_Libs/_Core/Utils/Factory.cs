@@ -29,6 +29,13 @@ public class Factory<Type, T> where T : MonoBehaviour,
 
     public void AddPrefab(Type type, T prefab)
     {
+        if (type == null)
+        {
+            Debug.LogError($"[CHECK-SO] {Name}: prefab '{prefab.name}' thiếu SO");
+            return;   // bỏ qua prefab này, load tiếp các prefab khác
+        }
+
+
         if (!prefabs.ContainsKey(type))
         {
             prefabs.Add(type, prefab.gameObject);

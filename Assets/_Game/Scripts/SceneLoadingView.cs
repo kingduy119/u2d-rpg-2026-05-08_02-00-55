@@ -33,6 +33,11 @@ public class SceneLoadingView : MonoBehaviour
         if (_SceneController != null) _SceneController.OnProgress -= OnProgress;
     }
 
+    void OnDestroy()
+    {
+        _SceneController.UnloadLoading().Forget();
+    }
+
     async UniTask AsyncLoading()
     {
         if (!_SceneController.LoadedAddessable)
@@ -41,7 +46,8 @@ public class SceneLoadingView : MonoBehaviour
         if (!_FactoryService.LoadedAssets)
             await _FactoryService.LoadAssets();
 
-        _SceneController.LoadingSceneStart().Forget();
+        // await _SceneController.LoadingSceneStart();
+        await _SceneController.LoadingCurrentScene();
     }
 
     public void OnProgress(float percent, long downloadedSize, long totalDownloadSize)

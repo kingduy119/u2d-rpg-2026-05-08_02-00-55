@@ -63,7 +63,7 @@ public class FactoryManager
                 }
                 else if (go.TryGetComponent<Character>(out var cter))
                 {
-                    characters.AddPrefab(cter.SO, cter);
+                    characters.AddPrefab(cter.DefaultSO, cter);
                 }
             }
         }

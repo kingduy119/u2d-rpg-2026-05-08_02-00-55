@@ -25,7 +25,6 @@ public class LevelService : LevelServiceDB
 
     public override void Start()
     {
-        debug = true;
         GameEvents.WorldLevelUnlock += WorldLevelUnlock;
         GameEvents.LevelUnlock += LevelUnlock;
 

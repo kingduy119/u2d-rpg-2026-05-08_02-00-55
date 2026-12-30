@@ -43,7 +43,7 @@ public class IAPConnect : IAPEventsHandle
     private void OnStoreDisconnected(StoreConnectionFailureDescription failure)
     {
         IsConnected = false;
-        Debug.Log($"OnStoreDisconnected: {failure}");
+        // Debug.Log($"OnStoreDisconnected: {failure}");
     }
 }
 
@@ -70,7 +70,7 @@ public class IAPProductFetchHandle : IAPConnect
             string productId = product.definition.id;
             string title = product.metadata.localizedTitle;
 
-            Debug.Log($"[IAPProductFetchHandle] OnProductsFetched: {productId} - {title}");
+            // Debug.Log($"[IAPProductFetchHandle] OnProductsFetched: {productId} - {title}");
             Products.Add(productId, product);
         }
 
@@ -79,7 +79,7 @@ public class IAPProductFetchHandle : IAPConnect
 
     private void OnProductsFetchFailed(ProductFetchFailed failure)
     {
-        Debug.Log($"[IAPProductFetchHandle] OnProductsFetchFailed: {failure}");
+        // Debug.Log($"[IAPProductFetchHandle] OnProductsFetchFailed: {failure}");
     }
 }
 
@@ -112,19 +112,19 @@ public class IAPPurchaseHandle : IAPProductFetchHandle
 
     private void OnPurchasesFetched(Orders orders)
     {
-        Debug.Log($"[{_name}] OnPurchasesFetched: {orders}");
-        Debug.Log($"[{_name}] orders.ConfirmedOrders: {orders.ConfirmedOrders.Count}");
-        Debug.Log($"[{_name}] orders.PendingOrders: {orders.PendingOrders.Count}");
+        // Debug.Log($"[{_name}] OnPurchasesFetched: {orders}");
+        // Debug.Log($"[{_name}] orders.ConfirmedOrders: {orders.ConfirmedOrders.Count}");
+        // Debug.Log($"[{_name}] orders.PendingOrders: {orders.PendingOrders.Count}");
     }
     private void OnPurchasesFetchFailed(PurchasesFetchFailureDescription failure)
     {
-        Debug.Log($"[{_name}] OnPurchasesFetchFailed: {failure}");
+        // Debug.Log($"[{_name}] OnPurchasesFetchFailed: {failure}");
     }
 
     private void OnPurchasePending(PendingOrder order)
     {
         var product = order.CartOrdered.Items().First()?.Product;
-        Debug.Log($"[{_name}] Pending purchase: {product.definition.id}");
+        // Debug.Log($"[{_name}] Pending purchase: {product.definition.id}");
 
         _StoreController.ConfirmPurchase(order);
     }
@@ -132,7 +132,7 @@ public class IAPPurchaseHandle : IAPProductFetchHandle
     private void OnPurchaseConfirmed(Order order)
     {
         var product = order.CartOrdered.Items().First()?.Product;
-        Debug.Log($"[{_name}] Confirmed purchase: {product.definition.id}");
+        // Debug.Log($"[{_name}] Confirmed purchase: {product.definition.id}");
 
         PurchaseConfirmed?.Invoke(product.definition.id);
     }
@@ -142,7 +142,7 @@ public class IAPPurchaseHandle : IAPProductFetchHandle
         var product = order.CartOrdered?.Items()?.FirstOrDefault()?.Product;
         var storeId = product?.definition.id;
 
-        Debug.LogWarning($"[{_name}] Purchase failed for {storeId}: {order.FailureReason}");
+        // Debug.LogWarning($"[{_name}] Purchase failed for {storeId}: {order.FailureReason}");
         // switch (order.FailureReason)
         // {
         //     case PurchaseFailureReason.UserCancelled:
@@ -154,12 +154,12 @@ public class IAPPurchaseHandle : IAPProductFetchHandle
         //         // UI.ShowError("Purchase failed!");
         //         break;
         // }
-        // Debug.LogError($"IAP Failed: {order.FailureReason} | {order.Details}");
+        Debug.LogError($"IAP Failed: {order.FailureReason} | {order.Details}");
     }
 
     private void OnPurchaseDeferred(DeferredOrder order)
     {
-        Debug.Log($"OnPurchaseDeferred: ");
+        // Debug.Log($"OnPurchaseDeferred: ");
     }
 }
 

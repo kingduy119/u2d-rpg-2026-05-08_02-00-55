@@ -19,7 +19,7 @@ public class GameManager : IAsyncStartable, IDisposable
     [Inject] readonly GameSetting _GameSetting;
     [Inject] readonly SceneController _SceneController;
     [Inject] readonly AuthService _AuthService;
-    [Inject] readonly FacebookService _FacebookService;
+    // [Inject] readonly FacebookService _FacebookService;
     [Inject] readonly ProfileSerice _ProfileService;
     [Inject] readonly FactoryService _FactoryService;
 
@@ -42,6 +42,7 @@ public class GameManager : IAsyncStartable, IDisposable
 
         if (_GameSetting.RunFullProcess)
         {
+            _AuthService.Initialize(cancellation);
             await _AuthService.SignInAnonymouslyAsync(cancellation);
         }
 

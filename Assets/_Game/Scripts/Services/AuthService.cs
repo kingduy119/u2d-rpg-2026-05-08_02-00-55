@@ -31,21 +31,29 @@ using System.Collections.Generic;
 //     }
 
 
-public class AuthService : IAsyncStartable, IDisposable //IAsyncStartable, IStartable
+public class AuthService : IDisposable //IAsyncStartable, IStartable
 {
     private CancellationToken _token = default;
     public event Action<string> OnLoginSuccess;
 
-    public async UniTask StartAsync(CancellationToken cancellation = default)
+    // public async UniTask StartAsync(CancellationToken cancellation = default)
+    // {
+    //     _token = cancellation;
+
+    //     // await UnityServices.InitializeAsync().AsUniTask().AttachExternalCancellation(cancellation);
+
+    //     // PlayerAccountService.Instance.SignedIn += OnPlayerAccountSignedIn;
+
+    //     RegistEvents();
+    // }
+
+    public void Initialize(CancellationToken cancellation)
     {
         _token = cancellation;
-
-        // await UnityServices.InitializeAsync().AsUniTask().AttachExternalCancellation(cancellation);
-
-        // PlayerAccountService.Instance.SignedIn += OnPlayerAccountSignedIn;
-
         RegistEvents();
     }
+
+
     public void RegistEvents()
     {
         // PlayerAccountService.Instance.SignedIn += OnPlayerAccountSignedIn;
@@ -87,13 +95,14 @@ public class AuthService : IAsyncStartable, IDisposable //IAsyncStartable, IStar
 
     public async UniTask SignInAnonymouslyAsync(CancellationToken cancellation = default)
     {
-        // 1. Khởi tạo UGS (chỉ làm 1 lần)
-        if (UnityServices.State == ServicesInitializationState.Uninitialized)
-        {
-            await UnityServices.InitializeAsync().AsUniTask().AttachExternalCancellation(cancellation);
-        }
+        // // 1. Khởi tạo UGS (chỉ làm 1 lần)
+        // if (UnityServices.State == ServicesInitializationState.Uninitialized)
+        // {
+        //     await UnityServices.InitializeAsync().AsUniTask().AttachExternalCancellation(cancellation);
+        // }
         // Nếu đang Initializing (do chỗ khác gọi), chờ cho xong
-        else if (UnityServices.State == ServicesInitializationState.Initializing)
+        // else 
+        if (UnityServices.State == ServicesInitializationState.Initializing)
         {
             await UniTask.WaitUntil(
                 () => UnityServices.State != ServicesInitializationState.Initializing,

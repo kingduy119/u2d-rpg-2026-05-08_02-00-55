@@ -5,15 +5,9 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/_Path Project/Scenes/TD_SetupScene.unity
-    guid: 3aac89a5a37854314b4a85aa4478343b
-  - enabled: 0
-    path: Assets/_Libs/_Ads/Scenes/Ads Demo.unity
-    guid: 49225ad71e7754912a0d8cff862245b5
   - enabled: 1
-    path: Assets/_Game/Scenes/GameLoading.unity
-    guid: 57c3c8e2d564446088f367df9a7fea5a
+    path: Assets/_Game/Scenes/GameLaunchLifetimeScope.unity
+    guid: 3ac8c8509151d427684facdbb97c9024
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 1a22723eb28f248809a8c819725eb89c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
