@@ -21,7 +21,7 @@ namespace Characters
 
     public interface ICterAbstract
     {
-        CharacterSO SO { get; set; }
+        CharacterSO SO { get; }
         // ProjectSO ProjectileSO { get; }
 
         void Flip();

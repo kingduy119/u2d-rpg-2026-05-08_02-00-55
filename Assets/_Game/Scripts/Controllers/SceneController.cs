@@ -11,7 +11,7 @@ public class SceneController
     long totalSize;
     long downloadedSize = 0;
     float percentComplete = 0f;
-    string _sceneName = SceneEvents.GAME_AUTH;
+    string _sceneName = SceneEnums.GameLoading.ToString();
 
     public Action<float, long, long> OnProgress; // (percent, downloaded, totalSize)
 
@@ -35,7 +35,6 @@ public class SceneController
             _loadingSceneHandle = handle;
         else
             Debug.Log("Failed to load scene Loading");
-        // Addressables.Release(handle);
 
         await UnloadHandle(_currentSceneHandle);
     }
@@ -146,5 +145,12 @@ public static class AddressableLabels
         Default,
         Inventory,
         Character
+    };
+
+    public static readonly string[] FactoryKeys =
+    {
+        Inventory,
+        Character,
+        Projectile
     };
 }

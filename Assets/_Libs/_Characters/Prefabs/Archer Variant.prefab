@@ -173,11 +173,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb98837be1c34772a653154db168ae5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Archer
-  DefaultSO: {fileID: 11400000, guid: 0fcbd4149145d41078048b18bf4538be, type: 2}
+  _dto: {fileID: 11400000, guid: 0fcbd4149145d41078048b18bf4538be, type: 2}
   idleState: {fileID: 0}
   movementState: {fileID: 0}
   combatState: {fileID: 0}
-  _projectSO: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
   archerCombat: {fileID: 0}
   ProjectDto: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
 --- !u!114 &7433672334554780640
@@ -192,7 +191,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eca750693467f4d4e8afdd3c2e8472ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.ArcherCombatState
-  ProjectDto: {fileID: 0}
   ProjectilePool: {fileID: 6888769852714591994}
 --- !u!114 &-2479751996634614016
 MonoBehaviour:

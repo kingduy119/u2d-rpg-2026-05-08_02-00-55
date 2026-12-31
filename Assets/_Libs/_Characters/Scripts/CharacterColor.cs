@@ -15,7 +15,7 @@ namespace Characters
 
         private void OnValidate()
         {
-            UpdateColor(_character.DefaultSO);
+            UpdateColor(_character.SO);
         }
 
         public void UpdateColor(CharacterSO cterSO)

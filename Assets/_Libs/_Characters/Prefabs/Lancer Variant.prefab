@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 684f99892b28a4cad81100b4b6f2a78c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Lancer
-  DefaultSO: {fileID: 11400000, guid: 3f59213fc5f614fbb8549a37d943cbd3, type: 2}
+  _dto: {fileID: 11400000, guid: 3f59213fc5f614fbb8549a37d943cbd3, type: 2}
   idleState: {fileID: 0}
   movementState: {fileID: 0}
   combatState: {fileID: 0}

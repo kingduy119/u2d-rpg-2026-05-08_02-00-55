@@ -11,7 +11,9 @@ public class GameMenuLS : LifetimeScope
 
     protected override void Configure(IContainerBuilder builder)
     {
-        builder.RegisterEntryPoint<MainMenuController>(Lifetime.Singleton);
+        // builder.RegisterEntryPoint<MainMenuController>(Lifetime.Singleton);
+        builder.RegisterEntryPoint<GameMenuController>(Lifetime.Singleton);
+
         builder.RegisterEntryPoint<IAPController>(Lifetime.Singleton);
         builder.RegisterEntryPoint<InventoryService>(Lifetime.Singleton).AsSelf();
 

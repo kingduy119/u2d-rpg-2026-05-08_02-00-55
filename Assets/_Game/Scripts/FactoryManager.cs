@@ -3,76 +3,61 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine;
 using Characters;
 using Weapons;
-using VContainer.Unity;
-using System;
 using Cysharp.Threading.Tasks;
 
 
-public class FactoryService : FactoryManager,
-    IStartable,
-    IDisposable
+public class FactoryService : FactoryManager
 {
-    public void Start()
-    {
-        Debug.Log("FactoryService.Start");
-    }
-
-    public void Dispose()
-    {
-        Debug.Log("FactoryService.Dispose");
-    }
 
 }
 
 public class FactoryManager
 {
-    protected readonly AddressableLoader loader = new();
-    private readonly Factory<ProjectSO, Projectile> projectiles = new("ProjectFactory");
-    private readonly Factory<CharacterSO, Character> characters = new("CharacterFactory");
-
-    public Projectile GetPrefab(ProjectSO type) => projectiles.GetObject(type);
-    public Character GetPrefab(CharacterSO type) => characters.GetObject(type);
     public bool LoadedAssets = false;
+    protected readonly AddressableLoader loader = new();
+    // private readonly Factory<ProjectSO, Projectile> projectiles = new("ProjectFactory");
+    // private readonly Factory<CharacterSO, Character> characters = new("CharacterFactory");
+    private readonly Factory<string, Character> _characters = new("Character Factory");
+    private readonly Factory<string, Projectile> _projectiles = new("Projectile Factory");
+
+    // public Projectile GetPrefab(ProjectSO type) => projectiles.GetObject(type);
+    // public Character GetPrefab(CharacterSO type) => characters.GetObject(type);
+    public Character GetPrefab(CharacterSO type) => _characters.GetObject(type.name);
+    public Projectile GetPrefab(ProjectSO type) => _projectiles.GetObject(type.name);
+
 
     public async UniTask LoadAssets()
     {
-        string[] keys = {
-            AddressableLabels.Inventory,
-            AddressableLabels.Character,
-            AddressableLabels.Projectile
-        };
-
-        var handle = loader.LoadAssetsAsync(keys);
+        var handle = loader.LoadAssetsAsync(AddressableLabels.FactoryKeys);
         await handle.ToUniTask();
-        OnCompeleted(handle);
-        await UniTask.Delay(500);
+
+        if (handle.Status == AsyncOperationStatus.Succeeded)
+        {
+            OnCompeleted(handle.Result);
+        }
         LoadedAssets = true;
     }
 
-    protected void OnCompeleted(AsyncOperationHandle<IList<GameObject>> asyncHandle)
+    protected void OnCompeleted(IList<GameObject> results)
     {
-        if (asyncHandle.Status == AsyncOperationStatus.Succeeded)
+        for (int i = 0; i < results.Count; i++)
         {
-            IList<GameObject> results = asyncHandle.Result;
-            for (int i = 0; i < results.Count; i++)
+            var go = results[i];
+            if (go.TryGetComponent<Projectile>(out var projectile))
             {
-                var go = results[i];
-                if (go.TryGetComponent<Projectile>(out var projectile))
-                {
-                    projectiles.AddPrefab(projectile.SO, projectile);
-                }
-                else if (go.TryGetComponent<Character>(out var cter))
-                {
-                    characters.AddPrefab(cter.DefaultSO, cter);
-                }
+                _projectiles.AddPrefab(projectile.SO.name, projectile);
+            }
+            else if (go.TryGetComponent<Character>(out var character))
+            {
+                _characters.AddPrefab(character.SO.name, character);
             }
         }
     }
 
     public void ClearPool()
     {
-        projectiles.ClearPool();
-        characters.ClearPool();
+        _projectiles.ClearPool();
+        _characters.ClearPool();
     }
 
     public void Release()

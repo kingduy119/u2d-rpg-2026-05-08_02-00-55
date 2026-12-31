@@ -20,7 +20,7 @@ public class GamePlayTilemapView : MonoBehaviour
     [SerializeField] private Tilemap _enemyTilemap;
 
     [Inject] readonly GamePlayController _Gameplay;
-    [Inject] readonly FactoryService _Factory;
+    [Inject] readonly FactoryService _FactoryService;
     [Inject] readonly ProfileSerice _Profile;
     [Inject] readonly LevelService _LevelService;
 
@@ -160,7 +160,7 @@ public class GamePlayTilemapView : MonoBehaviour
 
     public TargetController SpawnCharacter(CharacterSO so, Vector3Int cell)
     {
-        var character = _Factory.GetPrefab(so);
+        var character = _FactoryService.GetPrefab(so);
         if (character == null) return null;
 
         if (!character.TryGetComponent<TargetController>(out var target))

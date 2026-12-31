@@ -28,6 +28,7 @@ public class GameManagerLS : LifetimeScope
 
         builder.RegisterEntryPoint<GameManager>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<SceneController>(Lifetime.Singleton).AsSelf();
+
         builder.RegisterEntryPoint<AuthService>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<FacebookService>(Lifetime.Singleton).AsSelf();
         builder.RegisterEntryPoint<DBService>(Lifetime.Singleton).AsSelf();
@@ -36,7 +37,7 @@ public class GameManagerLS : LifetimeScope
 
         builder.Register<IAPManager>(Lifetime.Singleton).AsSelf();
         builder.Register<AdsManager>(Lifetime.Singleton).AsSelf();
-        builder.Register<FactoryService>(Lifetime.Singleton);
+        builder.Register<FactoryService>(Lifetime.Singleton).AsSelf();
     }
 }
 

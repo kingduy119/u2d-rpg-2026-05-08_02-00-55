@@ -1,11 +1,9 @@
 
 
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using Weapons;
+using System.Collections.Generic;
 
 public class AddressableLoader
 {
@@ -14,10 +12,7 @@ public class AddressableLoader
     private Addressables.MergeMode _mode = Addressables.MergeMode.Union;
 
     public AddressableLoader() { }
-    // public AddressableLoader(string[] labels)
-    // {
-    //     _labels = labels.ToArray();
-    // }
+
     public AsyncOperationHandle<IList<GameObject>> LoadAssetsAsync(string[] labels)
     {
         if (handle.IsValid()) return handle;
@@ -29,7 +24,7 @@ public class AddressableLoader
     {
         if (handle.IsValid())
             Addressables.Release(handle);
-        handle = default;
+        // handle = default;
     }
 }
 

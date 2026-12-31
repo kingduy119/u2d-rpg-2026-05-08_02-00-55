@@ -81,6 +81,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8584034311757245001}
+    - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1058596708500386955}
+    - targetCorrespondingSourceObject: {fileID: 6109286871209994989, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 308906268088655345}
   m_SourcePrefab: {fileID: 100100000, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
 --- !u!1 &6472744946692200004 stripped
 GameObject:
@@ -99,8 +105,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b143b243c69a949ee908af5ef93e7162, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.Warrior
-  CharacterCombatState: {fileID: 3755096132713895509}
-  DefaultSO: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+  _dto: {fileID: 11400000, guid: a4ae08806d0a44873944a50479aa94a8, type: 2}
+  idleState: {fileID: 0}
+  movementState: {fileID: 0}
+  combatState: {fileID: 0}
 --- !u!114 &3755096132713895509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129,6 +137,30 @@ MonoBehaviour:
   _spriteRender: {fileID: 7858567091729348304}
   _animator: {fileID: 8436805901105246035}
   _character: {fileID: 7090710162935956768}
+--- !u!114 &1058596708500386955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6472744946692200004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bf7aff9aa9be41fba145c93e5e3082d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterIdleState
+--- !u!114 &308906268088655345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6472744946692200004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0aaa6bb30964000a96545f7586d3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterMovementState
 --- !u!212 &7858567091729348304 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6923297153456327289, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}

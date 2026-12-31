@@ -3,7 +3,6 @@ using Characters;
 using System.Collections.Generic;
 using VContainer;
 using TMPro;
-using Cysharp.Threading.Tasks;
 
 public class CharacterDetailTabView : MonoBehaviour
 {
@@ -25,8 +24,7 @@ public class CharacterDetailTabView : MonoBehaviour
     [SerializeField] private Transform _cameraViewPoint;
     private Character _cterSelected;
 
-    [Inject] FactoryService _factory;
-    [Inject] SceneController _SceneController;
+    [Inject] readonly FactoryService _FactoryService;
 
     private void Start()
     {
@@ -65,9 +63,9 @@ public class CharacterDetailTabView : MonoBehaviour
 
     private void UpdateView()
     {
-        if (_factory == null || _currentSO == null) return;
+        if (_FactoryService == null || _currentSO == null) return;
 
-        var character = _factory.GetPrefab(_currentSO);
+        var character = _FactoryService.GetPrefab(_currentSO);
         if (character)
         {
             if (_cterSelected) _cterSelected.Deactive();

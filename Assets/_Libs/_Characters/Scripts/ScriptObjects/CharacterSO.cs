@@ -9,7 +9,6 @@ namespace Characters
     [CreateAssetMenu(fileName = "CharacterSO", menuName = "Character/CharacterSO")]
     public class CharacterSO : ScriptableObject
     {
-        public CterType Type;
         public MoveData Move;
         public CombatData Combat;
         public HealthData Health;

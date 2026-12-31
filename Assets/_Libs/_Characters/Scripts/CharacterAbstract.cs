@@ -10,16 +10,13 @@ namespace Characters
     [RequireComponent(typeof(CharacterIdleState))]
     [RequireComponent(typeof(CharacterMovementState))]
     [RequireComponent(typeof(CharacterCombatState))]
-    // [RequireComponent(typeof(CharacterCombat))]
-    public abstract class CharacterAbstract : MonoBehaviour,
-            ICterAbstract
+    public abstract class CharacterAbstract : MonoBehaviour, ICterAbstract
     {
-        public CharacterSO DefaultSO;
+        [SerializeField] CharacterSO _dto;
+        public CharacterSO SO { get => _dto; }
 
         public Animator Anim { get; protected set; }
         public Rigidbody2D Rb { get; protected set; }
-
-        public CharacterSO SO { get; set; }
 
         public CharacterIdleState idleState;
         public CharacterMovementState movementState;
@@ -27,10 +24,10 @@ namespace Characters
 
         protected bool _isRelease = false;
 
-        protected void OnValidate()
-        {
-            SO = DefaultSO;
-        }
+        // protected void OnValidate()
+        // {
+        //     SO = DefaultSO;
+        // }
 
         protected void OnEnable()
         {
@@ -41,7 +38,6 @@ namespace Characters
         {
             Anim = GetComponent<Animator>();
             Rb = GetComponent<Rigidbody2D>();
-            SO = DefaultSO;
 
             idleState = GetComponent<CharacterIdleState>();
             movementState = GetComponent<CharacterMovementState>();
