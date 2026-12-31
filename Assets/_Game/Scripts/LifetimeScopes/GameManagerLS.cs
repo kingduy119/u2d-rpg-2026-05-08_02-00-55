@@ -7,6 +7,11 @@ using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
+[Serializable]
+public class GameSetting
+{
+    public bool RunFullProcess;
+}
 
 
 public class GameManagerLS : LifetimeScope
@@ -34,11 +39,4 @@ public class GameManagerLS : LifetimeScope
         builder.Register<FactoryService>(Lifetime.Singleton);
     }
 }
-
-[Serializable]
-public class GameSetting
-{
-    public bool RunFullProcess;
-}
-
 

@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using IAPLib;
 using Core;
+using Unity.Services.Authentication;
 
 
 public class ProfileSerice : Service
@@ -24,24 +25,11 @@ public class ProfileSerice : Service
     public async UniTask<UserData> LoadUserAsync(string PlayerId)
     {
         User = await m_DBService.LoadUserAsync(PlayerId);
-
-        if (User == null)
-        {
-            User = new()
-            {
-                UserId = PlayerId,
-                Nickname = "New Player",
-            };
-            UserResource = new();
-            await m_DBService.SaveUserAsync(User);
-            await m_DBService.SaveUserResourceAsync(User, UserResource);
-        }
-        else
+        if (User != null)
         {
             UserResource = await m_DBService.LoadUserResourceAsync(User);
+            OnChange?.Invoke(this);
         }
-        OnChange?.Invoke(this);
-
         return User;
     }
 
@@ -80,32 +68,17 @@ public class ProfileSerice : Service
         onSuccess?.Invoke(item.Rewards);
     }
 
-    public void ChangeNickname(string nickname)
+    public async UniTask CreateUser(string nickname)
     {
-        if (User != null)
+        User = new()
         {
-            User.Nickname = nickname;
-            User.FirstLogin = false;
-            m_DBService.SaveUserAsync(User).Forget();
-        }
-        else
-        {
-            Debug.LogWarning("User is null. Cannot set nickname.");
-        }
-    }
-
-    public async UniTask CreateNickname(string nickname)
-    {
-        if (User != null)
-        {
-            User.Nickname = nickname;
-            User.FirstLogin = false;
-            await m_DBService.SaveUserAsync(User);
-        }
-        else
-        {
-            Debug.LogWarning("User is null. Cannot set nickname.");
-        }
+            UserId = AuthenticationService.Instance.PlayerId,
+            Nickname = nickname,
+        };
+        UserResource = new();
+        await m_DBService.SaveUserAsync(User);
+        await m_DBService.SaveUserResourceAsync(User, UserResource);
+        OnChange?.Invoke(this);
     }
 }
 

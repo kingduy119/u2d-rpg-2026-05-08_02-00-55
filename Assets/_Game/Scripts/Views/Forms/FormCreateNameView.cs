@@ -10,7 +10,6 @@ public class FormCreateNameView : MonoBehaviour
     [SerializeField] private TMP_InputField inputField;
     [SerializeField] private ButtonView submitButton;
 
-
     [Inject] readonly ProfileSerice _ProfileSerice;
     [Inject] readonly SceneController _SceneController;
 
@@ -26,18 +25,11 @@ public class FormCreateNameView : MonoBehaviour
         if (_isCreating) return;
 
         string nickname = inputField.text.Trim();
-        if (!string.IsNullOrEmpty(nickname)) CreateOneAsync(nickname).Forget();
-        else Debug.LogWarning("Name cannot be empty.");
+        if (!string.IsNullOrEmpty(nickname)) CreateNewUser(nickname).Forget();
+        else Debug.Log("Name cannot be empty.");
     }
 
-    // async UniTask CreateOneAsync(string nickname)
-    // {
-    //     Debug.Log($"nickname: {nickname}");
-    //     _isCreating = true;
-    //     await _ProfileSerice.CreateNickname(nickname);
-    //     await _SceneController.LoadScene(SceneEnums.GameMenu);
-    // }
-    async UniTask CreateOneAsync(string nickname)
+    async UniTask CreateNewUser(string nickname)
     {
         try
         {
@@ -47,8 +39,8 @@ public class FormCreateNameView : MonoBehaviour
             if (_ProfileSerice == null || _SceneController == null)
                 return;
 
-            await _ProfileSerice.CreateNickname(nickname);
-
+            _isCreating = true;
+            await _ProfileSerice.CreateUser(nickname);
             await _SceneController.LoadScene(SceneEnums.GameMenu);
         }
         catch (Exception e)

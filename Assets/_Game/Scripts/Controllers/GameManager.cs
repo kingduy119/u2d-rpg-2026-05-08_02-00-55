@@ -71,7 +71,7 @@ public class GameManager : IAsyncStartable, IDisposable
     async UniTask OnLoginSuccessAsync(string PlayerId)
     {
         var User = await _ProfileService.LoadUserAsync(PlayerId);
-        var sceneName = User.FirstLogin ? SceneEnums.GameAuth : SceneEnums.GameMenu;
+        var sceneName = User == null ? SceneEnums.GameAuth : SceneEnums.GameMenu;
         _SceneController.LoadScene(sceneName).Forget();
     }
 }
