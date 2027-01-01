@@ -22,14 +22,10 @@ namespace Characters
         public CharacterMovementState movementState;
         public CharacterCombatState combatState;
 
+        protected bool _isDirty = false;
         protected bool _isRelease = false;
 
-        // protected void OnValidate()
-        // {
-        //     SO = DefaultSO;
-        // }
-
-        protected void OnEnable()
+        protected virtual void OnEnable()
         {
             _isRelease = false;
         }
@@ -55,5 +51,8 @@ namespace Characters
             scale.x *= -1;
             transform.localScale = scale;
         }
+        public virtual void Dead() { }
     }
+
 }
+

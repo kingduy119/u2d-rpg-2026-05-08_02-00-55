@@ -3,7 +3,64 @@ using UnityEngine.Pool;
 
 namespace Characters
 {
-    public class Character : CharacterAbstract, ICter, IPoolable<Character>
+    public class CharacterHealth : CharacterAbstract, IDamageable
+    {
+        [Header("Character Health")]
+        [SerializeField] private Transform _healthBar;
+
+        float _health = 10;
+        public float Health
+        {
+            get => _health;
+            set
+            {
+                _health = value;
+                _isDirty = true;
+            }
+        }
+
+        float _maxhealth = 10;
+        public float MaxHealth
+        {
+            get => _maxhealth;
+            set
+            {
+                _maxhealth = value;
+                _isDirty = true;
+            }
+        }
+        HealthData _healtData;
+        public HealthData HealthData
+        {
+            get => _healtData;
+            set
+            {
+                _healtData = value;
+                MaxHealth = _healtData.MaxHealth;
+                Health = MaxHealth;
+            }
+        }
+
+
+        public void TakeDamage(float amount)
+        {
+            Health += amount;
+            if (Health <= 0)
+            {
+                Dead();
+            }
+        }
+
+        public void UpdateView()
+        {
+            Vector3 scale = _healthBar.localScale;
+            scale.x = _health / _maxhealth;//Percent;
+            _healthBar.localScale = scale;
+        }
+
+    }
+
+    public class Character : CharacterHealth, ICter, IPoolable<Character>
     {
         public IObjectPool<Character> Pool { get; set; }
         public LayerMask TargetLayer { get; private set; }
@@ -44,6 +101,23 @@ namespace Characters
             CombatState = combatState;
         }
 
+        // protected override void OnEnable()
+        // {
+        //     base.OnEnable();
+        //     States.Initialize(IdleState);
+        //     nextState = IdleState;
+        // }
+
+        protected override void Update()
+        {
+            base.Update();
+            if (_isDirty)
+            {
+                UpdateView();
+                _isDirty = false;
+            }
+        }
+
         protected virtual void FixedUpdate()
         {
             States.Execute();
@@ -73,7 +147,7 @@ namespace Characters
                 nextState = CombatState;
         }
 
-        public void Dead()
+        public override void Dead()
         {
             Deactive();
             CterEvent.Dead?.Invoke(gameObject);

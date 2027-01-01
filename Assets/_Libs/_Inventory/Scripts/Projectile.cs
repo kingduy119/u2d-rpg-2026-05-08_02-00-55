@@ -35,6 +35,8 @@ namespace Weapons
 
         public void Launch(Transform parent, Transform target)
         {
+            if (target == null) return;
+
             Target = target.gameObject;
 
             Collider2D col = target.GetComponent<Collider2D>();

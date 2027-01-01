@@ -45,7 +45,6 @@ GameObject:
   - component: {fileID: 1185903550686712714}
   - component: {fileID: 8651077823977149434}
   - component: {fileID: 4481257123063745996}
-  - component: {fileID: 4311969047902356123}
   m_Layer: 0
   m_Name: _BaseCharacter
   m_TagString: Untagged
@@ -232,19 +231,6 @@ MonoBehaviour:
   ShowRadius: 0
   character: {fileID: 0}
   AttackPoint: {fileID: 2501842449403141547}
---- !u!114 &4311969047902356123
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6109286871209994989}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7874ec28a855457ebcfb295933410d2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Characters.HealthBarView
-  _healthBar: {fileID: 7177059052251473948}
 --- !u!1 &6127771891115137915
 GameObject:
   m_ObjectHideFlags: 0

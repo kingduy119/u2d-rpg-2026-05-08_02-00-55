@@ -19,8 +19,8 @@ namespace Characters
     [Serializable]
     public class HealthData
     {
-        public float Health = 100f;
-        public float MaxHealth = 100f;
+        public float Health = 10f;
+        public float MaxHealth = 10f;
         public float HealthRegen = 1f;
     }
 

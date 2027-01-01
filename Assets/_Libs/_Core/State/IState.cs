@@ -36,7 +36,7 @@ public static class DamageableHelper
     {
         if (monoBehaviour is IDamageable damageable)
         {
-            damageable.TakeDamage(amount);
+            damageable.TakeDamage(-amount);
         }
     }
 }

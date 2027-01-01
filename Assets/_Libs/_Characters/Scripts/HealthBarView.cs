@@ -8,14 +8,32 @@ namespace Characters
     {
         [SerializeField] private Transform _healthBar;
 
-        private float Health = 10f;
-        private float MaxHealth = 10f;
-        private float Percent => Health / MaxHealth;
+        bool _isDirty;
+        private float _health = 10f;
+        public float Health
+        {
+            get => _health; set
+            {
+                _health = value;
+                _isDirty = true;
+            }
+        }
+        public float MaxHealth = 10f;
+        public float Percent => Health / MaxHealth;
 
         private void Awake()
         {
             if (_healthBar != null)
                 UpdateUI();
+        }
+
+        void Update()
+        {
+            if (_isDirty)
+            {
+                _isDirty = false;
+                UpdateUI();
+            }
         }
 
         public void Init(HealthData healthData)

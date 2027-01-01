@@ -109,6 +109,7 @@ MonoBehaviour:
   idleState: {fileID: 0}
   movementState: {fileID: 0}
   combatState: {fileID: 0}
+  _healthBar: {fileID: 7962727087223444661}
 --- !u!114 &3755096132713895509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,6 +165,11 @@ MonoBehaviour:
 --- !u!212 &7858567091729348304 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6923297153456327289, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+  m_PrefabInstance: {fileID: 944422447550495913}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7962727087223444661 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7177059052251473948, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
   m_PrefabInstance: {fileID: 944422447550495913}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &8436805901105246035 stripped

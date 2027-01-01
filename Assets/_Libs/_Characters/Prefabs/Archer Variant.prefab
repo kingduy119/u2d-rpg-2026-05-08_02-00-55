@@ -177,6 +177,7 @@ MonoBehaviour:
   idleState: {fileID: 0}
   movementState: {fileID: 0}
   combatState: {fileID: 0}
+  _healthBar: {fileID: 7865924689626083511}
   archerCombat: {fileID: 0}
   ProjectDto: {fileID: 11400000, guid: 5905931cbe9b7432b9692780faa8df99, type: 2}
 --- !u!114 &7433672334554780640
@@ -232,6 +233,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc0aaa6bb30964000a96545f7586d3e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Characters.CharacterMovementState
+--- !u!4 &7865924689626083511 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7177059052251473948, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}
+  m_PrefabInstance: {fileID: 1059306863152093355}
+  m_PrefabAsset: {fileID: 0}
 --- !u!212 &7973367979279422162 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 6923297153456327289, guid: d2fec74f57cd748c0a5d68093b37ce28, type: 3}

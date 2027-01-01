@@ -7,6 +7,7 @@ namespace Characters
     public class Archer : Character
     {
         // [SerializeField] ProjectSO _projectSO;
+        [Header("Archer:")]
         public ArcherCombatState archerCombat;
         public ProjectSO ProjectDto;
 
